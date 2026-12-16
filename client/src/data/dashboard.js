@@ -14,11 +14,11 @@ export const KPIS = [
     caption: 'vs last week',
   },
   {
-    label: 'Pending Orders',
-    value: '18',
+    id: 'uncompleted',
+    label: 'Uncompleted Orders',
+    value: '—',
     icon: 'pending_actions',
-    trend: { direction: 'down', value: '-3.2%' },
-    caption: 'vs last week',
+    caption: 'Pending, confirmed, preparing or ready',
   },
   {
     label: 'Total Customers',

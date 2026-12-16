@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Badge } from '../../components/ui/Badge.jsx'
 import { Card, CardHeader } from '../../components/ui/Card.jsx'
 import { Select } from '../../components/ui/Form.jsx'
@@ -7,7 +7,9 @@ import { PageHeader } from '../../components/ui/PageHeader.jsx'
 import { Progress } from '../../components/ui/Tabs.jsx'
 import { StatCard } from '../../components/ui/StatCard.jsx'
 import { Table, TableCard, TBody, Td, Th, THead, Tr } from '../../components/ui/Table.jsx'
+import { useAuth } from '../../hooks/useAuth.js'
 import { LOW_STOCK_ALERTS, KPIS, ORDER_STATUS, POPULAR_DISHES, RECENT_ORDERS, REVENUE_SERIES } from '../../data/dashboard.js'
+import { orderService } from '../../services/order.js'
 
 const CHART_WIDTH = 640
 const CHART_HEIGHT = 220
@@ -228,7 +230,27 @@ function LowStockCard() {
 }
 
 export function DashboardPage() {
+  const { accessToken } = useAuth()
   const [range, setRange] = useState('7d')
+  const [uncompletedCount, setUncompletedCount] = useState(null)
+
+  useEffect(() => {
+    if (!accessToken) return undefined
+    let cancelled = false
+
+    orderService
+      .listOrders({ uncompleted: 'true', limit: 1 }, accessToken)
+      .then((data) => {
+        if (!cancelled) setUncompletedCount(data.pagination.total)
+      })
+      .catch(() => {
+        if (!cancelled) setUncompletedCount(null)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [accessToken])
 
   return (
     <>
@@ -257,7 +279,17 @@ export function DashboardPage() {
 
       <section aria-label="Key Performance Metrics" className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {KPIS.map((kpi) => (
-          <StatCard key={kpi.label} {...kpi} />
+          <StatCard
+            key={kpi.label}
+            {...kpi}
+            value={
+              kpi.id === 'uncompleted'
+                ? uncompletedCount === null
+                  ? '—'
+                  : String(uncompletedCount)
+                : kpi.value
+            }
+          />
         ))}
       </section>
 

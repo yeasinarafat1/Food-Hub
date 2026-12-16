@@ -125,6 +125,7 @@ export const listOrdersQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
   status: z.enum(ORDER_STATUS_VALUES).optional(),
+  uncompleted: z.enum(["true", "false"]).optional(),
   type: z.enum(ORDER_TYPE_VALUES).optional(),
   paymentStatus: z.enum(PAYMENT_STATUS_VALUES).optional(),
   search: z.string().trim().max(100).optional().default(""),

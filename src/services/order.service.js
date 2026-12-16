@@ -283,6 +283,9 @@ export const listOrders = async (query) => {
   const filter = {};
 
   if (query.status) filter.status = query.status;
+  else if (query.uncompleted === "true") {
+    filter.status = { $nin: ["completed", "cancelled"] };
+  }
   if (query.type) filter.type = query.type;
   if (query.paymentStatus) filter["payment.status"] = query.paymentStatus;
   if (query.from || query.to) {

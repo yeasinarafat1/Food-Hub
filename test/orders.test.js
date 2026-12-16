@@ -607,6 +607,23 @@ test("order lists enforce roles and support filters, search and pagination", asy
   const pagedBody = (await paged.json()).data;
   assert.equal(pagedBody.orders.length, 1);
   assert.equal(pagedBody.pagination.totalPages, 2);
+
+  const allUncompleted = await request("/api/v1/orders?uncompleted=true", { token: staffToken });
+  assert.equal((await allUncompleted.json()).data.pagination.total, 2);
+
+  for (const nextStatus of ["confirmed", "preparing", "ready", "completed"]) {
+    const moved = await request(`/api/v1/orders/${ownOrder.id}/status`, {
+      method: "PATCH",
+      token: staffToken,
+      body: { status: nextStatus },
+    });
+    assert.equal(moved.status, 200);
+  }
+
+  const remaining = await request("/api/v1/orders?uncompleted=true", { token: staffToken });
+  const remainingBody = (await remaining.json()).data;
+  assert.equal(remainingBody.pagination.total, 1);
+  assert.equal(remainingBody.orders[0].customerName, "Guest Diner");
 });
 
 test("order status transitions, fake refunds and cash mark-paid rules", async () => {

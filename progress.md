@@ -48,6 +48,7 @@ None.
 | 14 | Order system with fake payment processing and checkout/admin wiring | Done | 2026-12-17 |
 | 15 | Fix customer order/reservation ownership when access token expires | Done | 2026-12-17 |
 | 16 | Attach storefront orders to any signed-in user | Done | 2026-12-17 |
+| — | Admin dashboard: real uncompleted order count KPI | Done | 2026-12-17 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
