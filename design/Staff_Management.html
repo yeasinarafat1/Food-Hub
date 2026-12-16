@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff — FoodHub Restaurant Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72164e9c34b44ff9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174D3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F2ED',
+        'on-primary-container': '#174D3A',
+        'secondary': '#20A36B',
+        'on-secondary': '#002111',
+        'secondary-container': '#E8F6EF',
+        'on-secondary-container': '#174D3A',
+        'surface': '#F8FAF8',
+        'on-surface': '#202923',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F2',
+        'surface-container': '#EAF0EC',
+        'on-surface-variant': '#55615B',
+        'muted': '#78847D',
+        'outline': '#E7ECE8',
+        'outline-variant': '#D9E6DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F6EE',
+        'on-success-container': '#125232',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden" hidden></div>
+
+    <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-screen w-64 shrink-0 bg-primary text-on-primary flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0" aria-label="Primary Navigation">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 rounded">
+            <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+            </div>
+            <div class="sidebar-label flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary leading-tight">FoodHub</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/70">Restaurant Admin</span>
+            </div>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-on-primary/75 hover:bg-on-primary/10 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary/80 hover:bg-on-primary/10">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-5" aria-label="Sidebar Menu">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Overview</span>
+            <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span>
+            </a>
+            <a href="../admin-orders/Orders.html" class="flex items-center justify-between px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Orders</span>
+              </span>
+              <span class="sidebar-label inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">8</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Restaurant Management</span>
+            <a href="../admin-food-menu/FoodMenu.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Food Menu</span>
+            </a>
+            <a href="../admin-categories/Categories.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Categories</span>
+            </a>
+            <a href="../admin-tables/TablesReservations.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_restaurant</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Tables &amp; Reservations</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Business Management</span>
+            <a href="../admin-customers/Customers.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Customers</span>
+            </a>
+            <a href="../admin-staff/Staff.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary text-on-secondary font-label">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff</span>
+            </a>
+            <a href="../admin-payments/PaymentsExpenses.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Payments &amp; Expenses</span>
+            </a>
+            <a href="../admin-reports/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Reports &amp; Analytics</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">System</span>
+            <a href="../admin-settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary/15">
+        <button type="button" class="w-full flex items-center justify-between gap-3 p-2 rounded hover:bg-on-primary/10 text-left">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlmdGFEFaKDjwZHSER6yVCQQZkkvb0yg3PCtQptz_-5kT89qTHsUN7Hzpg5Ypjv2SqFkaWjFHPpbUJvPagIAtdF8rx74giP0Oppu6ajIW8Y16EE0YPx9LyUlMTe3ZpemJkhbmzYTU7ljbDWFAqcGN1blPlqATWLFhnbFf3ULmxlZ4qnTKVZbQ-j3OhoOLswEyg69s4wXOWRSwv77P1hoHypcNcAH6iEX1Y0iYbAz6wZgG2Oef6" alt="Daniel Mercer" class="w-9 h-9 rounded-full object-cover shrink-0 border border-on-primary/20" data-stitch-original-src="5c4f8c5ce940552e===../../images/avatar_admin.jpg">
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary truncate">Daniel Mercer</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">Admin</span>
+            </div>
+          </div>
+          <span class="sidebar-label material-symbols-outlined text-[18px] text-on-primary/70 shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative w-full max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search staff" placeholder="Search staff members..." class="w-full pl-9 pr-4 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+          <div class="h-6 w-px bg-outline hidden sm:block" aria-hidden="true"></div>
+          <button type="button" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded hover:bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlmdGFEFaKDjwZHSER6yVCQQZkkvb0yg3PCtQptz_-5kT89qTHsUN7Hzpg5Ypjv2SqFkaWjFHPpbUJvPagIAtdF8rx74giP0Oppu6ajIW8Y16EE0YPx9LyUlMTe3ZpemJkhbmzYTU7ljbDWFAqcGN1blPlqATWLFhnbFf3ULmxlZ4qnTKVZbQ-j3OhoOLswEyg69s4wXOWRSwv77P1hoHypcNcAH6iEX1Y0iYbAz6wZgG2Oef6" alt="Daniel Mercer" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="5c4f8c5ce940552e===../../images/avatar_admin.jpg">
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-on-surface">Daniel Mercer</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+              <span>Business Management</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              <span class="text-on-surface">Staff</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Staff Management</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage restaurant team members, roles, and account access.</p>
+          </div>
+          <button id="add-staff-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 self-start sm:self-end">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span>Add Staff Member</span>
+          </button>
+        </div>
+
+        <div id="staff-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Staff Modal -->
+  <div id="staff-modal" class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4" hidden role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline rounded-lg max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <h2 id="staff-modal-title" class="font-headline text-headline-sm text-on-surface">Add Staff Member</h2>
+        <button type="button" onclick="document.getElementById(&#39;staff-modal&#39;).hidden = true" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <form id="staff-form" class="flex flex-col gap-4">
+        <div>
+          <label for="s-name" class="block font-label text-label-md text-on-surface mb-1">Full Name *</label>
+          <input id="s-name" type="text" required class="w-full px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface">
+        </div>
+        <div>
+          <label for="s-email" class="block font-label text-label-md text-on-surface mb-1">Email *</label>
+          <input id="s-email" type="email" required class="w-full px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="s-phone" class="block font-label text-label-md text-on-surface mb-1">Phone</label>
+            <input id="s-phone" type="tel" class="w-full px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface">
+          </div>
+          <div>
+            <label for="s-role" class="block font-label text-label-md text-on-surface mb-1">Role *</label>
+            <select id="s-role" class="w-full px-3 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface">
+              <option value="Admin">Admin</option>
+              <option value="Manager">Manager</option>
+              <option value="Staff" selected>Staff</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="document.getElementById(&#39;staff-modal&#39;).hidden = true" class="px-4 py-2 rounded border border-outline font-label text-label-lg text-on-surface">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="5c4f8c5ce940552e===../../images/avatar_admin.jpg|||e6c9d59a742d8688===../../images/avatar_staff_1.jpg|||70c40622b77a5164===../../images/avatar_staff_2.jpg|||e6c9d59a742d8688===../../images/avatar_staff_1.jpg">
+    (function () {
+      var staff = [
+        { id: 1, name: 'Daniel Mercer', email: 'daniel.mercer@foodhub.io', phone: '+1 (555) 201-4400', role: 'Admin', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBlmdGFEFaKDjwZHSER6yVCQQZkkvb0yg3PCtQptz_-5kT89qTHsUN7Hzpg5Ypjv2SqFkaWjFHPpbUJvPagIAtdF8rx74giP0Oppu6ajIW8Y16EE0YPx9LyUlMTe3ZpemJkhbmzYTU7ljbDWFAqcGN1blPlqATWLFhnbFf3ULmxlZ4qnTKVZbQ-j3OhoOLswEyg69s4wXOWRSwv77P1hoHypcNcAH6iEX1Y0iYbAz6wZgG2Oef6' },
+        { id: 2, name: 'Claire Bennett', email: 'claire.b@foodhub.io', phone: '+1 (555) 201-4401', role: 'Manager', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCV79S2xyRhX8sHMMBM4fTG1LEP4BwyDi8iKx9nUc50ZL-s4JOBhhFq6eWQ9QM4UoeDl64M2veA-_j39Gd2RZKHxCxhB7OBuwKlZyLA0RmBGqQCxa6K4d-fdYZzETg4EGORToyOLuyIg4IjCelGlTsGQT7FymmwASdQBIPXULHeu7E33ZqOUWC_QuEnvUOxSS0lkLnMJXKWDECrzaQwf6szq0mGmPlrmhxiiY7ZSBof5fNPXfhsn7tfVA' },
+        { id: 3, name: 'Mateo Alvarez', email: 'mateo.a@foodhub.io', phone: '+1 (555) 201-4402', role: 'Staff', active: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAclyd16AWSeN21SWaEDxX6NpPkW1v_GV6YSsoXUxDk2ZhyDJ1Vv6I07YYgU6GzADXSlMGCUHFVslFVAVyys-FlJiBj9hAzSBZz1QNrTHQiGzgjI-Wx5O_vfakCyRbXsF2XZ_FeFkW3g2F2GKSv2YU7AtkBQ_PM-zyq341ml87cJgPgDnkhrrKt8RYD8C0MJQb6ySEjEEsZSpDkmUOVBJ-Gu9CE6gws9_xIG-G8nzNz3oKYPlpZ6Pe5VQ' }
+      ];
+
+      function render() {
+        document.getElementById('staff-grid').innerHTML = staff.map(function (s) {
+          var roleClass = s.role === 'Admin' ? 'bg-primary-container text-on-primary-container' : (s.role === 'Manager' ? 'bg-info-container text-on-info-container' : 'bg-surface-container text-on-surface');
+          var statusClass = s.active ? 'bg-success-container text-on-success-container' : 'bg-error-container text-on-error-container';
+          return '<article class="h-full bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              '<div class="flex items-center gap-3.5">' +
+                '<img src="' + s.img + '" alt="' + s.name + '" class="w-12 h-12 rounded-full object-cover border border-outline shrink-0">' +
+                '<div><h3 class="font-title text-title-md text-on-surface">' + s.name + '</h3><span class="inline-flex mt-1 px-2.5 py-0.5 rounded-full font-label text-label-sm ' + roleClass + '">' + s.role + '</span></div>' +
+              '</div>' +
+              '<span class="px-2.5 py-1 rounded-full font-label text-label-sm ' + statusClass + '">' + (s.active ? 'Active' : 'Inactive') + '</span>' +
+            '</div>' +
+            '<div class="flex flex-col gap-1 text-body-sm text-on-surface-variant">' +
+              '<div>' + s.email + '</div>' +
+              '<div class="tabular-nums">' + s.phone + '</div>' +
+            '</div>' +
+            '<footer class="pt-3 border-t border-outline flex items-center justify-end gap-2">' +
+              '<button type="button" onclick="toggleStaff(' + s.id + ')" class="px-3 py-1.5 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low">' + (s.active ? 'Deactivate' : 'Activate') + '</button>' +
+            '</footer>' +
+          '</article>';
+        }).join('');
+      }
+
+      window.toggleStaff = function (id) {
+        var m = staff.find(function (x) { return x.id === id; });
+        if (m) { m.active = !m.active; render(); }
+      };
+
+      document.getElementById('add-staff-btn').addEventListener('click', function () {
+        document.getElementById('staff-modal').hidden = false;
+      });
+      document.getElementById('staff-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        staff.push({
+          id: Date.now(),
+          name: document.getElementById('s-name').value,
+          email: document.getElementById('s-email').value,
+          phone: document.getElementById('s-phone').value || '+1 (555) 000-0000',
+          role: document.getElementById('s-role').value,
+          active: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCV79S2xyRhX8sHMMBM4fTG1LEP4BwyDi8iKx9nUc50ZL-s4JOBhhFq6eWQ9QM4UoeDl64M2veA-_j39Gd2RZKHxCxhB7OBuwKlZyLA0RmBGqQCxa6K4d-fdYZzETg4EGORToyOLuyIg4IjCelGlTsGQT7FymmwASdQBIPXULHeu7E33ZqOUWC_QuEnvUOxSS0lkLnMJXKWDECrzaQwf6szq0mGmPlrmhxiiY7ZSBof5fNPXfhsn7tfVA'
+        });
+        document.getElementById('staff-modal').hidden = true;
+        e.target.reset();
+        render();
+      });
+
+      var sidebar = document.getElementById('admin-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('mobile-menu-btn').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      document.getElementById('sidebar-close-btn').addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      var collapsed = false;
+      document.getElementById('sidebar-collapse-btn').addEventListener('click', function () {
+        collapsed = !collapsed;
+        sidebar.classList.toggle('w-64', !collapsed);
+        sidebar.classList.toggle('w-20', collapsed);
+        document.querySelectorAll('.sidebar-label').forEach(function (el) { el.classList.toggle('lg:hidden', collapsed); });
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — FoodHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72164e9c34b44ff9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174D3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F2ED',
+        'on-primary-container': '#174D3A',
+        'secondary': '#20A36B',
+        'on-secondary': '#002111',
+        'secondary-container': '#E8F6EF',
+        'on-secondary-container': '#174D3A',
+        'surface': '#F8FAF8',
+        'on-surface': '#202923',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F2',
+        'surface-container': '#EAF0EC',
+        'on-surface-variant': '#55615B',
+        'muted': '#78847D',
+        'outline': '#E7ECE8',
+        'outline-variant': '#D9E6DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F6EE',
+        'on-success-container': '#125232',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Left Visual Editorial Panel -->
+  <div class="hidden lg:flex lg:w-1/2 relative bg-primary text-on-primary flex-col justify-between p-12 overflow-hidden">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUvmOKCiJ-uIi3pZzsWx_IqgHvnE-hEsxWmIJ9OUZAvTLxHJ9YgXpEi5mTeZeE8nfR5uq9Gx4oJE5ETyZ0LGCg-WobNx8BW54YI8S00GNbjkfYYQfBuE3pmLBQBaOxmmRMHZlZQacvWK12yc2Pjz2dNUo0GZ0O2GE-DdbtOLGHtCjlf4AUi06FsxJ4BP31Kap0SW4aTybVlieO-Tc9L-wm0iC4UadZp8Gu_NHZt9cVZ9ugV6taZ-bLGUg" alt="FoodHub table spread" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="64b9df250c22ab2d===../../images/cust_hero_table.jpg">
+    <div class="absolute inset-0 bg-primary/80"></div>
+
+    <div class="relative z-10 flex items-center gap-3">
+      <div class="w-10 h-10 rounded bg-secondary text-on-secondary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+      </div>
+      <span class="font-editorial text-headline-sm text-on-primary">FoodHub</span>
+    </div>
+
+    <div class="relative z-10 max-w-md flex flex-col gap-4">
+      <span class="font-label text-label-md text-secondary-container uppercase tracking-widest">Join FoodHub</span>
+      <h1 class="font-editorial text-display-lg text-on-primary leading-tight text-balance">Faster Ordering, Effortless Reservations.</h1>
+      <p class="font-body text-body-lg text-on-primary/85 text-pretty">
+        Create your guest profile to save favorite dishes, receive chef tasting invites, and enjoy one-tap table bookings.
+      </p>
+    </div>
+
+    <div class="relative z-10 font-body text-body-sm text-on-primary/70">
+      FoodHub Bistro &amp; Kitchen · 742 Evergreen Terrace, Portland
+    </div>
+  </div>
+
+  <!-- Right Sign Up Form -->
+  <main class="flex-1 flex flex-col justify-center items-center p-6 sm:p-12">
+    <div class="w-full max-w-md flex flex-col gap-8">
+      <div class="flex lg:hidden items-center justify-between">
+        <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+          </div>
+          <span class="font-editorial text-title-lg text-on-surface">FoodHub</span>
+        </a>
+        <a href="../customer-home/CustomerHome.html" class="font-label text-label-md text-primary hover:underline">Back to Home</a>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h2 data-design-text-token="headline-lg" class="font-editorial text-headline-lg text-on-surface">Create your account</h2>
+        <p class="font-body text-body-md text-on-surface-variant">Start ordering online and reserving tables in under a minute.</p>
+      </div>
+
+      <form id="signup-form" class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 shadow-sm flex flex-col gap-4">
+        <div>
+          <label for="su-name" class="block font-label text-label-md text-on-surface mb-1.5">Full Name</label>
+          <input id="su-name" type="text" required placeholder="Elena Rostova" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div>
+          <label for="su-email" class="block font-label text-label-md text-on-surface mb-1.5">Email Address</label>
+          <input id="su-email" type="email" required placeholder="elena.rostova@mail.com" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div>
+          <label for="su-phone" class="block font-label text-label-md text-on-surface mb-1.5">Phone Number</label>
+          <input id="su-phone" type="tel" required placeholder="+1 (555) 234-8910" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div>
+          <label for="su-password" class="block font-label text-label-md text-on-surface mb-1.5">Password</label>
+          <div class="relative">
+            <input id="su-password" type="password" required minlength="8" placeholder="Minimum 8 characters" class="w-full pl-3.5 pr-11 py-2.5 rounded border border-outline bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <button id="toggle-su-pw" type="button" aria-label="Toggle password visibility" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface p-1">
+              <span id="toggle-su-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="inline-flex items-start gap-2.5 cursor-pointer pt-1">
+          <input type="checkbox" required class="mt-0.5 rounded border-outline text-primary focus:ring-primary">
+          <span class="font-body text-body-sm text-on-surface-variant">I agree to FoodHub&#39;s Terms of Service and Privacy Policy.</span>
+        </label>
+
+        <button type="submit" class="w-full py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 mt-1">Create Account</button>
+      </form>
+
+      <p class="text-center font-body text-body-md text-on-surface-variant">
+        Already have an account?
+        <a href="../auth-signin/SignIn.html" class="font-label text-label-lg text-primary hover:underline ml-1">Sign in</a>
+      </p>
+    </div>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg flex items-center gap-2.5 font-label text-label-lg" hidden role="status">
+    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+    <span>Account created! Welcome to FoodHub.</span>
+  </div>
+
+  <script>
+    (function () {
+      var pw = document.getElementById('su-password');
+      var icon = document.getElementById('toggle-su-icon');
+      document.getElementById('toggle-su-pw').addEventListener('click', function () {
+        var isHidden = pw.type === 'password';
+        pw.type = isHidden ? 'text' : 'password';
+        icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+      document.getElementById('signup-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = document.getElementById('toast');
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 2800);
+      });
+    })();
+  </script>
+
+
+</body></html>

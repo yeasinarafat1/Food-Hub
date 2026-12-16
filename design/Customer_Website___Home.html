@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodHub — Craft Kitchen, Dining &amp; Online Ordering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72164e9c34b44ff9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174D3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F2ED',
+        'on-primary-container': '#174D3A',
+        'secondary': '#20A36B',
+        'on-secondary': '#002111',
+        'secondary-container': '#E8F6EF',
+        'on-secondary-container': '#174D3A',
+        'surface': '#F8FAF8',
+        'on-surface': '#202923',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F2',
+        'surface-container': '#EAF0EC',
+        'on-surface-variant': '#55615B',
+        'muted': '#78847D',
+        'outline': '#E7ECE8',
+        'outline-variant': '#D9E6DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F6EE',
+        'on-success-container': '#125232',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Slim Announcement Bar -->
+  <div class="bg-primary text-on-primary px-6 py-2 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md tracking-wide">
+      Open Daily 10:00 AM – 11:00 PM · Complimentary Delivery on Orders Over $35 · Weekend Tables Now Open
+    </p>
+  </div>
+
+  <!-- Premium Storefront Navbar -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-6">
+      <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-editorial text-title-lg text-on-surface leading-none">FoodHub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tracking-wider uppercase mt-0.5">Craft Kitchen</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Customer Navigation">
+        <a href="../customer-home/CustomerHome.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Home</a>
+        <a href="../customer-menu/CustomerMenu.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Our Menu</a>
+        <a href="#experience" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About Us</a>
+        <a href="../customer-orders/CustomerOrders.html#reservations" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Reservations</a>
+        <a href="#footer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="../customer-orders/CustomerOrders.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span>Account</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" aria-label="Shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span id="nav-cart-count" class="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" class="hidden sm:inline-flex px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">Order Online</a>
+        <button id="cust-mobile-btn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="cust-mobile-nav" class="lg:hidden border-t border-outline bg-surface-container-lowest px-6 py-4 flex flex-col gap-3" hidden>
+      <a href="../customer-home/CustomerHome.html" class="font-label text-label-lg text-primary py-1">Home</a>
+      <a href="../customer-menu/CustomerMenu.html" class="font-label text-label-lg text-on-surface py-1">Our Menu</a>
+      <a href="#experience" class="font-label text-label-lg text-on-surface py-1">About Us</a>
+      <a href="../customer-orders/CustomerOrders.html#reservations" class="font-label text-label-lg text-on-surface py-1">Reservations</a>
+      <a href="../customer-orders/CustomerOrders.html" class="font-label text-label-lg text-on-surface py-1">My Orders &amp; Account</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 3. Editorial Split-Layout Hero -->
+    <section class="max-w-[1280px] mx-auto px-6 py-10 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-widest">Seasonal Craft Kitchen · Portland</span>
+          <h1 data-design-text-token="display-lg" class="font-editorial text-display-lg-mobile sm:text-display-lg text-on-surface text-balance leading-tight">
+            Honest Ingredients, Elevated Everyday Dining.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            From wood-fired sourdough pizzas and dry-aged burgers to slow-simmered pastas, every dish is prepared to order in our open kitchen for dine-in, takeaway, or doorstep delivery.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="../customer-menu/CustomerMenu.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span>Explore Menu</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../customer-orders/CustomerOrders.html#reservations" class="inline-flex items-center gap-2 px-6 py-3.5 rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span>Reserve a Table</span>
+            </a>
+          </div>
+          <div class="pt-4 border-t border-outline flex flex-wrap items-center gap-8">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">schedule</span>
+              <div>
+                <div class="font-title text-title-sm text-on-surface">Open Daily</div>
+                <div class="font-body text-body-sm text-on-surface-variant">10:00 AM – 11:00 PM</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">star</span>
+              <div>
+                <div class="font-title text-title-sm text-on-surface tabular-nums">4.9 / 5.0 Rating</div>
+                <div class="font-body text-body-sm text-on-surface-variant tabular-nums">1,240+ Verified Guests</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-lg overflow-hidden border border-outline shadow-sm bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUvmOKCiJ-uIi3pZzsWx_IqgHvnE-hEsxWmIJ9OUZAvTLxHJ9YgXpEi5mTeZeE8nfR5uq9Gx4oJE5ETyZ0LGCg-WobNx8BW54YI8S00GNbjkfYYQfBuE3pmLBQBaOxmmRMHZlZQacvWK12yc2Pjz2dNUo0GZ0O2GE-DdbtOLGHtCjlf4AUi06FsxJ4BP31Kap0SW4aTybVlieO-Tc9L-wm0iC4UadZp8Gu_NHZt9cVZ9ugV6taZ-bLGUg" alt="FoodHub table spread with artisan burger, pizza, and fresh salad" class="w-full h-[360px] sm:h-[460px] object-cover" data-stitch-original-src="64b9df250c22ab2d===../../images/cust_hero_table.jpg">
+            <div class="absolute bottom-5 left-5 right-5 sm:right-auto sm:max-w-xs bg-surface-container-lowest border border-outline rounded-md p-4 shadow-md flex items-center justify-between gap-4">
+              <div>
+                <div class="font-label text-label-sm text-primary uppercase tracking-wider">Tonight&#39;s Feature</div>
+                <div class="font-title text-title-md text-on-surface">Wood-Fired &amp; Smash Classics</div>
+              </div>
+              <a href="../customer-menu/CustomerMenu.html" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 hover:opacity-90" aria-label="Order tonight&#39;s feature">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Food Category Discovery (Image-Based Tiles) -->
+    <section class="bg-surface-container-low border-y border-outline py-14">
+      <div class="max-w-[1280px] mx-auto px-6 flex flex-col gap-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-label text-label-md text-primary uppercase tracking-widest">Browse By Craving</span>
+            <h2 class="font-editorial text-headline-lg text-on-surface mt-1">Explore Our Kitchen</h2>
+          </div>
+          <a href="../customer-menu/CustomerMenu.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">
+            <span>View Full Menu</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <a href="../customer-menu/CustomerMenu.html" class="group relative rounded-md overflow-hidden border border-outline bg-surface-container-lowest block">
+            <div class="h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCv1iXBuukbKq7E085jSWAaDl2XZGh9SGDXcRrfQzCzJyeTY19OTFA73_Hbk5gsVRCGxjPEkEJzxthfKH8jlzajyhP4ROqQYh7WOcy_sg_3g7U_wIPY8ED7_YR3e4NOMo4383TjwFvZ0huOM1pJb5bc3cK3m121ZPr0DFEpo25KXG7WuWKDKkiOSmpRpAdndUl0nTBjMIp1R_HU1lBX-7Ov3E1cUalyirBxVhJwjrfURlChGE5musVrOZ4oLLU" alt="Craft Burgers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="3c03cabd5612bd7e===../../images/dish_chicken_burger.jpg">
+            </div>
+            <div class="p-3.5 flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Burgers</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../customer-menu/CustomerMenu.html" class="group relative rounded-md overflow-hidden border border-outline bg-surface-container-lowest block">
+            <div class="h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4x3PFuJues5mVBGuiEsjlXm4nmfyKCTT9mMslq3JK0pjkRMVZyRtNzdTNElsNXS6dPmZY9JMYlhjEw3kQPJ1kWxRsX3a-F90iIAmB62Yh6PIBzp5KQpo2b0BIOJuJWejpXjhJRjz3Z5ES04BeO7TruPcFX92TVCB9s6NIk4BqoWaWxTzPY4dc_mRyC5xZ9mKjpXfZWaHzuaUugcYm7d6nK0IsS_vyQLthnj2q68vZDFb8Pa9hfE5DrF_GlVQ7ATU" alt="Artisan Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="50852b37ddf98ffd===../../images/dish_pizza_margherita.jpg">
+            </div>
+            <div class="p-3.5 flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Pizza</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../customer-menu/CustomerMenu.html" class="group relative rounded-md overflow-hidden border border-outline bg-surface-container-lowest block">
+            <div class="h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRnmhV13GRA7vdGgJd7U4QMsKZV1kmg4L2SuXCogqnfmjLRog7UHqoey9xh91WBR9DZPgUQc2blmlevGMi3h_Mny3NOl6y6k3kjOKDQ6svQdlQpY09GWjZwjTiC_mzzcG0Djsbi0cFRH-awcSix6krOyNrx_1O-4ag6m1BBFTEtQivb9C8QPpF8UwwdmqPxKnGf1keAXIATScTs3IbkmYaUezuOaguLw_sUsoPrtJ1QEMG9n1u38RjfcO-lNUFXw" alt="Fresh Pasta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="0d583d7f91810a21===../../images/dish_pasta_carbonara.jpg">
+            </div>
+            <div class="p-3.5 flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Pasta</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../customer-menu/CustomerMenu.html" class="group relative rounded-md overflow-hidden border border-outline bg-surface-container-lowest block">
+            <div class="h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrABUuDDIURZ9lq3N6HeNUomXvr6frIzIf9y5KIBUSz2FH1wuQox7_XSQgHqSPTM3agB7Ycaoij8dfgE-AKVjl5ExdzaEQGtXxCLCbjuyD8DaJBVhA5pNFF8q2_dR-_pDLljlRynJM7SZf8EPtgfeta_gSte0-clSHXARkFFhr526ODXTVwVHYijcja0OlM_i8kkQ1blqjxjX3HVFwM2Fhep9AsmUo9YA_6Ny5pg90HFbnzAq9MTMqkMqw" alt="Rice Meals" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="97b2870359772437===../../images/cust_rice_bowl.jpg">
+            </div>
+            <div class="p-3.5 flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Rice Meals</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../customer-menu/CustomerMenu.html" class="group relative rounded-md overflow-hidden border border-outline bg-surface-container-lowest block">
+            <div class="h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7ejYFa4Hn9GjpOxtal5JkV5xKFS3Ulq2Wd6-DBC2j5dM3BesIFNbG9LdyqylWy4fwSUlQLtXO4SFTz9oCgTadBpin38zWQmmZhSv0ZuumJ58QOgEEVaxeLAU8XXXanuzsvQe4j2jy8zrWY9vLFKuEiVjHJnJIHBEORtgCweJg134BEIOjf2n5K7KXXOGfmLuRXxwuh2QqG86A91czzuHk6RtjOFpl7yFfaeHpi4tr3JQ7HGh9mbtv800" alt="Craft Drinks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="1d604b0062c240a4===../../images/dish_iced_matcha.jpg">
+            </div>
+            <div class="p-3.5 flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Drinks</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../customer-menu/CustomerMenu.html" class="group relative rounded-md overflow-hidden border border-outline bg-surface-container-lowest block">
+            <div class="h-44 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXBYWncCPOduGTwasvjOZkcBPiGPsOIwTQH0ayeGbo2cBJeoFjuPRur3Xxkn63nWE4af1JrLHGoUcY1fN91HxEJwVKc6vv42W9SeV-fkebhZfMIjZ9tHQfXPZ0MWIyvvkjNz7BF1cbwWzBMVVErXKx5MQuVR-WDcWpktdKnjpUArKG-i_TVMVKyZKgp6G_AVcYktJe6zRQkhcvJRgW791Fkg8fUrc_C6dFMd4GqH7Uo09KP2ge27fUZZauyNnt" alt="House Desserts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="6af9666a7eabc575===../../images/dish_chocolate_cake.jpg">
+            </div>
+            <div class="p-3.5 flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Desserts</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Signature Dishes (Editorial Asymmetric Grid) -->
+    <section class="max-w-[1280px] mx-auto px-6 py-16 flex flex-col gap-10">
+      <div class="max-w-2xl">
+        <span class="font-label text-label-md text-primary uppercase tracking-widest">Signature Selections</span>
+        <h2 class="font-editorial text-headline-lg text-on-surface mt-1">Made with Passion, Served with Love</h2>
+        <p class="font-body text-body-lg text-on-surface-variant mt-2">Our most-requested plates, crafted daily from locally sourced produce and prime cuts.</p>
+      </div>
+
+      <!-- Top Row: 2 Featured Large Editorial Dishes -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="lg:col-span-7 bg-surface-container-lowest border border-outline rounded-md overflow-hidden grid grid-cols-1 sm:grid-cols-2">
+          <div class="h-64 sm:h-full bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhnj7djUaZT6okzpULHYgs_CWppUnuaGQOydcKFnNz_a8u78zv-WLjHIMZKJr1rZNDKcFsk4PAaYSpby03DXOPBfZvO70qK_a2KN3oaALW7md0rgKNiLq--ybTuKUco3mLAAo5-2T69XAUS6muOOpfRCTf199ybI_GKL7-ZV3ajwqB7MDrEwwoZ8PexD3ATeWQfP1LVAP54CudpfxM7gAmlCvn3c9IQoFGYKciX6E_5BM0gZdiQlt8gm_o5R4" alt="Grilled Ribeye Steak" class="w-full h-full object-cover" data-stitch-original-src="3a4e0d1d2d6b4205===../../images/dish_grilled_steak.jpg">
+          </div>
+          <div class="p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Chef&#39;s Choice</span>
+                <span class="font-label text-label-md text-on-surface tabular-nums">4.9 ★</span>
+              </div>
+              <h3 class="font-editorial text-headline-sm text-on-surface mt-1">12oz Prime Ribeye Steak</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Char-grilled over oak embers with rosemary garlic butter, roasted shallots, and sea salt.</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-outline">
+              <span class="font-headline text-headline-sm text-primary tabular-nums">$32.00</span>
+              <button type="button" onclick="quickAdd(&#39;12oz Prime Ribeye Steak&#39;)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lg:col-span-5 bg-surface-container-lowest border border-outline rounded-md overflow-hidden flex flex-col justify-between">
+          <div class="h-56 bg-surface-container-low relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCv1iXBuukbKq7E085jSWAaDl2XZGh9SGDXcRrfQzCzJyeTY19OTFA73_Hbk5gsVRCGxjPEkEJzxthfKH8jlzajyhP4ROqQYh7WOcy_sg_3g7U_wIPY8ED7_YR3e4NOMo4383TjwFvZ0huOM1pJb5bc3cK3m121ZPr0DFEpo25KXG7WuWKDKkiOSmpRpAdndUl0nTBjMIp1R_HU1lBX-7Ov3E1cUalyirBxVhJwjrfURlChGE5musVrOZ4oLLU" alt="Crispy Chicken Burger" class="w-full h-full object-cover" data-stitch-original-src="3c03cabd5612bd7e===../../images/dish_chicken_burger.jpg">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary border border-outline font-label text-label-sm">Most Popular</span>
+          </div>
+          <div class="p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-editorial text-headline-sm text-on-surface">Crispy Chicken Burger</h3>
+              <span class="font-label text-label-md text-on-surface tabular-nums">4.9 ★</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">Buttermilk fried chicken, aged Vermont cheddar, herb slaw on toasted brioche.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-outline">
+              <span class="font-headline text-headline-sm text-primary tabular-nums">$14.00</span>
+              <button type="button" onclick="quickAdd(&#39;Crispy Chicken Burger&#39;)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Second Row: 3 Varied Dishes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-surface-container-lowest border border-outline rounded-md overflow-hidden flex flex-col justify-between">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4x3PFuJues5mVBGuiEsjlXm4nmfyKCTT9mMslq3JK0pjkRMVZyRtNzdTNElsNXS6dPmZY9JMYlhjEw3kQPJ1kWxRsX3a-F90iIAmB62Yh6PIBzp5KQpo2b0BIOJuJWejpXjhJRjz3Z5ES04BeO7TruPcFX92TVCB9s6NIk4BqoWaWxTzPY4dc_mRyC5xZ9mKjpXfZWaHzuaUugcYm7d6nK0IsS_vyQLthnj2q68vZDFb8Pa9hfE5DrF_GlVQ7ATU" alt="Pizza Margherita" class="w-full h-56 object-cover" data-stitch-original-src="50852b37ddf98ffd===../../images/dish_pizza_margherita.jpg">
+          <div class="p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-on-surface">Wood-Fired Margherita</h3>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums">4.8 ★</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">72-hour sourdough crust, San Marzano tomatoes, fior di latte, sweet basil.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-outline">
+              <span class="font-title text-title-lg text-primary tabular-nums">$16.00</span>
+              <button type="button" onclick="quickAdd(&#39;Wood-Fired Margherita&#39;)" class="px-3.5 py-2 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline rounded-md overflow-hidden flex flex-col justify-between">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrABUuDDIURZ9lq3N6HeNUomXvr6frIzIf9y5KIBUSz2FH1wuQox7_XSQgHqSPTM3agB7Ycaoij8dfgE-AKVjl5ExdzaEQGtXxCLCbjuyD8DaJBVhA5pNFF8q2_dR-_pDLljlRynJM7SZf8EPtgfeta_gSte0-clSHXARkFFhr526ODXTVwVHYijcja0OlM_i8kkQ1blqjxjX3HVFwM2Fhep9AsmUo9YA_6Ny5pg90HFbnzAq9MTMqkMqw" alt="Seared Salmon Rice Bowl" class="w-full h-56 object-cover" data-stitch-original-src="97b2870359772437===../../images/cust_rice_bowl.jpg">
+          <div class="p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-on-surface">Seared Salmon Rice Bowl</h3>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums">4.9 ★</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Teriyaki glazed Atlantic salmon, jasmine rice, avocado, edamame, sesame.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-outline">
+              <span class="font-title text-title-lg text-primary tabular-nums">$21.00</span>
+              <button type="button" onclick="quickAdd(&#39;Seared Salmon Rice Bowl&#39;)" class="px-3.5 py-2 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline rounded-md overflow-hidden flex flex-col justify-between">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRnmhV13GRA7vdGgJd7U4QMsKZV1kmg4L2SuXCogqnfmjLRog7UHqoey9xh91WBR9DZPgUQc2blmlevGMi3h_Mny3NOl6y6k3kjOKDQ6svQdlQpY09GWjZwjTiC_mzzcG0Djsbi0cFRH-awcSix6krOyNrx_1O-4ag6m1BBFTEtQivb9C8QPpF8UwwdmqPxKnGf1keAXIATScTs3IbkmYaUezuOaguLw_sUsoPrtJ1QEMG9n1u38RjfcO-lNUFXw" alt="Spaghetti Carbonara" class="w-full h-56 object-cover" data-stitch-original-src="0d583d7f91810a21===../../images/dish_pasta_carbonara.jpg">
+          <div class="p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-on-surface">Artisan Carbonara</h3>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums">4.8 ★</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Bronze-die spaghetti, crispy pancetta, pecorino romano, cracked black pepper.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-outline">
+              <span class="font-title text-title-lg text-primary tabular-nums">$19.00</span>
+              <button type="button" onclick="quickAdd(&#39;Artisan Carbonara&#39;)" class="px-3.5 py-2 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Promotional Banner -->
+    <section class="relative overflow-hidden bg-primary text-on-primary">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzUVc5qP7Dd5rZDJwRbQeX_NCVRXOcN7_U3ueqRsTS8qg_kITiDo73M4RVmdaK3qK3dIVEsmiobLWos6_i7WDS0O3iLOwwwWhYrVtMPCSiG6Uy5cVf9h9yxU7buomCm1mtpI4Dc662Rc1cJwsNRPlW06_dyWh8ZlT9AExA5x0w3HZliu_QkExMMj_zcbXsqx90aQMRcKefhKTkykCr_yB-5WLwcnnA9nXhFWL8H7aPghymaqRwJ_cCa4s" alt="Chef plating sizzling herb-crusted steak" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="34982704dd2e63f2===../../images/cust_promo_feast.jpg">
+      <div class="absolute inset-0 bg-on-surface/70"></div>
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-20 lg:py-24">
+        <div class="max-w-xl flex flex-col gap-5">
+          <span class="font-label text-label-md text-secondary-container uppercase tracking-widest">Chef&#39;s Daily Tasting</span>
+          <h2 class="font-editorial text-display-lg-mobile sm:text-display-lg text-on-primary text-balance">Good Food. Great Moments.</h2>
+          <p class="font-body text-body-lg text-on-primary/90 text-pretty">
+            Discover our chef&#39;s special selections, prepared fresh every day with seasonal Pacific Northwest harvests and wood-fired craft.
+          </p>
+          <div class="pt-2">
+            <a href="../customer-menu/CustomerMenu.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95">
+              <span>Explore Chef&#39;s Specials</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Restaurant Experience Section -->
+    <section id="experience" class="max-w-[1280px] mx-auto px-6 py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-end">
+          <div class="col-span-8 rounded-md overflow-hidden border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDc5EGEyCwBQ3fNCm0UGtSDyjNXsEnFE12HESAa19nJYgYzH2SZ2v2G4rosmB1mEVpJOuHdRjzwK8mAx1SZfXRCPD7HAmubKmiKwS3iaSfj9zqq2dt9lGh8WS5DgpzaOmDNtvYcovA4UEWY1NmpN2i_W6lbZJGE5C00KCLhOrvkSqRKrabHy2aXKHxS5FlvoySuwOptXphKLyxT4dda0Ium8OwM56pTV9cKJEM1Tkw7XIFcNLcWGrBJ" alt="FoodHub forest green dining room interior" class="w-full h-80 object-cover" data-stitch-original-src="a7ef7011286b19a2===../../images/cust_interior.jpg">
+          </div>
+          <div class="col-span-4 flex flex-col gap-4">
+            <div class="rounded-md overflow-hidden border border-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAclyd16AWSeN21SWaEDxX6NpPkW1v_GV6YSsoXUxDk2ZhyDJ1Vv6I07YYgU6GzADXSlMGCUHFVslFVAVyys-FlJiBj9hAzSBZz1QNrTHQiGzgjI-Wx5O_vfakCyRbXsF2XZ_FeFkW3g2F2GKSv2YU7AtkBQ_PM-zyq341ml87cJgPgDnkhrrKt8RYD8C0MJQb6ySEjEEsZSpDkmUOVBJ-Gu9CE6gws9_xIG-G8nzNz3oKYPlpZ6Pe5VQ" alt="Executive Chef Mateo Alvarez" class="w-full h-44 object-cover" data-stitch-original-src="70c40622b77a5164===../../images/avatar_staff_2.jpg">
+            </div>
+            <div class="p-4 rounded-md bg-primary-container text-on-primary-container">
+              <div class="font-headline text-headline-md tabular-nums">100%</div>
+              <div class="font-body text-body-sm">Local Farm Produce</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <span class="font-label text-label-md text-primary uppercase tracking-widest">Our Story &amp; Atmosphere</span>
+          <h2 class="font-editorial text-headline-lg text-on-surface text-balance">A Warm Dining Room Built Around an Open Hearth</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Led by Executive Chef Mateo Alvarez, FoodHub was created to bridge neighborhood hospitality with culinary precision. Our dining room pairs deep forest green banquettes and natural oak tables with the energy of a live-fire kitchen.
+          </p>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Whether you join us for an unhurried dinner, pick up lunch on your walk, or host a celebration with friends, every plate receives the same care.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="../customer-orders/CustomerOrders.html#reservations" class="px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Reserve Your Experience</a>
+            <a href="../customer-menu/CustomerMenu.html" class="px-5 py-3 rounded border border-outline font-label text-label-lg text-on-surface hover:bg-surface-container-low">Browse Our Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Special Dining / Reservation Section -->
+    <section class="bg-surface-container-low border-y border-outline py-16">
+      <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <span class="font-label text-label-md text-primary uppercase tracking-widest">Table Reservations</span>
+          <h2 class="font-editorial text-headline-lg text-on-surface">Your Table Is Waiting</h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Reserve an intimate table for two or book our private dining alcove for groups up to 16 guests. Instant confirmation with zero booking fees.
+          </p>
+          <div class="grid grid-cols-2 gap-4 py-3 border-y border-outline">
+            <div>
+              <div class="font-title text-title-sm text-on-surface">Lunch &amp; Dinner</div>
+              <div class="font-body text-body-sm text-on-surface-variant">10:00 AM – 11:00 PM</div>
+            </div>
+            <div>
+              <div class="font-title text-title-sm text-on-surface">Group Bookings</div>
+              <div class="font-body text-body-sm text-on-surface-variant">Parties up to 16 guests</div>
+            </div>
+          </div>
+          <div>
+            <a href="../customer-orders/CustomerOrders.html#reservations" class="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+              <span>Book a Table Now</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-lg overflow-hidden border border-outline shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2jIP_8dixHNkNXEcHWJ7NVwPU_QOlrphOJ54koJo0tLnMY4FltyBB_FcaPAyVc1cmo9KYWLHVOIOo-Oktgfd_Md8jd-iPo5G3QBjPduMB1qmTRQNZkMm0zmQdNouY2hALBaYdsATjfSPXWEo8proyLF1F5mOONzxZBmFz-YU8GLsQpx59z4sPUR99NbUAOSRBIRFOiOT3VIity-tlxeRNL52F5nt80wVsPDLaKOVtoNhS-ULRU5e_cQqbGw" alt="Candlelit dinner table setting at FoodHub" class="w-full h-80 sm:h-96 object-cover" data-stitch-original-src="926a1b9643b10f6e===../../images/cust_dining_table.jpg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Customer Testimonials (Editorial Quote Layout) -->
+    <section class="max-w-[1280px] mx-auto px-6 py-16 lg:py-20 flex flex-col gap-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase tracking-widest">Guest Stories</span>
+          <h2 class="font-editorial text-headline-lg text-on-surface mt-1">Loved by Diners Across Town</h2>
+        </div>
+        <div class="font-label text-label-lg text-on-surface tabular-nums">4.9 ★ Average Across 1,240+ Reviews</div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Featured Large Pull Quote -->
+        <blockquote class="lg:col-span-7 bg-primary text-on-primary rounded-md p-8 sm:p-10 flex flex-col justify-between gap-6">
+          <div class="font-label text-label-md text-secondary-container">5.0 ★★★★★ · Dine-In &amp; Delivery Regular</div>
+          <p class="font-editorial text-headline-md text-on-primary leading-relaxed text-pretty">
+            “FoodHub is our go-to for Friday night dinners. The 12oz Ribeye and Wood-Fired Margherita arrive with the kind of care you rarely see, whether we&#39;re seated by the window or ordering from home.”
+          </p>
+          <footer class="flex items-center gap-3.5 pt-4 border-t border-on-primary/15">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAllG1DSctVhZoUabYCxeoD51f6dS0hvq9rfsTC-DGcxyfFoDG4FkxX0BM0Y1OO9p0DDRF1SMtjVFuIu3f_rB95aqsE582QglMWgzmI56XHqoYgXPxHTlmxJryeCL0C_MUDCj5b9Fg97_TU24IcN52jRP0_ZJvVu-7wKDc-c1w-HdzdAvL9YEgYQwG19MQf0lZnNBiMCckYkYq7GX4rudKykzaE97K4wNeJ9jeEHufy_aKashRCF3O9" alt="Elena Rostova" class="w-11 h-11 rounded-full object-cover border border-on-primary/25" data-stitch-original-src="151b2c0659b28787===../../images/cust_avatar_1.jpg">
+            <div>
+              <div class="font-title text-title-md text-on-primary">Elena Rostova</div>
+              <div class="font-body text-body-sm text-on-primary/75">Portland Local Guide</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <!-- Two Stacked Supporting Reviews -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <blockquote class="border-l-2 border-primary pl-6 py-2 flex flex-col gap-3">
+            <div class="font-label text-label-md text-warning">5.0 ★★★★★</div>
+            <p class="font-body text-body-lg text-on-surface">
+              “Booked a table for six in under thirty seconds. Warm, attentive service and the Crispy Chicken Burger is unmatched.”
+            </p>
+            <footer class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7fSS-S3dBgJe1B3KDxHmI61q3Dy1i0Ctnuy7jcx6LTqIHu1dY2VfWysGdk1gibp-_bM8W-zXiVrg_MjgYU01Atvxe4P1US07qOeMs11eCHRNCNe8RSq1ZZJAzBaVe9OTidvo1eiqWDY05wbpJVhsVEerncoSHsYpAti-m2_ex82dCcHk8a5eL6ZmApENiUhton5k-yI9dPOR_UoUMPI5yi3XFoOq3UpMqBwDgrlLhvhhUUSjPp4XK" alt="Marcus Vance" class="w-9 h-9 rounded-full object-cover border border-outline" data-stitch-original-src="7b2ea4346965ea53===../../images/cust_avatar_2.jpg">
+              <div>
+                <div class="font-title text-title-sm text-on-surface">Marcus Vance</div>
+                <div class="font-body text-body-sm text-on-surface-variant">Verified Guest</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="border-l-2 border-secondary pl-6 py-2 flex flex-col gap-3">
+            <div class="font-label text-label-md text-warning">5.0 ★★★★★</div>
+            <p class="font-body text-body-lg text-on-surface">
+              “The live order tracker made pickup effortless—walked in right as my salmon rice bowl came off the pass.”
+            </p>
+            <footer class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV79S2xyRhX8sHMMBM4fTG1LEP4BwyDi8iKx9nUc50ZL-s4JOBhhFq6eWQ9QM4UoeDl64M2veA-_j39Gd2RZKHxCxhB7OBuwKlZyLA0RmBGqQCxa6K4d-fdYZzETg4EGORToyOLuyIg4IjCelGlTsGQT7FymmwASdQBIPXULHeu7E33ZqOUWC_QuEnvUOxSS0lkLnMJXKWDECrzaQwf6szq0mGmPlrmhxiiY7ZSBof5fNPXfhsn7tfVA" alt="Nadia Patel" class="w-9 h-9 rounded-full object-cover border border-outline" data-stitch-original-src="e6c9d59a742d8688===../../images/avatar_staff_1.jpg">
+              <div>
+                <div class="font-title text-title-sm text-on-surface">Nadia Patel</div>
+                <div class="font-body text-body-sm text-on-surface-variant">Takeaway Guest</div>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Newsletter / Final CTA -->
+    <section class="bg-primary-container border-t border-outline py-14">
+      <div class="max-w-[1280px] mx-auto px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-lg flex flex-col gap-2">
+          <h2 class="font-editorial text-headline-lg text-on-primary-container">Something Delicious Is Coming.</h2>
+          <p class="font-body text-body-md text-on-primary-container/85">
+            Join our table list for seasonal menu previews, chef tasting invites, and exclusive subscriber offers.
+          </p>
+        </div>
+
+        <form id="newsletter-form" class="w-full max-w-md flex flex-col gap-2" novalidate>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <label for="nl-email" class="sr-only">Email address</label>
+            <input id="nl-email" type="email" required placeholder="Enter your email address" class="flex-1 px-4 py-3 rounded border border-outline bg-surface-container-lowest font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="submit" class="px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 shrink-0">Subscribe</button>
+          </div>
+          <p id="nl-feedback" class="font-body text-body-sm text-on-primary-container" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Comprehensive Premium Footer -->
+  <footer id="footer" class="bg-primary text-on-primary pt-14 pb-8">
+    <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-on-primary/15">
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+          </div>
+          <span class="font-editorial text-title-lg text-on-primary">FoodHub</span>
+        </div>
+        <p class="font-body text-body-md text-on-primary/80 max-w-xs">
+          A contemporary neighborhood craft kitchen serving seasonal plates, wood-fired pizzas, and honest hospitality.
+        </p>
+        <div class="flex items-center gap-3 pt-1">
+          <a href="#footer" aria-label="Instagram" class="w-9 h-9 rounded border border-on-primary/20 flex items-center justify-center text-on-primary/85 hover:bg-on-primary/10">IG</a>
+          <a href="#footer" aria-label="Facebook" class="w-9 h-9 rounded border border-on-primary/20 flex items-center justify-center text-on-primary/85 hover:bg-on-primary/10">FB</a>
+          <a href="#footer" aria-label="X" class="w-9 h-9 rounded border border-on-primary/20 flex items-center justify-center text-on-primary/85 hover:bg-on-primary/10">X</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 flex flex-col gap-3">
+        <h3 class="font-title text-title-sm text-on-primary uppercase tracking-wider">Quick Links</h3>
+        <ul class="flex flex-col gap-2 font-body text-body-md text-on-primary/80">
+          <li><a href="../customer-home/CustomerHome.html" class="hover:text-on-primary">Home</a></li>
+          <li><a href="../customer-menu/CustomerMenu.html" class="hover:text-on-primary">Our Menu</a></li>
+          <li><a href="#experience" class="hover:text-on-primary">About Us</a></li>
+          <li><a href="../customer-orders/CustomerOrders.html#reservations" class="hover:text-on-primary">Reservations</a></li>
+          <li><a href="../customer-orders/CustomerOrders.html" class="hover:text-on-primary">Track My Order</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <h3 class="font-title text-title-sm text-on-primary uppercase tracking-wider">Menu Categories</h3>
+        <ul class="flex flex-col gap-2 font-body text-body-md text-on-primary/80">
+          <li><a href="../customer-menu/CustomerMenu.html" class="hover:text-on-primary">Craft Burgers &amp; Sides</a></li>
+          <li><a href="../customer-menu/CustomerMenu.html" class="hover:text-on-primary">Wood-Fired Pizza</a></li>
+          <li><a href="../customer-menu/CustomerMenu.html" class="hover:text-on-primary">Fresh Pasta &amp; Steaks</a></li>
+          <li><a href="../customer-menu/CustomerMenu.html" class="hover:text-on-primary">Rice Bowls &amp; Salads</a></li>
+          <li><a href="../customer-menu/CustomerMenu.html" class="hover:text-on-primary">Drinks &amp; House Desserts</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <h3 class="font-title text-title-sm text-on-primary uppercase tracking-wider">Visit &amp; Hours</h3>
+        <div class="font-body text-body-md text-on-primary/80 flex flex-col gap-2">
+          <p>742 Evergreen Terrace, Suite 100<br>Portland, OR 97205</p>
+          <p class="tabular-nums">+1 (555) 842-1900<br>hello@foodhubkitchen.com</p>
+          <p>Mon – Sun: 10:00 AM – 11:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-[1280px] mx-auto px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-primary/70">
+      <span>© 2026 FoodHub Bistro &amp; Kitchen. All rights reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="#footer" class="hover:text-on-primary">Privacy Policy</a>
+        <a href="#footer" class="hover:text-on-primary">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg border border-on-primary/15 flex items-center gap-2.5 font-label text-label-lg" hidden role="status">
+    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Added to cart</span>
+  </div>
+
+  <script>
+    (function () {
+      var count = 2;
+      window.quickAdd = function (dish) {
+        count += 1;
+        document.getElementById('nav-cart-count').textContent = count;
+        var t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = 'Added ' + dish + ' to cart';
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 2600);
+      };
+
+      document.getElementById('cust-mobile-btn').addEventListener('click', function () {
+        var nav = document.getElementById('cust-mobile-nav');
+        nav.hidden = !nav.hidden;
+      });
+
+      document.getElementById('newsletter-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('nl-email');
+        var fb = document.getElementById('nl-feedback');
+        if (!input.value || input.value.indexOf('@') === -1) {
+          fb.textContent = 'Please enter a valid email address.';
+          fb.className = 'font-body text-body-sm text-error';
+          fb.hidden = false;
+          return;
+        }
+        fb.textContent = 'Thank you for subscribing! Check your inbox for your welcome offer.';
+        fb.className = 'font-body text-body-sm text-on-primary-container font-medium';
+        fb.hidden = false;
+        input.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

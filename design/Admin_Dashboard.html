@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — FoodHub Restaurant Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72164e9c34b44ff9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174D3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F2ED',
+        'on-primary-container': '#174D3A',
+        'secondary': '#20A36B',
+        'on-secondary': '#002111',
+        'secondary-container': '#E8F6EF',
+        'on-secondary-container': '#174D3A',
+        'surface': '#F8FAF8',
+        'on-surface': '#202923',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F2',
+        'surface-container': '#EAF0EC',
+        'on-surface-variant': '#55615B',
+        'muted': '#78847D',
+        'outline': '#E7ECE8',
+        'outline-variant': '#D9E6DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F6EE',
+        'on-success-container': '#125232',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Admin Sidebar -->
+    <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-screen w-64 shrink-0 bg-primary text-on-primary flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0" aria-label="Primary Navigation">
+      <div class="flex flex-col gap-6 p-4">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="#" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+            <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+            </div>
+            <div class="sidebar-label flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary leading-tight">FoodHub</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/70">Restaurant Admin</span>
+            </div>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-on-primary/75 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary/80 hover:bg-on-primary/10">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="flex flex-col gap-5" aria-label="Sidebar Menu">
+          <!-- Overview -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Overview</span>
+            <a href="#dashboard" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-secondary text-on-secondary font-label transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span>
+              </span>
+            </a>
+            <a href="#orders" class="flex items-center justify-between px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Orders</span>
+              </span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-error text-on-error font-label tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">8</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Restaurant Management -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Restaurant Management</span>
+            <a href="#food-menu" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Food Menu</span>
+            </a>
+            <a href="#categories" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Categories</span>
+            </a>
+            <a href="#tables" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_restaurant</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Tables &amp; Reservations</span>
+            </a>
+          </div>
+
+          <!-- Business Management -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Business Management</span>
+            <a href="#customers" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Customers</span>
+            </a>
+            <a href="#staff" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff</span>
+            </a>
+            <a href="#payments" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Payments &amp; Expenses</span>
+            </a>
+            <a href="#reports" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Reports &amp; Analytics</span>
+            </a>
+          </div>
+
+          <!-- System -->
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">System</span>
+            <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="p-4 border-t border-on-primary/15">
+        <button type="button" class="w-full flex items-center justify-between gap-3 p-2 rounded hover:bg-on-primary/10 transition-colors duration-state-change text-left">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlmdGFEFaKDjwZHSER6yVCQQZkkvb0yg3PCtQptz_-5kT89qTHsUN7Hzpg5Ypjv2SqFkaWjFHPpbUJvPagIAtdF8rx74giP0Oppu6ajIW8Y16EE0YPx9LyUlMTe3ZpemJkhbmzYTU7ljbDWFAqcGN1blPlqATWLFhnbFf3ULmxlZ4qnTKVZbQ-j3OhoOLswEyg69s4wXOWRSwv77P1hoHypcNcAH6iEX1Y0iYbAz6wZgG2Oef6" alt="Daniel Mercer" class="w-9 h-9 rounded-full object-cover shrink-0 border border-on-primary/20" data-stitch-original-src="5c4f8c5ce940552e===../../images/avatar_admin.jpg">
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary truncate">Daniel Mercer</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">Admin</span>
+            </div>
+          </div>
+          <span class="sidebar-label material-symbols-outlined text-[18px] text-on-primary/70 shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative w-full max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Global search" placeholder="Search orders, food items, customers..." class="w-full pl-9 pr-4 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Header Utilities -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+          </div>
+
+          <div class="h-6 w-px bg-outline hidden sm:block" aria-hidden="true"></div>
+
+          <button type="button" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlmdGFEFaKDjwZHSER6yVCQQZkkvb0yg3PCtQptz_-5kT89qTHsUN7Hzpg5Ypjv2SqFkaWjFHPpbUJvPagIAtdF8rx74giP0Oppu6ajIW8Y16EE0YPx9LyUlMTe3ZpemJkhbmzYTU7ljbDWFAqcGN1blPlqATWLFhnbFf3ULmxlZ4qnTKVZbQ-j3OhoOLswEyg69s4wXOWRSwv77P1hoHypcNcAH6iEX1Y0iYbAz6wZgG2Oef6" alt="Daniel Mercer" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="5c4f8c5ce940552e===../../images/avatar_admin.jpg">
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-on-surface">Daniel Mercer</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant hidden sm:inline" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Breadcrumb, Page Title & Date Range Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+              <span>Overview</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              <span class="text-on-surface">Dashboard</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Dashboard</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Here&#39;s what&#39;s happening at your restaurant today.</p>
+          </div>
+
+          <div class="flex items-center gap-3 self-start sm:self-end">
+            <label for="date-range-select" class="sr-only">Date range</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">calendar_today</span>
+              <select id="date-range-select" class="pl-9 pr-8 py-2 rounded border border-outline bg-surface-container-lowest font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
+                <option value="7d" selected>Last 7 Days</option>
+                <option value="today">Today</option>
+                <option value="30d">Last 30 Days</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <section aria-label="Key Performance Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+          <!-- Total Revenue -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+                </div>
+                <div>
+                  <h2 id="kpi-revenue" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$28,750</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Total Revenue</p>
+                </div>
+              </div>
+              <span id="kpi-revenue-delta" data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-1 rounded-full tabular-nums">+12%</span>
+            </header>
+          </article>
+
+          <!-- Total Orders -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+                </div>
+                <div>
+                  <h2 id="kpi-orders" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">142</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Total Orders</p>
+                </div>
+              </div>
+              <span id="kpi-orders-delta" data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-1 rounded-full tabular-nums">+8%</span>
+            </header>
+          </article>
+
+          <!-- Pending Orders -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+                </div>
+                <div>
+                  <h2 id="kpi-pending" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">18</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pending Orders</p>
+                </div>
+              </div>
+              <span id="kpi-pending-delta" data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container bg-warning-container px-2.5 py-1 rounded-full tabular-nums">+3%</span>
+            </header>
+          </article>
+
+          <!-- Total Customers -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+                </div>
+                <div>
+                  <h2 id="kpi-customers" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">820</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Total Customers</p>
+                </div>
+              </div>
+              <span id="kpi-customers-delta" data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container bg-secondary-container px-2.5 py-1 rounded-full tabular-nums">+5%</span>
+            </header>
+          </article>
+        </section>
+
+        <!-- Charts Row: Revenue Overview & Order Status -->
+        <section aria-label="Revenue and Order Analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Revenue Overview Line Chart -->
+          <article class="lg:col-span-8 bg-surface-container-lowest border border-outline rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+            <header class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Revenue Overview</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Daily gross revenue comparison</p>
+              </div>
+              <div class="flex items-center gap-5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">This Week</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-muted" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Last Week</span>
+                </div>
+              </div>
+            </header>
+
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 680 240" class="w-full h-56 min-w-[460px]" role="img" aria-label="Revenue overview line chart showing upward trend from Monday to Sunday">
+                <defs>
+                  <linearGradient id="revenueAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#20A36B" stop-opacity="0.18"></stop>
+                    <stop offset="100%" stop-color="#20A36B" stop-opacity="0.01"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Horizontal Grid Lines -->
+                <g stroke="#E7ECE8" stroke-width="1">
+                  <line x1="48" y1="24" x2="656" y2="24"></line>
+                  <line x1="48" y1="68" x2="656" y2="68"></line>
+                  <line x1="48" y1="112" x2="656" y2="112"></line>
+                  <line x1="48" y1="156" x2="656" y2="156"></line>
+                  <line x1="48" y1="200" x2="656" y2="200"></line>
+                </g>
+                <!-- Y-Axis Labels -->
+                <g fill="#55615B" font-family="Inter, sans-serif" font-size="12" text-anchor="end">
+                  <text x="38" y="28">$40k</text>
+                  <text x="38" y="72">$30k</text>
+                  <text x="38" y="116">$20k</text>
+                  <text x="38" y="160">$10k</text>
+                  <text x="38" y="204">$0k</text>
+                </g>
+                <!-- X-Axis Labels -->
+                <g fill="#55615B" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+                  <text x="64" y="226">Mon</text>
+                  <text x="160" y="226">Tue</text>
+                  <text x="256" y="226">Wed</text>
+                  <text x="352" y="226">Thu</text>
+                  <text x="448" y="226">Fri</text>
+                  <text x="544" y="226">Sat</text>
+                  <text x="640" y="226">Sun</text>
+                </g>
+                <!-- Last Week Dashed Line -->
+                <path d="M64,178 C112,165 136,144 160,148 C192,152 224,136 256,134 C296,132 320,124 352,118 C392,110 416,120 448,128 C488,138 512,130 544,116 C584,100 612,92 640,86" fill="none" stroke="#78847D" stroke-width="2" stroke-dasharray="5 5"></path>
+                <!-- This Week Area & Line -->
+                <path id="revenue-area" d="M64,152 C112,130 136,112 160,110 C196,108 224,104 256,94 C296,82 320,68 352,66 C392,64 416,74 448,82 C488,92 512,86 544,72 C584,56 612,48 640,42 L640,200 L64,200 Z" fill="url(#revenueAreaGrad)"></path>
+                <path id="revenue-line" d="M64,152 C112,130 136,112 160,110 C196,108 224,104 256,94 C296,82 320,68 352,66 C392,64 416,74 448,82 C488,92 512,86 544,72 C584,56 612,48 640,42" fill="none" stroke="#20A36B" stroke-width="2.5" stroke-linecap="round"></path>
+                <!-- Data Points -->
+                <g fill="#FFFFFF" stroke="#20A36B" stroke-width="2.5">
+                  <circle cx="64" cy="152" r="4"></circle>
+                  <circle cx="160" cy="110" r="4"></circle>
+                  <circle cx="256" cy="94" r="4"></circle>
+                  <circle cx="352" cy="66" r="4"></circle>
+                  <circle cx="448" cy="82" r="4"></circle>
+                  <circle cx="544" cy="72" r="4"></circle>
+                  <circle cx="640" cy="42" r="4"></circle>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Order Status Donut Chart -->
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+            <header>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Order Status</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live breakdown of active &amp; completed orders</p>
+            </header>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center gap-6 my-auto">
+              <!-- Donut SVG (r=64, circumference ≈ 402.12) -->
+              <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 160 160" class="w-40 h-40 -rotate-90" role="img" aria-label="Order status donut chart: 37% completed, 28% ready, 22% preparing, 13% pending">
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#EAF0EC" stroke-width="18"></circle>
+                  <!-- Completed 37% (139.5 / 377) -->
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#1B7A4B" stroke-width="18" stroke-dasharray="139.5 377" stroke-dashoffset="0"></circle>
+                  <!-- Ready 28% (105.6 / 377) -->
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#20A36B" stroke-width="18" stroke-dasharray="105.6 377" stroke-dashoffset="-139.5"></circle>
+                  <!-- Preparing 22% (82.9 / 377) -->
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#2563EB" stroke-width="18" stroke-dasharray="82.9 377" stroke-dashoffset="-245.1"></circle>
+                  <!-- Pending 13% (49.0 / 377) -->
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#D97706" stroke-width="18" stroke-dasharray="49.0 377" stroke-dashoffset="-328.0"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span id="donut-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">142</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Total</span>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <ul class="flex flex-col gap-3 w-full max-w-[200px]">
+                <li class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pending</span>
+                  </span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">13%</span>
+                </li>
+                <li class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-info" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Preparing</span>
+                  </span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">22%</span>
+                </li>
+                <li class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ready</span>
+                  </span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">28%</span>
+                </li>
+                <li class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Completed</span>
+                  </span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">37%</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Row: Recent Orders, Popular Dishes, Low Stock Alerts -->
+        <section aria-label="Operational Lists" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Recent Orders Table -->
+          <article class="lg:col-span-6 bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Recent Orders</h2>
+              <a href="#orders" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span data-design-text-token="label-md">View All</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </header>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline">
+                    <th scope="col" class="pb-2.5 pr-3 font-label text-label-md text-on-surface-variant">Order</th>
+                    <th scope="col" class="pb-2.5 px-3 font-label text-label-md text-on-surface-variant">Status</th>
+                    <th scope="col" class="pb-2.5 px-3 font-label text-label-md text-on-surface-variant text-right">Amount</th>
+                    <th scope="col" class="pb-2.5 pl-3 font-label text-label-md text-on-surface-variant text-right">Time</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3 pr-3">
+                      <div class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCv1iXBuukbKq7E085jSWAaDl2XZGh9SGDXcRrfQzCzJyeTY19OTFA73_Hbk5gsVRCGxjPEkEJzxthfKH8jlzajyhP4ROqQYh7WOcy_sg_3g7U_wIPY8ED7_YR3e4NOMo4383TjwFvZ0huOM1pJb5bc3cK3m121ZPr0DFEpo25KXG7WuWKDKkiOSmpRpAdndUl0nTBjMIp1R_HU1lBX-7Ov3E1cUalyirBxVhJwjrfURlChGE5musVrOZ4oLLU" alt="Crispy Chicken Burger" class="w-10 h-10 rounded object-cover shrink-0 border border-outline" data-stitch-original-src="3c03cabd5612bd7e===../../images/dish_chicken_burger.jpg">
+                        <div>
+                          <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-1001</div>
+                          <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Crispy Chicken Burger</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-3 text-right font-body text-body-md text-on-surface tabular-nums">$18.50</td>
+                    <td class="py-3 pl-3 text-right font-body text-body-sm text-on-surface-variant tabular-nums">2m ago</td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3 pr-3">
+                      <div class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4x3PFuJues5mVBGuiEsjlXm4nmfyKCTT9mMslq3JK0pjkRMVZyRtNzdTNElsNXS6dPmZY9JMYlhjEw3kQPJ1kWxRsX3a-F90iIAmB62Yh6PIBzp5KQpo2b0BIOJuJWejpXjhJRjz3Z5ES04BeO7TruPcFX92TVCB9s6NIk4BqoWaWxTzPY4dc_mRyC5xZ9mKjpXfZWaHzuaUugcYm7d6nK0IsS_vyQLthnj2q68vZDFb8Pa9hfE5DrF_GlVQ7ATU" alt="Pizza Margherita" class="w-10 h-10 rounded object-cover shrink-0 border border-outline" data-stitch-original-src="50852b37ddf98ffd===../../images/dish_pizza_margherita.jpg">
+                        <div>
+                          <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-1000</div>
+                          <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pizza Margherita</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Preparing</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-3 text-right font-body text-body-md text-on-surface tabular-nums">$24.00</td>
+                    <td class="py-3 pl-3 text-right font-body text-body-sm text-on-surface-variant tabular-nums">5m ago</td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3 pr-3">
+                      <div class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8jAH_jKN7moPxOtWDBe7pPKZIH1ct9lfsNpPhcJyFfHWPjwwVvfL2pMbE7eaW4BGqwJEPNyMk048XwwJVNN_sXmuEecJOi7WwyxBENfytRlYXYiOZ_ah3iC2fBwGTAE8ulj3qxao84yV7efbZLRAJgY_96iRPa-E7XDVx0hwNw_pYoQIcU7-8me4Yvjn8Z9E-B6jgt-9WfU74qmjvUuuqxzNPoNpWohFyQxZ1AiSvCrz04kr9yBdMmiR-jg" alt="Caesar Salad" class="w-10 h-10 rounded object-cover shrink-0 border border-outline" data-stitch-original-src="b7f3f9e92be8d97e===../../images/dish_caesar_salad.jpg">
+                        <div>
+                          <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-0999</div>
+                          <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Grilled Caesar Salad</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-3 text-right font-body text-body-md text-on-surface tabular-nums">$15.00</td>
+                    <td class="py-3 pl-3 text-right font-body text-body-sm text-on-surface-variant tabular-nums">8m ago</td>
+                  </tr>
+
+                  <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3 pr-3">
+                      <div class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCD04gLVcmx82IchWspL1tAh9VO0jzRCyi6V2WeA8YoRJuoze9LFn9V9bsoUBqTxOo0aTqCI19PE01UnJfzjiWXyG5N3qpNqi9iqb-bt_Jm2UugH2zYdnUL0eRvwIUsS4HvxSRq8udzKQxDvolsGRnnJwwYS9UMTpc_b_AefHXo6KK1NYP_o7-juCHRGAjyvJMFhP6Z6GJTSZbCVWmJBoPSmVwDpivjuR3E1kg_bPC-GZctO_yLAQPzHrmYfg" alt="Sea Salt Fries" class="w-10 h-10 rounded object-cover shrink-0 border border-outline" data-stitch-original-src="07fe269477741f04===../../images/dish_french_fries.jpg">
+                        <div>
+                          <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-0998</div>
+                          <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Crispy Fries &amp; Dip</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-3">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Completed</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-3 text-right font-body text-body-md text-on-surface tabular-nums">$12.50</td>
+                    <td class="py-3 pl-3 text-right font-body text-body-sm text-on-surface-variant tabular-nums">12m ago</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Popular Dishes -->
+          <article class="lg:col-span-3 bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Popular Dishes</h2>
+              <a href="#food-menu" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span data-design-text-token="label-md">View All</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </header>
+
+            <ul class="flex flex-col gap-4">
+              <li class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCv1iXBuukbKq7E085jSWAaDl2XZGh9SGDXcRrfQzCzJyeTY19OTFA73_Hbk5gsVRCGxjPEkEJzxthfKH8jlzajyhP4ROqQYh7WOcy_sg_3g7U_wIPY8ED7_YR3e4NOMo4383TjwFvZ0huOM1pJb5bc3cK3m121ZPr0DFEpo25KXG7WuWKDKkiOSmpRpAdndUl0nTBjMIp1R_HU1lBX-7Ov3E1cUalyirBxVhJwjrfURlChGE5musVrOZ4oLLU" alt="Crispy Chicken Burger" class="w-11 h-11 rounded object-cover shrink-0 border border-outline" data-stitch-original-src="3c03cabd5612bd7e===../../images/dish_chicken_burger.jpg">
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Chicken Burger</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums shrink-0">64 sold</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full w-4/5"></div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4x3PFuJues5mVBGuiEsjlXm4nmfyKCTT9mMslq3JK0pjkRMVZyRtNzdTNElsNXS6dPmZY9JMYlhjEw3kQPJ1kWxRsX3a-F90iIAmB62Yh6PIBzp5KQpo2b0BIOJuJWejpXjhJRjz3Z5ES04BeO7TruPcFX92TVCB9s6NIk4BqoWaWxTzPY4dc_mRyC5xZ9mKjpXfZWaHzuaUugcYm7d6nK0IsS_vyQLthnj2q68vZDFb8Pa9hfE5DrF_GlVQ7ATU" alt="Pizza Margherita" class="w-11 h-11 rounded object-cover shrink-0 border border-outline" data-stitch-original-src="50852b37ddf98ffd===../../images/dish_pizza_margherita.jpg">
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Pizza Margherita</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums shrink-0">51 sold</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full w-2/3"></div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCD04gLVcmx82IchWspL1tAh9VO0jzRCyi6V2WeA8YoRJuoze9LFn9V9bsoUBqTxOo0aTqCI19PE01UnJfzjiWXyG5N3qpNqi9iqb-bt_Jm2UugH2zYdnUL0eRvwIUsS4HvxSRq8udzKQxDvolsGRnnJwwYS9UMTpc_b_AefHXo6KK1NYP_o7-juCHRGAjyvJMFhP6Z6GJTSZbCVWmJBoPSmVwDpivjuR3E1kg_bPC-GZctO_yLAQPzHrmYfg" alt="French Fries" class="w-11 h-11 rounded object-cover shrink-0 border border-outline" data-stitch-original-src="07fe269477741f04===../../images/dish_french_fries.jpg">
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">French Fries</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums shrink-0">43 sold</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full w-1/2"></div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Low Stock Alerts -->
+          <article class="lg:col-span-3 bg-surface-container-lowest border border-outline rounded-md p-5 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Low Stock Alerts</h2>
+              <a href="#food-menu" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span data-design-text-token="label-md">View All</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </header>
+
+            <ul class="flex flex-col gap-3">
+              <li class="flex items-center gap-3 p-3 rounded bg-error-container/50 border border-outline">
+                <div class="w-9 h-9 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Chicken Breast</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">Only 5 kg left</div>
+                </div>
+              </li>
+
+              <li class="flex items-center gap-3 p-3 rounded bg-warning-container/50 border border-outline">
+                <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Mozzarella Cheese</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">Only 2 kg left</div>
+                </div>
+              </li>
+
+              <li class="flex items-center gap-3 p-3 rounded bg-error-container/50 border border-outline">
+                <div class="w-9 h-9 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">San Marzano Sauce</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">Only 1 bottle left</div>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('admin-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var labels = document.querySelectorAll('.sidebar-label');
+      var collapsed = false;
+
+      function openMobile() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+
+      function closeMobile() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+
+      if (mobileBtn) mobileBtn.addEventListener('click', openMobile);
+      if (closeBtn) closeBtn.addEventListener('click', closeMobile);
+      if (backdrop) backdrop.addEventListener('click', closeMobile);
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          if (collapsed) {
+            sidebar.classList.remove('w-64');
+            sidebar.classList.add('w-20');
+            labels.forEach(function (el) { el.classList.add('lg:hidden'); });
+          } else {
+            sidebar.classList.remove('w-20');
+            sidebar.classList.add('w-64');
+            labels.forEach(function (el) { el.classList.remove('lg:hidden'); });
+          }
+        });
+      }
+
+      var rangeSelect = document.getElementById('date-range-select');
+      var metrics = {
+        '7d': { rev: '$28,750', revD: '+12%', ord: '142', ordD: '+8%', pen: '18', penD: '+3%', cus: '820', cusD: '+5%' },
+        'today': { rev: '$4,280', revD: '+6%', ord: '24', ordD: '+4%', pen: '8', penD: '-2%', cus: '19', cusD: '+3%' },
+        '30d': { rev: '$118,420', revD: '+18%', ord: '612', ordD: '+14%', pen: '18', penD: '+1%', cus: '1,480', cusD: '+11%' }
+      };
+
+      if (rangeSelect) {
+        rangeSelect.addEventListener('change', function (e) {
+          var d = metrics[e.target.value] || metrics['7d'];
+          document.getElementById('kpi-revenue').textContent = d.rev;
+          document.getElementById('kpi-revenue-delta').textContent = d.revD;
+          document.getElementById('kpi-orders').textContent = d.ord;
+          document.getElementById('kpi-orders-delta').textContent = d.ordD;
+          document.getElementById('kpi-pending').textContent = d.pen;
+          document.getElementById('kpi-pending-delta').textContent = d.penD;
+          document.getElementById('kpi-customers').textContent = d.cus;
+          document.getElementById('kpi-customers-delta').textContent = d.cusD;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

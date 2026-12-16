@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu &amp; Checkout — FoodHub Craft Kitchen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72164e9c34b44ff9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174D3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F2ED',
+        'on-primary-container': '#174D3A',
+        'secondary': '#20A36B',
+        'on-secondary': '#002111',
+        'secondary-container': '#E8F6EF',
+        'on-secondary-container': '#174D3A',
+        'surface': '#F8FAF8',
+        'on-surface': '#202923',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F2',
+        'surface-container': '#EAF0EC',
+        'on-surface-variant': '#55615B',
+        'muted': '#78847D',
+        'outline': '#E7ECE8',
+        'outline-variant': '#D9E6DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F6EE',
+        'on-success-container': '#125232',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Slim Announcement Bar -->
+  <div class="bg-primary text-on-primary px-6 py-2 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md tracking-wide">
+      Open Daily 10:00 AM – 11:00 PM · Complimentary Delivery on Orders Over $35 · Weekend Tables Now Open
+    </p>
+  </div>
+
+  <!-- Premium Storefront Navbar -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <a href="../customer-home/CustomerHome.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-editorial text-title-lg text-on-surface leading-none">FoodHub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tracking-wider uppercase mt-0.5">Craft Kitchen</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Customer Navigation">
+        <a href="../customer-home/CustomerHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Home</a>
+        <a href="../customer-menu/CustomerMenu.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Our Menu</a>
+        <a href="../customer-home/CustomerHome.html#experience" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">About Us</a>
+        <a href="../customer-orders/CustomerOrders.html#reservations" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Reservations</a>
+        <a href="#footer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../customer-orders/CustomerOrders.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span>Account</span>
+        </a>
+        <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span>Cart (<span id="cart-badge" class="tabular-nums">2</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Editorial Menu Hero -->
+    <section class="bg-surface-container-low border-b border-outline py-12">
+      <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-xl flex flex-col gap-2">
+          <span class="font-label text-label-md text-primary uppercase tracking-widest">Freshly Prepared Daily</span>
+          <h1 class="font-editorial text-display-lg-mobile sm:text-headline-lg text-on-surface">Our Seasonal Menu</h1>
+          <p class="font-body text-body-lg text-on-surface-variant">Click any dish to customize portions, toppings, and dietary notes before adding to your order.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative w-full sm:w-64">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input id="cust-menu-search" type="search" placeholder="Search dishes..." class="w-full pl-9 pr-4 py-2.5 rounded border border-outline bg-surface-container-lowest font-body text-body-md text-on-surface">
+          </div>
+          <select id="menu-sort" aria-label="Sort dishes" class="px-3.5 py-2.5 rounded border border-outline bg-surface-container-lowest font-label text-label-lg text-on-surface">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters & Food Grid -->
+    <section class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" data-cat="All" class="c-cat-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">All Dishes</button>
+        <button type="button" data-cat="Burgers" class="c-cat-btn px-4 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Burgers</button>
+        <button type="button" data-cat="Pizza" class="c-cat-btn px-4 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Pizza</button>
+        <button type="button" data-cat="Pasta" class="c-cat-btn px-4 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Pasta &amp; Steaks</button>
+        <button type="button" data-cat="Rice Meals" class="c-cat-btn px-4 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Rice Meals</button>
+        <button type="button" data-cat="Drinks" class="c-cat-btn px-4 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Drinks</button>
+        <button type="button" data-cat="Desserts" class="c-cat-btn px-4 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Desserts</button>
+      </div>
+
+      <div id="cust-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+    </section>
+
+    <!-- Two-Column Cart & Checkout Section (Always Accessible + Drawer) -->
+    <section id="checkout-section" class="bg-surface-container-low border-t border-outline py-14">
+      <div class="max-w-[1280px] mx-auto px-6 flex flex-col gap-8">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase tracking-widest">Express Checkout</span>
+          <h2 class="font-editorial text-headline-lg text-on-surface mt-1">Review Your Order &amp; Checkout</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Cart Items & Summary -->
+          <div class="lg:col-span-5 bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-col gap-5">
+            <h3 class="font-title text-title-lg text-on-surface border-b border-outline pb-3">Your Bag</h3>
+            <div id="cart-items" class="divide-y divide-outline"></div>
+
+            <div class="p-4 rounded bg-surface border border-outline flex flex-col gap-2">
+              <div class="flex justify-between font-body text-body-md text-on-surface-variant"><span>Subtotal</span><span id="co-sub" class="tabular-nums">$30.00</span></div>
+              <div class="flex justify-between font-body text-body-md text-on-surface-variant"><span>Tax (8%)</span><span id="co-tax" class="tabular-nums">$2.40</span></div>
+              <div class="pt-2 border-t border-outline flex justify-between font-title text-title-lg text-on-surface"><span>Total</span><span id="co-tot" class="tabular-nums text-primary">$32.40</span></div>
+            </div>
+          </div>
+
+          <!-- Right: Customer & Payment Details -->
+          <form id="checkout-form" class="lg:col-span-7 bg-surface-container-lowest border border-outline rounded-md p-6 flex flex-col gap-5">
+            <h3 class="font-title text-title-lg text-on-surface border-b border-outline pb-3">Order &amp; Payment Details</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="p-3 rounded border border-primary bg-primary-container/50 cursor-pointer flex items-center gap-2.5">
+                <input type="radio" name="order-type" value="dine-in" checked class="text-primary focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface">Dine-In</span>
+              </label>
+              <label class="p-3 rounded border border-outline bg-surface cursor-pointer flex items-center gap-2.5">
+                <input type="radio" name="order-type" value="takeaway" class="text-primary focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface">Takeaway</span>
+              </label>
+              <label class="p-3 rounded border border-outline bg-surface cursor-pointer flex items-center gap-2.5">
+                <input type="radio" name="order-type" value="delivery" class="text-primary focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface">Delivery</span>
+              </label>
+            </div>
+
+            <div id="table-select-wrap">
+              <label for="co-table" class="block font-label text-label-md text-on-surface mb-1">Select Dining Table</label>
+              <select id="co-table" class="w-full px-3 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+                <option>Table 01 · Window (4 seats)</option>
+                <option>Table 04 · Main Hall (6 seats)</option>
+                <option>Table 07 · Patio (4 seats)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="co-name" class="block font-label text-label-md text-on-surface mb-1">Full Name *</label>
+                <input id="co-name" type="text" required placeholder="Elena Rostova" class="w-full px-3 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+              </div>
+              <div>
+                <label for="co-phone" class="block font-label text-label-md text-on-surface mb-1">Phone Number *</label>
+                <input id="co-phone" type="tel" required placeholder="+1 (555) 234-8910" class="w-full px-3 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+              </div>
+            </div>
+
+            <div>
+              <label for="co-pay" class="block font-label text-label-md text-on-surface mb-1">Payment Method</label>
+              <select id="co-pay" class="w-full px-3 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+                <option>Credit / Debit Card</option>
+                <option>Online Payment (Apple Pay / Stripe)</option>
+                <option>Cash at Table / Counter</option>
+              </select>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Place Order Now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Food Detail & Customization Modal -->
+  <div id="food-detail-modal" class="fixed inset-0 z-50 bg-on-surface/55 flex items-center justify-center p-4" hidden role="dialog" aria-modal="true">
+    <div class="bg-surface-container-lowest border border-outline rounded-lg max-w-2xl w-full overflow-hidden shadow-xl grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-5 h-60 md:h-auto bg-surface-container-low">
+        <img id="fd-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCv1iXBuukbKq7E085jSWAaDl2XZGh9SGDXcRrfQzCzJyeTY19OTFA73_Hbk5gsVRCGxjPEkEJzxthfKH8jlzajyhP4ROqQYh7WOcy_sg_3g7U_wIPY8ED7_YR3e4NOMo4383TjwFvZ0huOM1pJb5bc3cK3m121ZPr0DFEpo25KXG7WuWKDKkiOSmpRpAdndUl0nTBjMIp1R_HU1lBX-7Ov3E1cUalyirBxVhJwjrfURlChGE5musVrOZ4oLLU" alt class="w-full h-full object-cover" data-stitch-original-src="3c03cabd5612bd7e===../../images/dish_chicken_burger.jpg">
+      </div>
+      <div class="md:col-span-7 p-6 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="fd-cat" class="font-label text-label-sm text-primary uppercase tracking-wider">Burgers</span>
+              <h2 id="fd-name" class="font-editorial text-headline-md text-on-surface">Crispy Chicken Burger</h2>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;food-detail-modal&#39;).hidden = true" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">close</span></button>
+          </div>
+          <p id="fd-desc" class="font-body text-body-md text-on-surface-variant"></p>
+
+          <div class="pt-2">
+            <span class="block font-label text-label-md text-on-surface mb-2">Portion / Size</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="p-2.5 rounded border border-primary bg-primary-container/40 flex items-center justify-between cursor-pointer">
+                <span class="font-label text-label-md"><input type="radio" name="fd-size" value="0" checked class="mr-2 text-primary">Standard</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Included</span>
+              </label>
+              <label class="p-2.5 rounded border border-outline flex items-center justify-between cursor-pointer">
+                <span class="font-label text-label-md"><input type="radio" name="fd-size" value="4" class="mr-2 text-primary">Double / Large</span>
+                <span class="font-body text-body-sm text-primary tabular-nums">+$4.00</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <span class="block font-label text-label-md text-on-surface mb-2">Customizations</span>
+            <div class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface">
+              <label class="inline-flex items-center gap-2"><input type="checkbox" class="rounded border-outline text-primary"> Extra Truffle Aioli (+$1.50)</label>
+              <label class="inline-flex items-center gap-2"><input type="checkbox" class="rounded border-outline text-primary"> Gluten-Free Preparation</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4 pt-4 border-t border-outline">
+          <div class="flex items-center gap-2 border border-outline rounded px-2 py-1">
+            <button type="button" onclick="adjModalQty(-1)" class="w-7 h-7 font-label text-label-lg">-</button>
+            <span id="fd-qty" class="w-6 text-center font-label text-label-md tabular-nums">1</span>
+            <button type="button" onclick="adjModalQty(1)" class="w-7 h-7 font-label text-label-lg">+</button>
+          </div>
+          <button id="fd-add-btn" type="button" class="flex-1 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Add to Cart · $14.00</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-primary text-on-primary py-10">
+    <div class="max-w-[1280px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-editorial text-title-lg">FoodHub Bistro &amp; Kitchen</span>
+      <span class="font-body text-body-sm text-on-primary/75">742 Evergreen Terrace, Portland, OR · Open Daily 10 AM – 11 PM</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg border border-on-primary/15 flex items-center gap-2.5 font-label text-label-lg" hidden role="status">
+    <span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script data-stitch-original-script="3c03cabd5612bd7e===../../images/dish_chicken_burger.jpg|||50852b37ddf98ffd===../../images/dish_pizza_margherita.jpg|||3a4e0d1d2d6b4205===../../images/dish_grilled_steak.jpg|||97b2870359772437===../../images/cust_rice_bowl.jpg|||0d583d7f91810a21===../../images/dish_pasta_carbonara.jpg|||b7f3f9e92be8d97e===../../images/dish_caesar_salad.jpg|||1d604b0062c240a4===../../images/dish_iced_matcha.jpg|||6af9666a7eabc575===../../images/dish_chocolate_cake.jpg|||07fe269477741f04===../../images/dish_french_fries.jpg">
+    (function () {
+      var dishes = [
+        { id: 1, name: 'Crispy Chicken Burger', cat: 'Burgers', price: 14.00, rating: 4.9, desc: 'Buttermilk fried chicken, aged cheddar, herb slaw on toasted brioche.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCv1iXBuukbKq7E085jSWAaDl2XZGh9SGDXcRrfQzCzJyeTY19OTFA73_Hbk5gsVRCGxjPEkEJzxthfKH8jlzajyhP4ROqQYh7WOcy_sg_3g7U_wIPY8ED7_YR3e4NOMo4383TjwFvZ0huOM1pJb5bc3cK3m121ZPr0DFEpo25KXG7WuWKDKkiOSmpRpAdndUl0nTBjMIp1R_HU1lBX-7Ov3E1cUalyirBxVhJwjrfURlChGE5musVrOZ4oLLU' },
+        { id: 2, name: 'Wood-Fired Margherita', cat: 'Pizza', price: 16.00, rating: 4.8, desc: '72-hour sourdough crust, San Marzano tomatoes, fior di latte, basil.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC4x3PFuJues5mVBGuiEsjlXm4nmfyKCTT9mMslq3JK0pjkRMVZyRtNzdTNElsNXS6dPmZY9JMYlhjEw3kQPJ1kWxRsX3a-F90iIAmB62Yh6PIBzp5KQpo2b0BIOJuJWejpXjhJRjz3Z5ES04BeO7TruPcFX92TVCB9s6NIk4BqoWaWxTzPY4dc_mRyC5xZ9mKjpXfZWaHzuaUugcYm7d6nK0IsS_vyQLthnj2q68vZDFb8Pa9hfE5DrF_GlVQ7ATU' },
+        { id: 3, name: '12oz Prime Ribeye Steak', cat: 'Pasta', price: 32.00, rating: 4.9, desc: 'Char-grilled over oak embers with rosemary garlic butter and shallots.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBhnj7djUaZT6okzpULHYgs_CWppUnuaGQOydcKFnNz_a8u78zv-WLjHIMZKJr1rZNDKcFsk4PAaYSpby03DXOPBfZvO70qK_a2KN3oaALW7md0rgKNiLq--ybTuKUco3mLAAo5-2T69XAUS6muOOpfRCTf199ybI_GKL7-ZV3ajwqB7MDrEwwoZ8PexD3ATeWQfP1LVAP54CudpfxM7gAmlCvn3c9IQoFGYKciX6E_5BM0gZdiQlt8gm_o5R4' },
+        { id: 4, name: 'Seared Salmon Rice Bowl', cat: 'Rice Meals', price: 21.00, rating: 4.9, desc: 'Teriyaki glazed salmon, jasmine rice, avocado, edamame, sesame.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrABUuDDIURZ9lq3N6HeNUomXvr6frIzIf9y5KIBUSz2FH1wuQox7_XSQgHqSPTM3agB7Ycaoij8dfgE-AKVjl5ExdzaEQGtXxCLCbjuyD8DaJBVhA5pNFF8q2_dR-_pDLljlRynJM7SZf8EPtgfeta_gSte0-clSHXARkFFhr526ODXTVwVHYijcja0OlM_i8kkQ1blqjxjX3HVFwM2Fhep9AsmUo9YA_6Ny5pg90HFbnzAq9MTMqkMqw' },
+        { id: 5, name: 'Artisan Carbonara', cat: 'Pasta', price: 19.00, rating: 4.8, desc: 'Bronze-die spaghetti, crispy pancetta, pecorino romano, black pepper.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBRnmhV13GRA7vdGgJd7U4QMsKZV1kmg4L2SuXCogqnfmjLRog7UHqoey9xh91WBR9DZPgUQc2blmlevGMi3h_Mny3NOl6y6k3kjOKDQ6svQdlQpY09GWjZwjTiC_mzzcG0Djsbi0cFRH-awcSix6krOyNrx_1O-4ag6m1BBFTEtQivb9C8QPpF8UwwdmqPxKnGf1keAXIATScTs3IbkmYaUezuOaguLw_sUsoPrtJ1QEMG9n1u38RjfcO-lNUFXw' },
+        { id: 6, name: 'Grilled Caesar Salad', cat: 'Pasta', price: 15.00, rating: 4.7, desc: 'Romaine hearts, shaved parmesan, garlic sourdough croutons.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA8jAH_jKN7moPxOtWDBe7pPKZIH1ct9lfsNpPhcJyFfHWPjwwVvfL2pMbE7eaW4BGqwJEPNyMk048XwwJVNN_sXmuEecJOi7WwyxBENfytRlYXYiOZ_ah3iC2fBwGTAE8ulj3qxao84yV7efbZLRAJgY_96iRPa-E7XDVx0hwNw_pYoQIcU7-8me4Yvjn8Z9E-B6jgt-9WfU74qmjvUuuqxzNPoNpWohFyQxZ1AiSvCrz04kr9yBdMmiR-jg' },
+        { id: 7, name: 'Iced Matcha Latte', cat: 'Drinks', price: 6.50, rating: 4.9, desc: 'Ceremonial grade Uji matcha layered over cold oat milk.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA7ejYFa4Hn9GjpOxtal5JkV5xKFS3Ulq2Wd6-DBC2j5dM3BesIFNbG9LdyqylWy4fwSUlQLtXO4SFTz9oCgTadBpin38zWQmmZhSv0ZuumJ58QOgEEVaxeLAU8XXXanuzsvQe4j2jy8zrWY9vLFKuEiVjHJnJIHBEORtgCweJg134BEIOjf2n5K7KXXOGfmLuRXxwuh2QqG86A91czzuHk6RtjOFpl7yFfaeHpi4tr3JQ7HGh9mbtv800' },
+        { id: 8, name: 'Chocolate Lava Cake', cat: 'Desserts', price: 9.50, rating: 4.9, desc: 'Warm dark chocolate molten center with fresh raspberries.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBXBYWncCPOduGTwasvjOZkcBPiGPsOIwTQH0ayeGbo2cBJeoFjuPRur3Xxkn63nWE4af1JrLHGoUcY1fN91HxEJwVKc6vv42W9SeV-fkebhZfMIjZ9tHQfXPZ0MWIyvvkjNz7BF1cbwWzBMVVErXKx5MQuVR-WDcWpktdKnjpUArKG-i_TVMVKyZKgp6G_AVcYktJe6zRQkhcvJRgW791Fkg8fUrc_C6dFMd4GqH7Uo09KP2ge27fUZZauyNnt' },
+        { id: 9, name: 'Sea Salt French Fries', cat: 'Burgers', price: 6.00, rating: 4.7, desc: 'Double-cooked Kennebec potatoes tossed in flaky sea salt.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCD04gLVcmx82IchWspL1tAh9VO0jzRCyi6V2WeA8YoRJuoze9LFn9V9bsoUBqTxOo0aTqCI19PE01UnJfzjiWXyG5N3qpNqi9iqb-bt_Jm2UugH2zYdnUL0eRvwIUsS4HvxSRq8udzKQxDvolsGRnnJwwYS9UMTpc_b_AefHXo6KK1NYP_o7-juCHRGAjyvJMFhP6Z6GJTSZbCVWmJBoPSmVwDpivjuR3E1kg_bPC-GZctO_yLAQPzHrmYfg' }
+      ];
+
+      var cart = [
+        { id: 1, name: 'Crispy Chicken Burger', price: 14.00, qty: 1 },
+        { id: 2, name: 'Wood-Fired Margherita', price: 16.00, qty: 1 }
+      ];
+      var activeCat = 'All';
+      var q = '';
+      var sortBy = 'featured';
+      var modalDish = null;
+      var modalQty = 1;
+
+      function renderDishes() {
+        var list = dishes.filter(function (d) {
+          return (activeCat === 'All' || d.cat === activeCat) && (!q || d.name.toLowerCase().indexOf(q.toLowerCase()) !== -1);
+        });
+        if (sortBy === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
+        if (sortBy === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
+        if (sortBy === 'rating') list.sort(function (a, b) { return b.rating - a.rating; });
+
+        document.getElementById('cust-menu-grid').innerHTML = list.map(function (d) {
+          return '<article class="h-full bg-surface-container-lowest border border-outline rounded-md overflow-hidden flex flex-col justify-between">' +
+            '<div class="cursor-pointer" onclick="openDetail(' + d.id + ')">' +
+              '<img src="' + d.img + '" alt="' + d.name + '" class="w-full h-56 object-cover">' +
+              '<div class="p-5 flex flex-col gap-2">' +
+                '<div class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-primary uppercase tracking-wider">' + d.cat + '</span><span class="font-label text-label-md text-on-surface-variant tabular-nums">' + d.rating + ' ★</span></div>' +
+                '<div class="flex items-start justify-between gap-2"><h3 class="font-editorial text-title-lg text-on-surface">' + d.name + '</h3><span class="font-title text-title-lg text-primary tabular-nums shrink-0">$' + d.price.toFixed(2) + '</span></div>' +
+                '<p class="font-body text-body-sm text-on-surface-variant">' + d.desc + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="p-5 pt-0 flex items-center gap-2">' +
+              '<button type="button" onclick="openDetail(' + d.id + ')" class="px-3.5 py-2.5 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low">Customize</button>' +
+              '<button type="button" onclick="addToCart(' + d.id + ', 1)" class="flex-1 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Add to Cart</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      window.openDetail = function (id) {
+        modalDish = dishes.find(function (d) { return d.id === id; });
+        modalQty = 1;
+        document.getElementById('fd-img').src = modalDish.img;
+        document.getElementById('fd-cat').textContent = modalDish.cat;
+        document.getElementById('fd-name').textContent = modalDish.name;
+        document.getElementById('fd-desc').textContent = modalDish.desc;
+        document.getElementById('fd-qty').textContent = '1';
+        document.getElementById('fd-add-btn').textContent = 'Add to Cart · $' + modalDish.price.toFixed(2);
+        document.getElementById('food-detail-modal').hidden = false;
+      };
+
+      window.adjModalQty = function (delta) {
+        modalQty = Math.max(1, modalQty + delta);
+        document.getElementById('fd-qty').textContent = modalQty;
+        document.getElementById('fd-add-btn').textContent = 'Add to Cart · $' + (modalDish.price * modalQty).toFixed(2);
+      };
+
+      document.getElementById('fd-add-btn').addEventListener('click', function () {
+        if (modalDish) addToCart(modalDish.id, modalQty);
+        document.getElementById('food-detail-modal').hidden = true;
+      });
+
+      function renderCart() {
+        var count = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+        document.getElementById('cart-badge').textContent = count;
+        var sub = cart.reduce(function (s, i) { return s + i.qty * i.price; }, 0);
+        var tax = sub * 0.08;
+        document.getElementById('co-sub').textContent = '$' + sub.toFixed(2);
+        document.getElementById('co-tax').textContent = '$' + tax.toFixed(2);
+        document.getElementById('co-tot').textContent = '$' + (sub + tax).toFixed(2);
+
+        document.getElementById('cart-items').innerHTML = cart.map(function (i, idx) {
+          return '<div class="py-3 flex items-center justify-between gap-2">' +
+            '<div><div class="font-title text-title-sm text-on-surface">' + i.name + '</div><div class="font-body text-body-sm text-on-surface-variant tabular-nums">$' + i.price.toFixed(2) + '</div></div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" onclick="chgQty(' + idx + ', -1)" class="w-7 h-7 rounded border border-outline font-label">-</button>' +
+              '<span class="font-label text-label-md tabular-nums">' + i.qty + '</span>' +
+              '<button type="button" onclick="chgQty(' + idx + ', 1)" class="w-7 h-7 rounded border border-outline font-label">+</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      window.addToCart = function (id, qty) {
+        var d = dishes.find(function (x) { return x.id === id; });
+        var existing = cart.find(function (x) { return x.id === id; });
+        if (existing) existing.qty += qty; else cart.push({ id: d.id, name: d.name, price: d.price, qty: qty });
+        renderCart();
+        showToast('Added ' + d.name + ' to cart');
+      };
+
+      window.chgQty = function (idx, delta) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        renderCart();
+      };
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 2600);
+      }
+
+      document.getElementById('open-cart-btn').addEventListener('click', function () {
+        document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('input[name="order-type"]').forEach(function (r) {
+        r.addEventListener('change', function (e) {
+          document.getElementById('table-select-wrap').hidden = e.target.value !== 'dine-in';
+        });
+      });
+
+      document.getElementById('checkout-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        showToast('Order #ORD-1002 placed! Redirecting to tracking...');
+      });
+
+      document.querySelectorAll('.c-cat-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-cat');
+          document.querySelectorAll('.c-cat-btn').forEach(function (b) { b.className = 'c-cat-btn px-4 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md'; });
+          btn.className = 'c-cat-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md';
+          renderDishes();
+        });
+      });
+      document.getElementById('cust-menu-search').addEventListener('input', function (e) { q = e.target.value; renderDishes(); });
+      document.getElementById('menu-sort').addEventListener('change', function (e) { sortBy = e.target.value; renderDishes(); });
+
+      renderDishes();
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>

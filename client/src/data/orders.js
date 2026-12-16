@@ -1,0 +1,136 @@
+export const ORDER_TYPES = [
+  { value: 'all', label: 'All Order Types' },
+  { value: 'Dine-In', label: 'Dine-In' },
+  { value: 'Takeaway', label: 'Takeaway' },
+  { value: 'Delivery', label: 'Delivery' },
+]
+
+export const ORDER_STATUS_FILTERS = [
+  { value: 'all', label: 'All' },
+  { value: 'Pending', label: 'Pending' },
+  { value: 'Confirmed', label: 'Confirmed' },
+  { value: 'Preparing', label: 'Preparing' },
+  { value: 'Ready', label: 'Ready' },
+  { value: 'Completed', label: 'Completed' },
+  { value: 'Cancelled', label: 'Cancelled' },
+]
+
+export const ORDER_STATUSES = [
+  'Pending',
+  'Confirmed',
+  'Preparing',
+  'Ready',
+  'Completed',
+  'Cancelled',
+]
+
+export const ORDER_STATUS_TONES = {
+  Pending: 'warning',
+  Confirmed: 'primary',
+  Preparing: 'info',
+  Ready: 'secondary',
+  Completed: 'success',
+  Cancelled: 'error',
+}
+
+export const PAYMENT_STATUS_TONES = {
+  Paid: 'success',
+  Pending: 'warning',
+  Refunded: 'error',
+}
+
+export const ORDERS = [
+  {
+    id: '#ORD-1001',
+    customer: 'Elena Rostova',
+    phone: '+1 (555) 234-8910',
+    email: 'elena.rostova@mail.com',
+    type: 'Dine-In',
+    table: 'Table 04',
+    items: [
+      { name: 'Crispy Chicken Burger', qty: 2, price: 14 },
+      { name: 'Sea Salt Fries', qty: 1, price: 6 },
+    ],
+    total: 36.72,
+    paymentStatus: 'Paid',
+    method: 'Card',
+    status: 'Pending',
+    time: '2m ago',
+  },
+  {
+    id: '#ORD-1000',
+    customer: 'Marcus Vance',
+    phone: '+1 (555) 892-1140',
+    email: 'marcus.v@mail.com',
+    type: 'Delivery',
+    table: 'Online',
+    items: [
+      { name: 'Pizza Margherita', qty: 1, price: 18 },
+      { name: 'Iced Matcha Latte', qty: 2, price: 6.5 },
+    ],
+    total: 33.48,
+    paymentStatus: 'Paid',
+    method: 'Online',
+    status: 'Preparing',
+    time: '5m ago',
+  },
+  {
+    id: '#ORD-0999',
+    customer: 'Nadia Patel',
+    phone: '+1 (555) 441-7723',
+    email: 'nadia.patel@mail.com',
+    type: 'Takeaway',
+    table: 'Pickup',
+    items: [{ name: 'Grilled Caesar Salad', qty: 1, price: 15 }],
+    total: 16.2,
+    paymentStatus: 'Paid',
+    method: 'Cash',
+    status: 'Ready',
+    time: '8m ago',
+  },
+  {
+    id: '#ORD-0998',
+    customer: "Liam O'Connor",
+    phone: '+1 (555) 619-3302',
+    email: 'liam.oconnor@mail.com',
+    type: 'Dine-In',
+    table: 'Table 02',
+    items: [
+      { name: 'Grilled Ribeye Steak', qty: 1, price: 32 },
+      { name: 'Chocolate Lava Cake', qty: 1, price: 9.5 },
+    ],
+    total: 44.82,
+    paymentStatus: 'Paid',
+    method: 'Card',
+    status: 'Completed',
+    time: '12m ago',
+  },
+  {
+    id: '#ORD-0997',
+    customer: 'Sophia Chen',
+    phone: '+1 (555) 703-5581',
+    email: 'sophia.chen@mail.com',
+    type: 'Delivery',
+    table: 'Online',
+    items: [{ name: 'Spaghetti Carbonara', qty: 2, price: 19 }],
+    total: 41.04,
+    paymentStatus: 'Pending',
+    method: 'Cash',
+    status: 'Confirmed',
+    time: '18m ago',
+  },
+  {
+    id: '#ORD-0996',
+    customer: 'Devon Brooks',
+    phone: '+1 (555) 312-9044',
+    email: 'devon.b@mail.com',
+    type: 'Takeaway',
+    table: 'Pickup',
+    items: [{ name: 'Crispy Chicken Burger', qty: 1, price: 14 }],
+    total: 15.12,
+    paymentStatus: 'Refunded',
+    method: 'Card',
+    status: 'Cancelled',
+    time: '25m ago',
+  },
+]

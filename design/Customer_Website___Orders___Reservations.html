@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders &amp; Reservations — FoodHub Craft Kitchen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72164e9c34b44ff9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174D3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F2ED',
+        'on-primary-container': '#174D3A',
+        'secondary': '#20A36B',
+        'on-secondary': '#002111',
+        'secondary-container': '#E8F6EF',
+        'on-secondary-container': '#174D3A',
+        'surface': '#F8FAF8',
+        'on-surface': '#202923',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F2',
+        'surface-container': '#EAF0EC',
+        'on-surface-variant': '#55615B',
+        'muted': '#78847D',
+        'outline': '#E7ECE8',
+        'outline-variant': '#D9E6DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F6EE',
+        'on-success-container': '#125232',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Slim Announcement Bar -->
+  <div class="bg-primary text-on-primary px-6 py-2 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md tracking-wide">
+      Open Daily 10:00 AM – 11:00 PM · Complimentary Delivery on Orders Over $35 · Weekend Tables Now Open
+    </p>
+  </div>
+
+  <!-- Premium Storefront Navbar -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-6">
+      <a href="../customer-home/CustomerHome.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-editorial text-title-lg text-on-surface leading-none">FoodHub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tracking-wider uppercase mt-0.5">Craft Kitchen</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Customer Navigation">
+        <a href="../customer-home/CustomerHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Home</a>
+        <a href="../customer-menu/CustomerMenu.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Our Menu</a>
+        <a href="../customer-home/CustomerHome.html#experience" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">About Us</a>
+        <a href="#reservations" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Reservations</a>
+        <a href="../customer-home/CustomerHome.html#footer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="../customer-orders/CustomerOrders.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3 py-2 rounded font-label text-label-lg text-primary bg-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span class="hidden sm:inline">Account</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" class="px-4 sm:px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Order Online</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Active Order Tracking & History -->
+    <section class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-8">
+      <div>
+        <span class="font-label text-label-md text-primary uppercase tracking-widest">Live Kitchen Updates</span>
+        <h1 class="font-editorial text-headline-lg text-on-surface mt-1">My Orders</h1>
+      </div>
+
+      <article class="bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-4">
+          <div>
+            <div class="font-mono text-mono-md text-primary tabular-nums">#ORD-1001 · Dine-In (Table 04)</div>
+            <div class="font-editorial text-headline-sm text-on-surface mt-1">2x Crispy Chicken Burger, 1x Sea Salt Fries</div>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">Preparing in Kitchen</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">check</span></div>
+            <div><div class="font-title text-title-sm text-on-surface">Order Placed</div><div class="font-body text-body-sm text-on-surface-variant tabular-nums">7:12 PM</div></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">check</span></div>
+            <div><div class="font-title text-title-sm text-on-surface">Confirmed</div><div class="font-body text-body-sm text-on-surface-variant tabular-nums">7:13 PM</div></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">skillet</span></div>
+            <div><div class="font-title text-title-sm text-on-surface">Preparing</div><div class="font-body text-body-sm text-primary">In progress</div></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">takeout_dining</span></div>
+            <div><div class="font-title text-title-sm text-on-surface-variant">Ready</div><div class="font-body text-body-sm text-on-surface-variant tabular-nums">Est. 7:28 PM</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Past Order History with Reorder -->
+      <div class="bg-surface-container-lowest border border-outline rounded-md overflow-hidden">
+        <div class="px-6 py-4 border-b border-outline bg-surface-container-low">
+          <h2 class="font-title text-title-md text-on-surface">Past Order History</h2>
+        </div>
+        <div class="divide-y divide-outline">
+          <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-0942 · Dec 10, 2026</div>
+              <div class="font-body text-body-md text-on-surface-variant">1x 12oz Prime Ribeye Steak, 1x Chocolate Lava Cake</div>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="font-title text-title-md text-on-surface tabular-nums">$44.82</span>
+              <button type="button" onclick="showToast(&#39;Items from #ORD-0942 added to your cart&#39;)" class="px-4 py-2 rounded border border-outline font-label text-label-md text-primary hover:bg-primary-container">Reorder</button>
+            </div>
+          </div>
+          <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-0891 · Dec 02, 2026</div>
+              <div class="font-body text-body-md text-on-surface-variant">2x Wood-Fired Margherita, 2x Iced Matcha Latte</div>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="font-title text-title-md text-on-surface tabular-nums">$48.60</span>
+              <button type="button" onclick="showToast(&#39;Items from #ORD-0891 added to your cart&#39;)" class="px-4 py-2 rounded border border-outline font-label text-label-md text-primary hover:bg-primary-container">Reorder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Reservation Section -->
+    <section id="reservations" class="bg-surface-container-low border-t border-outline py-14">
+      <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <span class="font-label text-label-md text-primary uppercase tracking-widest">Book Your Table</span>
+          <h2 class="font-editorial text-headline-lg text-on-surface">Reserve a Dining Experience</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Join us in our main dining room or reserve a quiet window booth. Instant confirmation with flexible modifications.
+          </p>
+          <div class="rounded-md overflow-hidden border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2jIP_8dixHNkNXEcHWJ7NVwPU_QOlrphOJ54koJo0tLnMY4FltyBB_FcaPAyVc1cmo9KYWLHVOIOo-Oktgfd_Md8jd-iPo5G3QBjPduMB1qmTRQNZkMm0zmQdNouY2hALBaYdsATjfSPXWEo8proyLF1F5mOONzxZBmFz-YU8GLsQpx59z4sPUR99NbUAOSRBIRFOiOT3VIity-tlxeRNL52F5nt80wVsPDLaKOVtoNhS-ULRU5e_cQqbGw" alt="Evening table setting at FoodHub" class="w-full h-60 object-cover" data-stitch-original-src="926a1b9643b10f6e===../../images/cust_dining_table.jpg">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-surface-container-lowest border border-outline rounded-md p-6 sm:p-8">
+          <form id="cust-res-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cr-name" class="block font-label text-label-md text-on-surface mb-1">Full Name *</label>
+              <input id="cr-name" type="text" required placeholder="Elena Rostova" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+            </div>
+            <div>
+              <label for="cr-phone" class="block font-label text-label-md text-on-surface mb-1">Phone Number *</label>
+              <input id="cr-phone" type="tel" required placeholder="+1 (555) 234-8910" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+            </div>
+            <div>
+              <label for="cr-date" class="block font-label text-label-md text-on-surface mb-1">Date &amp; Time *</label>
+              <input id="cr-date" type="text" required value="Tomorrow, 7:30 PM" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+            </div>
+            <div>
+              <label for="cr-guests" class="block font-label text-label-md text-on-surface mb-1">Number of Guests *</label>
+              <select id="cr-guests" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+                <option>2 Guests</option>
+                <option selected>4 Guests</option>
+                <option>6 Guests</option>
+                <option>8+ Guests (Private Alcove)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="cr-notes" class="block font-label text-label-md text-on-surface mb-1">Special Requests (Optional)</label>
+              <input id="cr-notes" type="text" placeholder="Window booth, anniversary, dietary allergies..." class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface font-body text-body-md">
+            </div>
+            <div class="sm:col-span-2 flex justify-end pt-2">
+              <button type="submit" class="px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Confirm Table Reservation</button>
+            </div>
+          </form>
+
+          <div id="res-confirm-box" class="mt-4 p-4 rounded-md bg-success-container text-on-success-container flex items-center gap-3" hidden>
+            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            <span class="font-label text-label-lg">Your table reservation is confirmed! We look forward to hosting you.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-primary text-on-primary py-10">
+    <div class="max-w-[1280px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-editorial text-title-lg">FoodHub Bistro &amp; Kitchen</span>
+      <span class="font-body text-body-sm text-on-primary/75">742 Evergreen Terrace, Portland, OR · Open Daily 10 AM – 11 PM</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg border border-on-primary/15 flex items-center gap-2.5 font-label text-label-lg" hidden role="status">
+    <span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+    <span id="toast-msg">Done</span>
+  </div>
+
+  <script>
+    (function () {
+      window.showToast = function (msg) {
+        var t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 2600);
+      };
+      document.getElementById('cust-res-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('res-confirm-box').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

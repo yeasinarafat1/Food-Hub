@@ -1,0 +1,42 @@
+export const CATEGORIES = [
+  {
+    id: 1,
+    name: 'Burgers',
+    description: 'Brioche burgers, crispy chicken, and hand-cut fries',
+    itemCount: 2,
+    active: true,
+    icon: 'lunch_dining',
+  },
+  {
+    id: 2,
+    name: 'Pizza',
+    description: 'Wood-fired artisan sourdough pizzas',
+    itemCount: 1,
+    active: true,
+    icon: 'local_pizza',
+  },
+  {
+    id: 3,
+    name: 'Pasta & Mains',
+    description: 'Fresh pasta, steaks, and signature bowls',
+    itemCount: 3,
+    active: true,
+    icon: 'dinner_dining',
+  },
+  {
+    id: 4,
+    name: 'Drinks',
+    description: 'Matcha lattes, cold-pressed juices, and mocktails',
+    itemCount: 1,
+    active: true,
+    icon: 'local_cafe',
+  },
+  {
+    id: 5,
+    name: 'Desserts',
+    description: 'House-baked cakes and seasonal sweets',
+    itemCount: 1,
+    active: true,
+    icon: 'cake',
+  },
+]

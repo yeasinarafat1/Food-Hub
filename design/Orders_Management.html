@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — FoodHub Restaurant Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72164e9c34b44ff9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174D3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F2ED',
+        'on-primary-container': '#174D3A',
+        'secondary': '#20A36B',
+        'on-secondary': '#002111',
+        'secondary-container': '#E8F6EF',
+        'on-secondary-container': '#174D3A',
+        'surface': '#F8FAF8',
+        'on-surface': '#202923',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F2',
+        'surface-container': '#EAF0EC',
+        'on-surface-variant': '#55615B',
+        'muted': '#78847D',
+        'outline': '#E7ECE8',
+        'outline-variant': '#D9E6DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F6EE',
+        'on-success-container': '#125232',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden" hidden></div>
+
+    <!-- Persistent Admin Sidebar -->
+    <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-screen w-64 shrink-0 bg-primary text-on-primary flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0" aria-label="Primary Navigation">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+            <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant</span>
+            </div>
+            <div class="sidebar-label flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary leading-tight">FoodHub</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/70">Restaurant Admin</span>
+            </div>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-on-primary/75 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-primary/80 hover:bg-on-primary/10">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-5" aria-label="Sidebar Menu">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Overview</span>
+            <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span>
+            </a>
+            <a href="../admin-orders/Orders.html" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-secondary text-on-secondary font-label transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Orders</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-error text-on-error font-label tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">8</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Restaurant Management</span>
+            <a href="../admin-food-menu/FoodMenu.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Food Menu</span>
+            </a>
+            <a href="../admin-categories/Categories.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Categories</span>
+            </a>
+            <a href="../admin-tables/TablesReservations.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_restaurant</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Tables &amp; Reservations</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">Business Management</span>
+            <a href="../admin-customers/Customers.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Customers</span>
+            </a>
+            <a href="../admin-staff/Staff.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Staff</span>
+            </a>
+            <a href="../admin-payments/PaymentsExpenses.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Payments &amp; Expenses</span>
+            </a>
+            <a href="../admin-reports/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Reports &amp; Analytics</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-primary/60 uppercase tracking-wider">System</span>
+            <a href="../admin-settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-on-primary/15">
+        <button type="button" class="w-full flex items-center justify-between gap-3 p-2 rounded hover:bg-on-primary/10 transition-colors duration-state-change text-left">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlmdGFEFaKDjwZHSER6yVCQQZkkvb0yg3PCtQptz_-5kT89qTHsUN7Hzpg5Ypjv2SqFkaWjFHPpbUJvPagIAtdF8rx74giP0Oppu6ajIW8Y16EE0YPx9LyUlMTe3ZpemJkhbmzYTU7ljbDWFAqcGN1blPlqATWLFhnbFf3ULmxlZ4qnTKVZbQ-j3OhoOLswEyg69s4wXOWRSwv77P1hoHypcNcAH6iEX1Y0iYbAz6wZgG2Oef6" alt="Daniel Mercer" class="w-9 h-9 rounded-full object-cover shrink-0 border border-on-primary/20" data-stitch-original-src="5c4f8c5ce940552e===../../images/avatar_admin.jpg">
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary truncate">Daniel Mercer</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">Admin</span>
+            </div>
+          </div>
+          <span class="sidebar-label material-symbols-outlined text-[18px] text-on-primary/70 shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 flex-1 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative w-full max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Global search" placeholder="Search orders, food items, customers..." class="w-full pl-9 pr-4 py-2 rounded border border-outline bg-surface font-body text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+          </div>
+          <div class="h-6 w-px bg-outline hidden sm:block" aria-hidden="true"></div>
+          <button type="button" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlmdGFEFaKDjwZHSER6yVCQQZkkvb0yg3PCtQptz_-5kT89qTHsUN7Hzpg5Ypjv2SqFkaWjFHPpbUJvPagIAtdF8rx74giP0Oppu6ajIW8Y16EE0YPx9LyUlMTe3ZpemJkhbmzYTU7ljbDWFAqcGN1blPlqATWLFhnbFf3ULmxlZ4qnTKVZbQ-j3OhoOLswEyg69s4wXOWRSwv77P1hoHypcNcAH6iEX1Y0iYbAz6wZgG2Oef6" alt="Daniel Mercer" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="5c4f8c5ce940552e===../../images/avatar_admin.jpg">
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-on-surface">Daniel Mercer</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant hidden sm:inline" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+              <span>Overview</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              <span class="text-on-surface">Orders</span>
+            </nav>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Orders</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Track incoming dine-in, takeaway, and online delivery orders in real time.</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <select id="order-type-filter" aria-label="Filter by order type" class="px-3.5 py-2.5 rounded border border-outline bg-surface-container-lowest font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Order Types</option>
+              <option value="Dine-In">Dine-In</option>
+              <option value="Takeaway">Takeaway</option>
+              <option value="Delivery">Delivery</option>
+            </select>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Orders exported to CSV&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline font-label hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Order status filters">
+          <button type="button" data-status-filter="all" class="status-tab px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">All (142)</button>
+          <button type="button" data-status-filter="Pending" class="status-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Pending (18)</button>
+          <button type="button" data-status-filter="Confirmed" class="status-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Confirmed (12)</button>
+          <button type="button" data-status-filter="Preparing" class="status-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Preparing (20)</button>
+          <button type="button" data-status-filter="Ready" class="status-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Ready (40)</button>
+          <button type="button" data-status-filter="Completed" class="status-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Completed (48)</button>
+          <button type="button" data-status-filter="Cancelled" class="status-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Cancelled (4)</button>
+        </div>
+
+        <!-- Orders Data Table -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-surface-container-lowest border border-outline rounded-md shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-outline flex flex-wrap items-center justify-between gap-4">
+            <div class="relative w-full sm:w-72">
+              <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="order-search-input" type="search" placeholder="Search by Order ID or customer..." class="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+            <span id="order-count-label" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 6 of 142 orders</span>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-container-low">
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Order ID</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Customer</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Order Type</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Items</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Total</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Payment</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Status</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant">Time</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody" class="divide-y divide-outline">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-4 py-3 border-t border-outline flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Page 1 of 24</span>
+            <div class="flex items-center gap-2">
+              <button type="button" disabled class="px-3 py-1.5 rounded border border-outline font-label text-label-md text-on-surface-variant opacity-50 cursor-not-allowed">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline font-label text-label-md text-on-surface hover:bg-surface-container-low">Next</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Detail Slide-Over Drawer -->
+  <div id="order-drawer-backdrop" class="fixed inset-0 bg-on-surface/40 z-40" hidden></div>
+  <aside id="order-drawer" class="fixed top-0 right-0 z-50 min-h-screen w-full max-w-md bg-surface-container-lowest border-l border-outline shadow-lg flex flex-col justify-between" hidden aria-label="Order Details">
+    <div class="flex flex-col overflow-y-auto">
+      <div class="p-5 border-b border-outline flex items-center justify-between">
+        <div>
+          <h2 id="drawer-order-id" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface font-mono tabular-nums">#ORD-1001</h2>
+          <p id="drawer-order-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dine-In · Table 04 · 2m ago</p>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close order details" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-5">
+        <!-- Customer Info -->
+        <section class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Customer Information</span>
+          <div id="drawer-customer-name" class="font-title text-title-md text-on-surface">Elena Rostova</div>
+          <div id="drawer-customer-contact" class="font-body text-body-sm text-on-surface-variant">+1 (555) 234-8910 · elena.rostova@mail.com</div>
+        </section>
+
+        <!-- Items Breakdown -->
+        <section class="flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Order Items</span>
+          <div id="drawer-items-list" class="divide-y divide-outline border border-outline rounded-md bg-surface-container-lowest"></div>
+        </section>
+
+        <!-- Payment Summary -->
+        <section class="p-4 rounded-md bg-surface border border-outline flex flex-col gap-2">
+          <div class="flex items-center justify-between font-body text-body-sm text-on-surface-variant">
+            <span>Subtotal</span>
+            <span id="drawer-subtotal" class="tabular-nums">$34.00</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-sm text-on-surface-variant">
+            <span>Tax (8%)</span>
+            <span id="drawer-tax" class="tabular-nums">$2.72</span>
+          </div>
+          <div class="pt-2 border-t border-outline flex items-center justify-between font-title text-title-md text-on-surface">
+            <span>Total Paid (<span id="drawer-payment-method">Card</span>)</span>
+            <span id="drawer-total" class="tabular-nums">$36.72</span>
+          </div>
+        </section>
+
+        <!-- Update Status -->
+        <section class="flex flex-col gap-2">
+          <label for="drawer-status-select" class="font-label text-label-md text-on-surface">Update Order Status</label>
+          <div class="flex items-center gap-2">
+            <select id="drawer-status-select" class="flex-1 px-3 py-2 rounded border border-outline bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Preparing">Preparing</option>
+              <option value="Ready">Ready</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button id="drawer-update-btn" type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Update</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-outline bg-surface-container-low flex items-center justify-between gap-3">
+      <button id="open-receipt-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-outline bg-surface-container-lowest font-label text-label-lg text-on-surface hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+        <span>Printable Receipt</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Printable Receipt Modal -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4" hidden role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="bg-surface-container-lowest border border-outline rounded-lg max-w-sm w-full p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">restaurant</span>
+          <h3 id="receipt-title" class="font-headline text-headline-sm text-on-surface">FoodHub Receipt</h3>
+        </div>
+        <button id="close-receipt-btn" type="button" aria-label="Close receipt" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="font-mono text-mono-md text-on-surface flex flex-col gap-2">
+        <div class="flex justify-between"><span>Order:</span><span id="rcpt-id">#ORD-1001</span></div>
+        <div class="flex justify-between"><span>Customer:</span><span id="rcpt-cust">Elena Rostova</span></div>
+        <div class="border-t border-dashed border-outline my-1"></div>
+        <div id="rcpt-items" class="flex flex-col gap-1 text-body-sm"></div>
+        <div class="border-t border-dashed border-outline my-1"></div>
+        <div class="flex justify-between font-semibold"><span>TOTAL:</span><span id="rcpt-total">$36.72</span></div>
+      </div>
+      <button type="button" onclick="showToast(&#39;Receipt sent to thermal printer&#39;); document.getElementById(&#39;receipt-modal&#39;).hidden = true;" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Print Receipt</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-md flex items-center gap-2.5 font-label text-label-lg" hidden role="status">
+    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script>
+    (function () {
+      var orders = [
+        { id: '#ORD-1001', customer: 'Elena Rostova', phone: '+1 (555) 234-8910', email: 'elena.rostova@mail.com', type: 'Dine-In', table: 'Table 04', items: [{ name: 'Crispy Chicken Burger', qty: 2, price: 14.00 }, { name: 'Sea Salt Fries', qty: 1, price: 6.00 }], total: 36.72, paymentStatus: 'Paid', method: 'Card', status: 'Pending', time: '2m ago' },
+        { id: '#ORD-1000', customer: 'Marcus Vance', phone: '+1 (555) 892-1140', email: 'marcus.v@mail.com', type: 'Delivery', table: 'Online', items: [{ name: 'Pizza Margherita', qty: 1, price: 18.00 }, { name: 'Iced Matcha Latte', qty: 2, price: 6.50 }], total: 33.48, paymentStatus: 'Paid', method: 'Online', status: 'Preparing', time: '5m ago' },
+        { id: '#ORD-0999', customer: 'Nadia Patel', phone: '+1 (555) 441-7723', email: 'nadia.patel@mail.com', type: 'Takeaway', table: 'Pickup', items: [{ name: 'Grilled Caesar Salad', qty: 1, price: 15.00 }], total: 16.20, paymentStatus: 'Paid', method: 'Cash', status: 'Ready', time: '8m ago' },
+        { id: '#ORD-0998', customer: 'Liam O\'Connor', phone: '+1 (555) 619-3302', email: 'liam.oconnor@mail.com', type: 'Dine-In', table: 'Table 02', items: [{ name: 'Grilled Ribeye Steak', qty: 1, price: 32.00 }, { name: 'Chocolate Lava Cake', qty: 1, price: 9.50 }], total: 44.82, paymentStatus: 'Paid', method: 'Card', status: 'Completed', time: '12m ago' },
+        { id: '#ORD-0997', customer: 'Sophia Chen', phone: '+1 (555) 703-5581', email: 'sophia.chen@mail.com', type: 'Delivery', table: 'Online', items: [{ name: 'Spaghetti Carbonara', qty: 2, price: 19.00 }], total: 41.04, paymentStatus: 'Pending', method: 'Cash', status: 'Confirmed', time: '18m ago' },
+        { id: '#ORD-0996', customer: 'Devon Brooks', phone: '+1 (555) 312-9044', email: 'devon.b@mail.com', type: 'Takeaway', table: 'Pickup', items: [{ name: 'Crispy Chicken Burger', qty: 1, price: 14.00 }], total: 15.12, paymentStatus: 'Refunded', method: 'Card', status: 'Cancelled', time: '25m ago' }
+      ];
+
+      var activeStatus = 'all';
+      var activeType = 'all';
+      var searchTerm = '';
+      var currentOrder = null;
+
+      var badgeMap = {
+        Pending: 'bg-warning-container text-on-warning-container',
+        Confirmed: 'bg-primary-container text-on-primary-container',
+        Preparing: 'bg-info-container text-on-info-container',
+        Ready: 'bg-secondary-container text-on-secondary-container',
+        Completed: 'bg-success-container text-on-success-container',
+        Cancelled: 'bg-error-container text-on-error-container'
+      };
+
+      function renderOrders() {
+        var tbody = document.getElementById('orders-tbody');
+        var filtered = orders.filter(function (o) {
+          var matchStatus = activeStatus === 'all' || o.status === activeStatus;
+          var matchType = activeType === 'all' || o.type === activeType;
+          var q = searchTerm.toLowerCase();
+          var matchSearch = !q || o.id.toLowerCase().indexOf(q) !== -1 || o.customer.toLowerCase().indexOf(q) !== -1;
+          return matchStatus && matchType && matchSearch;
+        });
+
+        document.getElementById('order-count-label').textContent = 'Showing ' + filtered.length + ' of 142 orders';
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" class="py-10 text-center font-body text-body-md text-on-surface-variant">No orders match your current filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (o) {
+          var itemCount = o.items.reduce(function (s, i) { return s + i.qty; }, 0);
+          var payBadge = o.paymentStatus === 'Paid' ? 'bg-success-container text-on-success-container' : (o.paymentStatus === 'Pending' ? 'bg-warning-container text-on-warning-container' : 'bg-error-container text-on-error-container');
+          return '<tr class="hover:bg-surface-container-low transition-colors duration-state-change">' +
+            '<td class="py-3.5 px-4 font-mono text-mono-md text-on-surface tabular-nums">' + o.id + '</td>' +
+            '<td class="py-3.5 px-4 font-body text-body-md text-on-surface">' + o.customer + '</td>' +
+            '<td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant">' + o.type + '</td>' +
+            '<td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant tabular-nums">' + itemCount + ' items</td>' +
+            '<td class="py-3.5 px-4 font-title text-title-sm text-on-surface tabular-nums">$' + o.total.toFixed(2) + '</td>' +
+            '<td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ' + payBadge + '">' + o.paymentStatus + '</span></td>' +
+            '<td class="py-3.5 px-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm ' + (badgeMap[o.status] || '') + '">' + o.status + '</span></td>' +
+            '<td class="py-3.5 px-4 font-body text-body-sm text-on-surface-variant tabular-nums">' + o.time + '</td>' +
+            '<td class="py-3.5 px-4 text-right"><button type="button" data-open-order="' + o.id + '" class="px-3 py-1.5 rounded border border-outline bg-surface-container-lowest font-label text-label-md text-on-surface hover:bg-surface-container-low">View</button></td>' +
+            '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('[data-open-order]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openDrawer(btn.getAttribute('data-open-order'));
+          });
+        });
+      }
+
+      function openDrawer(id) {
+        currentOrder = orders.find(function (o) { return o.id === id; });
+        if (!currentOrder) return;
+        document.getElementById('drawer-order-id').textContent = currentOrder.id;
+        document.getElementById('drawer-order-meta').textContent = currentOrder.type + ' · ' + currentOrder.table + ' · ' + currentOrder.time;
+        document.getElementById('drawer-customer-name').textContent = currentOrder.customer;
+        document.getElementById('drawer-customer-contact').textContent = currentOrder.phone + ' · ' + currentOrder.email;
+
+        var subtotal = currentOrder.items.reduce(function (s, i) { return s + (i.qty * i.price); }, 0);
+        var tax = subtotal * 0.08;
+        document.getElementById('drawer-subtotal').textContent = '$' + subtotal.toFixed(2);
+        document.getElementById('drawer-tax').textContent = '$' + tax.toFixed(2);
+        document.getElementById('drawer-total').textContent = '$' + currentOrder.total.toFixed(2);
+        document.getElementById('drawer-payment-method').textContent = currentOrder.method;
+        document.getElementById('drawer-status-select').value = currentOrder.status;
+
+        document.getElementById('drawer-items-list').innerHTML = currentOrder.items.map(function (i) {
+          return '<div class="p-3 flex items-center justify-between">' +
+            '<div><span class="font-title text-title-sm text-on-surface">' + i.qty + 'x ' + i.name + '</span></div>' +
+            '<span class="font-body text-body-md text-on-surface tabular-nums">$' + (i.qty * i.price).toFixed(2) + '</span>' +
+            '</div>';
+        }).join('');
+
+        document.getElementById('order-drawer').hidden = false;
+        document.getElementById('order-drawer-backdrop').hidden = false;
+      }
+
+      function closeDrawer() {
+        document.getElementById('order-drawer').hidden = true;
+        document.getElementById('order-drawer-backdrop').hidden = true;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('order-drawer-backdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('drawer-update-btn').addEventListener('click', function () {
+        if (!currentOrder) return;
+        currentOrder.status = document.getElementById('drawer-status-select').value;
+        renderOrders();
+        showToast('Order ' + currentOrder.id + ' updated to ' + currentOrder.status);
+      });
+
+      document.getElementById('open-receipt-btn').addEventListener('click', function () {
+        if (!currentOrder) return;
+        document.getElementById('rcpt-id').textContent = currentOrder.id;
+        document.getElementById('rcpt-cust').textContent = currentOrder.customer;
+        document.getElementById('rcpt-total').textContent = '$' + currentOrder.total.toFixed(2);
+        document.getElementById('rcpt-items').innerHTML = currentOrder.items.map(function (i) {
+          return '<div class="flex justify-between"><span>' + i.qty + 'x ' + i.name + '</span><span>$' + (i.qty * i.price).toFixed(2) + '</span></div>';
+        }).join('');
+        document.getElementById('receipt-modal').hidden = false;
+      });
+
+      document.getElementById('close-receipt-btn').addEventListener('click', function () {
+        document.getElementById('receipt-modal').hidden = true;
+      });
+
+      document.querySelectorAll('.status-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeStatus = tab.getAttribute('data-status-filter');
+          document.querySelectorAll('.status-tab').forEach(function (t) {
+            t.className = 'status-tab px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline text-on-surface-variant hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change';
+          });
+          tab.className = 'status-tab px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+          renderOrders();
+        });
+      });
+
+      document.getElementById('order-type-filter').addEventListener('change', function (e) {
+        activeType = e.target.value;
+        renderOrders();
+      });
+
+      document.getElementById('order-search-input').addEventListener('input', function (e) {
+        searchTerm = e.target.value;
+        renderOrders();
+      });
+
+      window.showToast = function (msg) {
+        var t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 2800);
+      };
+
+      // Sidebar controls
+      var sidebar = document.getElementById('admin-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('mobile-menu-btn').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      document.getElementById('sidebar-close-btn').addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      var collapsed = false;
+      document.getElementById('sidebar-collapse-btn').addEventListener('click', function () {
+        collapsed = !collapsed;
+        sidebar.classList.toggle('w-64', !collapsed);
+        sidebar.classList.toggle('w-20', collapsed);
+        document.querySelectorAll('.sidebar-label').forEach(function (el) { el.classList.toggle('lg:hidden', collapsed); });
+      });
+
+      renderOrders();
+    })();
+  </script>
+
+
+</body></html>
