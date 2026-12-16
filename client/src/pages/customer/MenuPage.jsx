@@ -33,11 +33,12 @@ const SORT_OPTIONS = [
 ]
 
 function toStorefrontDish(item) {
-  const price = item.discount ?? item.price
+  const discount = item.discount > 0 ? item.discount : null
+  const price = discount ?? item.price
   return {
     ...item,
     price,
-    originalPrice: item.discount ? item.price : null,
+    originalPrice: discount ? item.price : null,
   }
 }
 

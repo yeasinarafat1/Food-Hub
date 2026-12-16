@@ -336,6 +336,7 @@ test("update replaces or removes images and delete cleans up the file", async ()
     file: { buffer: PNG_BYTES, type: "image/png", name: "first.png" },
   });
   const item = (await created.json()).data.item;
+  assert.equal(item.discountPrice, null);
   const firstFile = path.basename(item.imageUrl);
   assert.ok(uploadedFiles().includes(firstFile));
 
@@ -405,4 +406,71 @@ test("update replaces or removes images and delete cleans up the file", async ()
     ).status,
     404,
   );
+});
+
+test("optional discount price stays null instead of becoming zero", async () => {
+  await seedUsers();
+  const { burgers } = await seedCatalog();
+  const managerToken = await loginToken("manager.menu@example.com");
+
+  const omitted = await multipartRequest("/api/v1/food-items", {
+    token: managerToken,
+    fields: { name: "No Discount Dish", category: burgers._id.toString(), price: "900" },
+  });
+  assert.equal(omitted.status, 201);
+  const omittedItem = (await omitted.json()).data.item;
+  assert.equal(omittedItem.discountPrice, null);
+
+  const blank = await multipartRequest("/api/v1/food-items", {
+    token: managerToken,
+    fields: {
+      name: "Blank Discount Dish",
+      category: burgers._id.toString(),
+      price: "900",
+      discountPrice: "",
+    },
+  });
+  assert.equal(blank.status, 201);
+  const blankItem = (await blank.json()).data.item;
+  assert.equal(blankItem.discountPrice, null);
+
+  const discounted = await multipartRequest("/api/v1/food-items", {
+    token: managerToken,
+    fields: {
+      name: "Discounted Dish",
+      category: burgers._id.toString(),
+      price: "2000",
+      discountPrice: "1500",
+    },
+  });
+  assert.equal(discounted.status, 201);
+  const discountedItem = (await discounted.json()).data.item;
+  assert.equal(discountedItem.discountPrice, 1500);
+
+  const untouched = await multipartRequest(`/api/v1/food-items/${discountedItem.id}`, {
+    method: "PATCH",
+    token: managerToken,
+    fields: { name: "Discounted Dish Renamed" },
+  });
+  assert.equal(untouched.status, 200);
+  assert.equal((await untouched.json()).data.item.discountPrice, 1500);
+
+  const cleared = await multipartRequest(`/api/v1/food-items/${discountedItem.id}`, {
+    method: "PATCH",
+    token: managerToken,
+    fields: { discountPrice: "" },
+  });
+  assert.equal(cleared.status, 200);
+  assert.equal((await cleared.json()).data.item.discountPrice, null);
+
+  const invalid = await multipartRequest("/api/v1/food-items", {
+    token: managerToken,
+    fields: {
+      name: "Invalid Discount Dish",
+      category: burgers._id.toString(),
+      price: "2000",
+      discountPrice: "abc",
+    },
+  });
+  assert.equal(invalid.status, 400);
 });

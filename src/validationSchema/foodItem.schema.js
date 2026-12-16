@@ -18,9 +18,18 @@ const objectIdString = z
   .regex(/^[a-f\d]{24}$/i, "Invalid category id");
 
 const priceField = z.coerce.number().int().min(0);
+const toDiscountValue = (value) => {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return trimmed === "" ? null : Number(trimmed);
+  }
+  return value;
+};
 const discountField = z.preprocess(
-  (value) => (value === "" || value === null || value === undefined ? null : value),
-  z.union([z.coerce.number().int().min(0), z.null()]),
+  toDiscountValue,
+  z.union([z.null(), z.number().int().min(0)]),
 );
 
 export const createFoodItemSchema = z

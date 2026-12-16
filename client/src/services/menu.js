@@ -3,6 +3,9 @@ import { poishaToAmount } from '../lib/format.js'
 
 /** API food items use poisha + category objects; the UI works in dollars. */
 export function toUiFoodItem(item) {
+  const hasDiscount =
+    item.discountPrice !== null && item.discountPrice !== undefined && item.discountPrice > 0
+
   return {
     id: item.id,
     name: item.name,
@@ -11,10 +14,7 @@ export function toUiFoodItem(item) {
     category: item.category?.name ?? '',
     icon: item.category?.icon ?? 'restaurant_menu',
     price: poishaToAmount(item.price) ?? 0,
-    discount:
-      item.discountPrice === null || item.discountPrice === undefined
-        ? null
-        : poishaToAmount(item.discountPrice),
+    discount: hasDiscount ? poishaToAmount(item.discountPrice) : null,
     available: item.available,
     featured: item.featured,
     imageUrl: item.imageUrl ?? '',
