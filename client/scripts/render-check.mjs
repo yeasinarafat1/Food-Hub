@@ -7,7 +7,7 @@ const ROUTES = [
   ['/admin/dashboard', ['Revenue Overview', 'Recent Orders', 'Order Status', 'Low Stock Alerts']],
   ['/admin/orders', ['Orders', 'Search by order ID', 'All', 'View']],
   ['/admin/menu', ['Food Menu', 'Crispy Chicken Burger', 'Add Food Item']],
-  ['/admin/categories', ['Menu Categories', 'Burgers', 'Active']],
+  ['/admin/categories', ['Menu Categories', 'Loading categories']],
   ['/admin/tables', ['Dining Floor Plan', 'Upcoming Reservations', 'Available']],
   ['/admin/customers', ['Customers', 'Elena Rostova', 'View Profile']],
   ['/admin/staff', ['Staff Management', 'Claire Bennett', 'Add Staff Member']],

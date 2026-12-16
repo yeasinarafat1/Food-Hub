@@ -1,5 +1,5 @@
 # Task 10: Category management (backend API + admin Categories screen)
-Status: Pending approval
+Status: Done
 Date: 2026-12-16
 
 ## Request
@@ -146,3 +146,21 @@ Headless Chrome with server + client running:
    or leave delete API-only for later?
 3. Public `GET /api/v1/categories` returns active categories with `itemCount`
    and pagination (default limit 50) — fine for the customer menu task?
+
+## Result
+Implemented with the recommended defaults.
+- Added `src/validationSchema/category.schema.js`, `category.service.js`,
+  `category.controller.js`, `category.router.js`; mounted `/api/v1/categories`
+  with public active list, staff+ manage list, manager/admin create/patch/delete
+  (duplicate name 409, delete blocked while items exist, item counts from
+  FoodItem aggregate, pagination + search).
+- Added `test/categories.test.js` (role checks, CRUD, duplicate, validation,
+  item counts, delete rules, search/pagination); `npm test` passes 29/29.
+- Admin Categories screen rewired to the API with loading/error/empty states,
+  search + pagination, Add Category modal (icon select, active checkbox,
+  duplicate error inline), Hide/Activate toggle, Delete for empty categories
+  with confirm, read-only for staff, responsive stacked rows; new
+  `services/category.js` and shared `buildQuery` helper in `services/api.js`.
+- Verified in headless Chrome: add category, duplicate error, delete empty
+  category, hide/activate, search, staff read-only view, 390px layout with no
+  overflow, no console errors. Test data cleaned up afterwards.

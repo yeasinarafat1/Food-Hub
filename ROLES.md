@@ -40,7 +40,10 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | Admin shell identity shows signed-in name, role and Sign out | No | No | Yes | Yes | Yes |
 | Place a delivery or dine-in order + reserve a table | Planned (guest or customer) | Planned | — | — | — |
 | Update order status / manage reservations | No | No | Planned | Planned | Planned |
-| Manage menu, categories, tables, staff, payments, reports | No | No | Planned | Planned | Planned |
+| View menu categories (`/admin/categories`) | No | No | Yes | Yes | Yes |
+| Add / hide / delete menu categories | No | No | No | Yes | Yes |
+| Manage menu items with image upload (Planned - Task 11) | No | No | Read only | Yes | Yes |
+| Manage tables, staff, payments, reports | No | No | Planned | Planned | Planned |
 | Change restaurant settings and delivery fee | No | No | No | No | Planned |
 
 ## Route access (client)
@@ -69,6 +72,20 @@ guard for those APIs will be added with them.
 | `POST /refresh` | Public (needs refresh cookie) | Blocked when the user is deactivated. |
 | `POST /logout` | Public (needs refresh cookie) | Revokes the session and clears the cookie. |
 | `GET /me` | Any signed-in active user | Returns the public user, never `passwordHash`. |
+
+### Menu categories (`/api/v1/categories`)
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `GET /api/v1/categories` | Public | Active categories only, sorted by `sortOrder` then name, paginated (`page`, `limit` max 100, `search`), each with `itemCount`. |
+| `GET /api/v1/categories/manage` | `staff`, `manager`, `admin` | All categories including hidden, with `itemCount`, pagination and search. |
+| `POST /api/v1/categories` | `manager`, `admin` | Create category; duplicate name -> 409. |
+| `PATCH /api/v1/categories/:id` | `manager`, `admin` | Partial update, e.g. toggle `isActive`; duplicate name -> 409. |
+| `DELETE /api/v1/categories/:id` | `manager`, `admin` | 400 while food items still reference the category. |
+
+Client admin screen `/admin/categories` shows the list to every staff
+role; Add Category, Hide/Activate and Delete controls only appear for
+`manager` and `admin`.
 
 ### User Management (`/api/v1/users`)
 
@@ -113,9 +130,10 @@ These follow `plan.md` and are not implemented yet:
   - `staff`, `manager`, `admin` can view all orders/reservations, move order
     status along valid transitions, and manage reservation status
     (`confirmed → seated → completed`, `cancelled`, `no-show`).
-- **Restaurant management** (menu, categories, tables, customers, staff,
-  payments, reports): `staff`, `manager`, `admin` can read; writes restricted
-  to `manager`/`admin` where decided.
+- **Restaurant management** (menu, tables, customers, staff, payments,
+  reports): `staff`, `manager`, `admin` can read; writes restricted to
+  `manager`/`admin` where decided. Category rules are implemented (above);
+  menu items with image upload are Task 11.
 - **Restaurant settings and delivery fee toggle**: `admin` only.
 - Every one of those APIs must enforce `authorize(...)` on the server, not
   just hide UI controls.

@@ -1,17 +1,4 @@
-import { apiRequest } from './api.js'
-
-function buildQuery(params) {
-  const query = new URLSearchParams()
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== '') {
-      query.set(key, String(value))
-    }
-  })
-
-  const search = query.toString()
-  return search ? `?${search}` : ''
-}
+import { apiRequest, buildQuery } from './api.js'
 
 export const userService = {
   listUsers: (params, token) => apiRequest(`/users${buildQuery(params)}`, { token }),

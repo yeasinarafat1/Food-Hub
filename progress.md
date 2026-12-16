@@ -2,7 +2,7 @@
 Last updated: 2026-12-16
 
 ## Current state
-- Express 5 server at the repo root boots on 5001 against local MongoDB: `GET /` plus `/api/v1/auth/*` (register, login, refresh, logout, me) and admin-only `/api/v1/users` (list + role/status update); `npm test` passes 25/25.
+- Express 5 server at the repo root boots on 5001 against local MongoDB: `GET /` plus `/api/v1/auth/*` (register, login, refresh, logout, me), admin-only `/api/v1/users` (list + role/status update) and `/api/v1/categories` (public active list, staff manage list, manager/admin create/update/delete); `npm test` passes 29/29.
 - First admin is seeded from `.env` with `npm run seed:admin` (`src/scripts/seedAdmin.js`), idempotent and revoking old sessions. Client route guards protect `/admin/*` (staff roles), `/admin/users` (admin only) and `/my-orders` (signed in); admin shell shows the signed-in name, role and Sign out.
 - Auth uses bcrypt (12 rounds), a 15-minute access JWT kept in memory, and an opaque refresh token stored hashed in the `sessions` collection behind an httpOnly `fh_refresh` cookie that rotates on every refresh and is revoked on logout. Register/login are rate limited; `authenticate`/`authorize` middleware exist.
 - All Mongoose models exist in `src/models/`: User (with role/isActive), Category, FoodItem, Table, Reservation, Order, Expense, RestaurantSetting, Ingredient. Schema validation is covered by offline tests in `test/models.test.js`.
@@ -13,6 +13,7 @@ Last updated: 2026-12-16
 - The cart is client state only (`hooks/CartProvider.jsx` + `hooks/useCart.js`), shared by the navbar badge, home quick-add, menu checkout and order reorder; a reload resets it to the mockup's two demo lines.
 - Auth is wired in the client: `services/api.js`, `services/auth.js`, `hooks/AuthProvider.jsx` + `useAuth`, real Sign In/Sign Up forms (inline errors, loading, role-based redirect), session restore on reload via the refresh cookie, and Sign in / name + Sign out in the customer navbar. Vite proxies `/api` to the server on 5001.
 - Admin **User Management** (`/admin/users`) is live against the API: role filter chips, search, pagination, inline role select, Activate/Deactivate with confirm modal, own-row controls disabled, responsive stacked rows; only visible to admins.
+- Admin **Categories** (`/admin/categories`) is live against the API: search + pagination, Add Category modal (name, description, icon select, active, duplicate-name error), Hide/Activate toggle, Delete for empty categories only, read-only for staff, responsive stacked rows.
 - The design-system showcase is saved as reference at `client/design/DesignSystemPage.jsx` and is not routed or built.
 - `.env` (gitignored) and `.env.example` document `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`.
 
@@ -20,8 +21,9 @@ Last updated: 2026-12-16
 None.
 
 ## Next
+- Task 11: Food menu backend with Multer image upload + admin Food Menu and customer Menu rendered from the API.
 - Order and reservation APIs (availability check, auto-assign table, totals, status transitions) following `plan.md`.
-- Replace demo data in the other admin screens (staff, customers, menu, orders, etc.) and storefront with real API services.
+- Replace demo data in the other admin screens (staff, customers, orders, etc.) with real API services.
 - Replace the Vite default `client/README.md` with real project notes.
 - Real dish photos and staff avatars (the mockups use external placeholder URLs; the UI currently uses category icons and initials).
 
@@ -37,6 +39,7 @@ None.
 | 7 | Create backend Mongoose models for the restaurant domain | Done | 2026-12-16 |
 | 8 | Secure auth (bcrypt + JWT sessions) and wire register/login in the client | Done | 2026-12-16 |
 | 9 | Role-based access, admin identity, admin seed and User Management | Done | 2026-12-16 |
+| 10 | Category management (backend API + admin Categories screen) | Done | 2026-12-16 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
@@ -64,7 +67,7 @@ None.
 - All admin table screens were re-verified in headless Chrome at 320/390/640/768/900/1024/1279/1280 on 2026-12-16 (no page overflow, no table scroll except intentionally hidden columns); non-table admin screens were only re-checked for page overflow at 390 and 1024.
 - Mobile customer nav does not close on Escape (the toggle button and link clicks do close it).
 - Visual review of screenshots was not done through the vision model (call returned HTTP 403); verification used DOM measurements, and task 6 screenshots are in `shots/inv-*.png`.
-- Only User Management is backed by the API; the other admin screens (staff, customers, menu, orders, tables, payments, reports, settings) still use demo data. Google sign-in and Forgot password are still demo stubs.
+- Only User Management and Categories are backed by the API; the other admin screens (staff, customers, menu, orders, tables, payments, reports, settings) still use demo data. Google sign-in and Forgot password are still demo stubs.
 - List footers show demo row counts; there is no pagination UI until real data exists.
 - Backend `authorize('admin')` guards `/api/v1/users`; other admin APIs will need the same guard when added.
 - Client demo still shows Takeaway; remove it when the storefront is wired to the API.
@@ -89,4 +92,4 @@ npm run build
 npm run lint
 npm run check:pages   # SSR-renders 16 routes, fails on warnings
 ```
-Env variable names: `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`, `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_EMAIL`, `ADMIN_PHONE_NUMBER`, `ADMIN_PASSWORD`. Local MongoDB: `mongodb://127.0.0.1:27017/foodhub` (tests use `foodhub_auth_test` and `foodhub_users_test` on the same local MongoDB).
+Env variable names: `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`, `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_EMAIL`, `ADMIN_PHONE_NUMBER`, `ADMIN_PASSWORD`. Local MongoDB: `mongodb://127.0.0.1:27017/foodhub` (tests use `foodhub_auth_test`, `foodhub_users_test` and `foodhub_categories_test` on the same local MongoDB).
