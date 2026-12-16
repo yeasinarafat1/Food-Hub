@@ -1,0 +1,121 @@
+# Roles and Permissions
+
+Last updated: 2026-12-16
+Source of truth for the role model: `src/models/User.js`
+(`role: customer | staff | manager | admin`, plus `isActive`).
+
+How it is enforced:
+- **Client route guards** (`client/src/app/RouteGuards.jsx`) decide what a
+  visitor can open and show the Access denied page for a wrong role. This is
+  UX only, not security.
+- **Server middleware** (`src/middlewares/auth.js`) is the real guard:
+  `authenticate` verifies the access JWT and reloads the user (so role and
+  `isActive` changes apply immediately), and `authorize(...roles)` restricts
+  endpoints by role.
+
+## Roles at a glance
+
+| Role | Summary |
+|---|---|
+| **Guest** | Not signed in. Can browse the storefront, register and sign in. |
+| **Customer** | Signed-in guest account. Can use the customer account pages. |
+| **Staff** | Restaurant team member. Can open the admin shell except User Management. |
+| **Manager** | Same access as Staff today. Reserved for manager-level reporting/settings later. |
+| **Admin** | Full access, including User Management (roles and account status). |
+
+## Capabilities matrix
+
+Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
+
+| Capability | Guest | Customer | Staff | Manager | Admin |
+|---|---|---|---|---|---|
+| Browse home, menu and public pages (`/`, `/menu`) | Yes | Yes | Yes | Yes | Yes |
+| Register an account (`/signup`) | Yes | No (redirected) | No (redirected) | No (redirected) | No (redirected) |
+| Sign in (`/signin`) | Yes | No (redirected) | No (redirected) | No (redirected) | No (redirected) |
+| Sign out | No | Yes | Yes | Yes | Yes |
+| View own orders / account (`/my-orders`) | No (redirect to sign in) | Yes | Yes | Yes | Yes |
+| Open the admin shell (`/admin/*`) | No (redirect to sign in) | No (Access denied) | Yes | Yes | Yes |
+| Open User Management (`/admin/users`) | No | No | No (Access denied) | No (Access denied) | Yes |
+| See the **User Management** sidebar item | No | No | No | No | Yes |
+| Admin shell identity shows signed-in name, role and Sign out | No | No | Yes | Yes | Yes |
+| Place a delivery or dine-in order + reserve a table | Planned (guest or customer) | Planned | — | — | — |
+| Update order status / manage reservations | No | No | Planned | Planned | Planned |
+| Manage menu, categories, tables, staff, payments, reports | No | No | Planned | Planned | Planned |
+| Change restaurant settings and delivery fee | No | No | No | No | Planned |
+
+## Route access (client)
+
+| Route | Who can open | Otherwise |
+|---|---|---|
+| `/`, `/menu` | Everyone | — |
+| `/signin`, `/signup` | Guests only | Signed-in users go to their role home (`/admin/dashboard` for staff roles, `/` for customers) |
+| `/my-orders` | Any signed-in user | Guest → `/signin` (returns here after login) |
+| `/admin/dashboard`, `/admin/orders`, `/admin/menu`, `/admin/categories`, `/admin/tables`, `/admin/customers`, `/admin/staff`, `/admin/payments`, `/admin/reports`, `/admin/settings` | `staff`, `manager`, `admin` | Guest → `/signin`; `customer` → Access denied |
+| `/admin/users` | `admin` only | Guest → `/signin`; `customer`, `staff`, `manager` → Access denied |
+| Any unknown path | Everyone (404 page) | — |
+
+Note: all the admin screens except User Management still use demo data. They
+are open to every staff role in the UI until their APIs exist; the server
+guard for those APIs will be added with them.
+
+## API access
+
+### Auth (`/api/v1/auth`)
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `POST /register` | Public | Always creates `role: customer`; ignores any role from the client. |
+| `POST /login` | Public | Blocked (403) when `isActive` is false. |
+| `POST /refresh` | Public (needs refresh cookie) | Blocked when the user is deactivated. |
+| `POST /logout` | Public (needs refresh cookie) | Revokes the session and clears the cookie. |
+| `GET /me` | Any signed-in active user | Returns the public user, never `passwordHash`. |
+
+### User Management (`/api/v1/users`)
+
+All routes require `authenticate` + `authorize('admin')`.
+Guest → 401; `customer`, `staff`, `manager` → 403.
+
+| Endpoint | Admin only | Rules |
+|---|---|---|
+| `GET /api/v1/users` | Yes | Paginated list (`page`, `limit` max 50, `search`, `role`, `isActive`); public fields only. |
+| `PATCH /api/v1/users/:id` | Yes | Body `{ role?, isActive? }`; role in `customer | staff | manager | admin`. |
+
+User Management rules:
+- An admin **cannot** change their own role or deactivate themselves (400),
+  so there is always at least one active admin.
+- Deactivating a user revokes all their refresh sessions; they are signed out
+  and blocked from signing in until reactivated.
+- Role changes take effect on the next request (the user is reloaded from the
+  database on every request).
+- Admins can change the role of, and deactivate/reactivate, other admins.
+
+## First admin
+
+The first admin is not created through the API; it is seeded from `.env`:
+
+```bash
+npm run seed:admin   # src/scripts/seedAdmin.js
+```
+
+Reads `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_EMAIL`,
+`ADMIN_PHONE_NUMBER`, `ADMIN_PASSWORD` and creates/updates an active `admin`
+(hashed password, existing sessions revoked). Re-running is safe.
+
+## Planned role rules for the next tasks
+
+These follow `plan.md` and are not implemented yet:
+
+- **Orders / reservations**
+  - Guests or customers can create a delivery order or a table reservation
+    (auto-assigned table, 60 minutes + 15 minute buffer) and optionally
+    pre-order food.
+  - Customers can view only their own orders/reservations.
+  - `staff`, `manager`, `admin` can view all orders/reservations, move order
+    status along valid transitions, and manage reservation status
+    (`confirmed → seated → completed`, `cancelled`, `no-show`).
+- **Restaurant management** (menu, categories, tables, customers, staff,
+  payments, reports): `staff`, `manager`, `admin` can read; writes restricted
+  to `manager`/`admin` where decided.
+- **Restaurant settings and delivery fee toggle**: `admin` only.
+- Every one of those APIs must enforce `authorize(...)` on the server, not
+  just hide UI controls.
