@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import authRouter from "./routes/auth.router.js";
+import userRouter from "./routes/user.router.js";
 import { AppError } from "./common/index.js";
 import { errorHandler } from "./middlewares/index.js";
 
@@ -24,6 +25,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/users", userRouter);
 
 app.use((req, res, next) => {
   return next(new AppError("Route not found", 404));

@@ -1,17 +1,12 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/Button.jsx'
 import { Checkbox, Field, Input } from '../../components/ui/Form.jsx'
 import { PasswordField } from '../../components/ui/PasswordField.jsx'
 import { Toast } from '../../components/ui/Toast.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useToast } from '../../hooks/useToast.js'
-
-const STAFF_ROLES = ['admin', 'manager', 'staff']
-
-function homeForRole(role) {
-  return STAFF_ROLES.includes(role) ? '/admin/dashboard' : '/'
-}
+import { postLoginPath } from '../../lib/roles.js'
 
 function errorMessage(error) {
   if (error?.errors?.length) {
@@ -24,6 +19,7 @@ export function SignUpPage() {
   const { message, dismiss } = useToast()
   const { register } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [error, setError] = useState(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -43,7 +39,7 @@ export function SignUpPage() {
         phone_number: String(data.get('phone') ?? '').replace(/[\s().-]/g, ''),
         password: String(data.get('password') ?? ''),
       })
-      navigate(homeForRole(user.role), { replace: true })
+      navigate(postLoginPath(user.role, location.state?.from), { replace: true })
     } catch (submitError) {
       setError(errorMessage(submitError))
     } finally {

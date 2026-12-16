@@ -1,8 +1,12 @@
+import { useAuth } from '../../hooks/useAuth.js'
+import { ROLE_LABELS, initialsFor } from '../../lib/roles.js'
 import { Icon } from '../ui/Icon.jsx'
 import { IconButton } from '../ui/IconButton.jsx'
 import { SearchField } from '../ui/PageHeader.jsx'
 
 export function AdminTopbar({ onOpenSidebar }) {
+  const { user } = useAuth()
+
   return (
     <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-outline bg-surface-container-lowest px-4 py-3 sm:px-6">
       <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -39,9 +43,16 @@ export function AdminTopbar({ onOpenSidebar }) {
             aria-hidden="true"
             className="flex size-8 items-center justify-center rounded-full border border-outline bg-primary-container font-label text-label-md text-on-primary-container"
           >
-            DM
+            {initialsFor(user)}
           </span>
-          <span className="hidden font-label text-label-lg text-on-surface sm:inline">Daniel Mercer</span>
+          <span className="hidden flex-col items-start leading-tight sm:flex">
+            <span className="font-label text-label-lg text-on-surface">
+              {user ? `${user.first_name} ${user.last_name}` : 'Signed in'}
+            </span>
+            <span className="font-body text-body-sm text-on-surface-variant">
+              {user ? ROLE_LABELS[user.role] ?? user.role : ''}
+            </span>
+          </span>
           <Icon name="keyboard_arrow_down" size={18} className="hidden text-on-surface-variant sm:inline" />
         </button>
       </div>

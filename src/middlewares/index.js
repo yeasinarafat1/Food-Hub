@@ -18,6 +18,24 @@ export const validate = (schema) => {
   };
 };
 
+export const validateQuery = (schema) => {
+  return (req, res, next) => {
+    const result = schema.safeParse(req.query);
+
+    if (!result.success) {
+      return next(
+        new AppError(
+          "Request validation failed",
+          400,
+          result.error.issues.map(({ path, message }) => ({ path, message })),
+        ),
+      );
+    }
+    req.validatedQuery = result.data;
+    return next();
+  };
+};
+
 export const errorHandler = (error, req, res, next) => {
   if (res.headersSent) {
     return next(error);

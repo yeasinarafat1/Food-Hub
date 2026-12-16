@@ -1,5 +1,5 @@
 # Task 9: Role-based access, signed-in admin identity, first-admin seed and User Management
-Status: Pending approval
+Status: Done
 Date: 2026-12-16
 
 ## Request
@@ -247,3 +247,23 @@ Headless Chrome with server (`5001`) and client (`5173`) running:
    Deactivate button (recommended), or separate edit modal? Should admins
    also be allowed to deactivate other admins (recommended: yes, except
    themselves)?
+
+## Result
+Implemented with the recommended defaults; the admin User Management screen and
+API were included as requested.
+- `npm run seed:admin` (`src/scripts/seedAdmin.js`) upserts the admin from
+  `ADMIN_*` env values (bcrypt 12), revokes old sessions, prints only the email.
+- `/api/v1/users` (admin only) lists users with pagination/search/filters and
+  updates role/isActive (self-change blocked, deactivation revokes sessions).
+- Client guards: `/admin/*` staff roles, `/admin/users` admin only,
+  `/my-orders` signed in, `/signin`+`/signup` guests only; `state.from`
+  honoured after login; Access denied page for wrong roles.
+- Admin shell shows the real signed-in name/initials/role with Sign out;
+  sidebar shows User Management only to admins.
+- User Management page built with the existing design system (FilterChips,
+  TableCard/Table stacked mobile rows, Pagination, Badge, Select, Modal,
+  Toast, EmptyState).
+- Verified: `npm test` 25/25, client lint/check:pages(17 routes)/build, seed
+  command run twice, and headless Chrome flows for guest redirects, admin
+  login/sign-out, role change, deactivate/reactivate, staff Access denied,
+  customer Access denied and `/my-orders` return-to redirect.

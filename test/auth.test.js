@@ -203,6 +203,19 @@ test("logout revokes the session, clears the cookie and uses a session cookie wi
   assert.equal(refreshAfterLogout.status, 401);
 });
 
+test("authorize allows only the listed roles", async () => {
+  const { authorize } = await import("../src/middlewares/auth.js");
+
+  const run = (roles, user) =>
+    new Promise((resolve) => {
+      authorize(...roles)({ user }, {}, (error) => resolve(error ?? null));
+    });
+
+  assert.equal((await run(["admin"], undefined))?.statusCode, 401);
+  assert.equal((await run(["admin"], { role: "customer" }))?.statusCode, 403);
+  assert.equal(await run(["admin"], { role: "admin" }), null);
+});
+
 test("deactivated users cannot log in or refresh", async () => {
   await registerUser();
 

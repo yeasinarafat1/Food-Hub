@@ -88,6 +88,7 @@ D:\Resturant Mangement
 │   ├── middlewares\              # validate (Zod), errorHandler
 │   ├── models\                   # Mongoose schemas and models
 │   ├── routes\                   # routers, mounted in app.js
+│   ├── scripts\                  # one-off CLI scripts (seedAdmin.js)
 │   ├── services\                 # business logic, database access, hashing
 │   └── validationSchema\         # Zod request schemas
 ├── test\                         # node --test files, one per area
@@ -130,6 +131,7 @@ Placement rules:
 - `controllers` parse the request and shape the response. No database queries or hashing.
 - `services` hold business logic and Mongoose access. They throw `AppError` with the right status code.
 - `validationSchema` holds one Zod schema file per domain; input is validated at the route boundary.
+- `scripts` holds one-off CLI scripts run through an `npm run` script (for example `npm run seed:admin`).
 - `middlewares` holds cross-cutting functions only. One central `errorHandler`.
 - `models` holds one file per Mongoose model, with validation, enums, timestamps and indexes in the schema.
 - `config` holds connection and environment setup. Only `server.js` starts the process.

@@ -13,6 +13,7 @@ const ROUTES = [
   ['/admin/staff', ['Staff Management', 'Claire Bennett', 'Add Staff Member']],
   ['/admin/payments', ['Payment Transactions', 'Expense Records', 'Add Expense']],
   ['/admin/reports', ['Daily Revenue', 'Category Performance', 'Best-Selling Food Items']],
+  ['/admin/users', ['User Management', 'Loading users']],
   ['/admin/settings', ['Restaurant Settings', 'Restaurant Profile', 'Notification Preferences']],
   ['/', ['Honest Ingredients', 'Explore Our Kitchen', 'Something Delicious Is Coming']],
   ['/menu', ['Our Seasonal Menu', 'Review Your Order', 'Place Order Now']],
@@ -21,6 +22,48 @@ const ROUTES = [
   ['/signup', ['Create your account', 'Create Account', 'Terms of Service']],
   ['/no-such-page', ['Error 404', 'Floor Plan', 'Back to Home']],
 ]
+
+const noop = async () => {}
+
+function authValueFor(path) {
+  const base = { accessToken: null, login: noop, register: noop, logout: noop }
+
+  if (path.startsWith('/admin')) {
+    return {
+      ...base,
+      status: 'authenticated',
+      isAuthenticated: true,
+      accessToken: 'ssr-admin-token',
+      user: {
+        id: 'ssr-admin',
+        first_name: 'Daniel',
+        last_name: 'Mercer',
+        email: 'admin@foodhub.local',
+        phone_number: '+15550001000',
+        role: 'admin',
+      },
+    }
+  }
+
+  if (path === '/my-orders') {
+    return {
+      ...base,
+      status: 'authenticated',
+      isAuthenticated: true,
+      accessToken: 'ssr-customer-token',
+      user: {
+        id: 'ssr-customer',
+        first_name: 'Elena',
+        last_name: 'Rostova',
+        email: 'elena.rostova@mail.com',
+        phone_number: '+15552348910',
+        role: 'customer',
+      },
+    }
+  }
+
+  return { ...base, status: 'guest', isAuthenticated: false, user: null }
+}
 
 const vite = await createServer({
   server: { middlewareMode: true },
@@ -38,7 +81,7 @@ let failures = 0
 
 try {
   const { AppRoutes } = await vite.ssrLoadModule('/src/app/router.jsx')
-  const { AuthProvider } = await vite.ssrLoadModule('/src/hooks/AuthProvider.jsx')
+  const { AuthContext } = await vite.ssrLoadModule('/src/hooks/useAuth.js')
 
   for (const [path, expected] of ROUTES) {
     capturedMessages = []
@@ -49,7 +92,11 @@ try {
         createElement(
           MemoryRouter,
           { initialEntries: [path] },
-          createElement(AuthProvider, null, createElement(AppRoutes)),
+          createElement(
+            AuthContext.Provider,
+            { value: authValueFor(path) },
+            createElement(AppRoutes),
+          ),
         ),
       )
     } catch (error) {
