@@ -4,7 +4,8 @@ Date: 2026-12-16
 
 ## Request
 Create all necessary MongoDB models with Mongoose for the restaurant
-management backend.
+management backend, matching the agreed order/reservation design in `plan.md`
+(delivery + dine-in with auto-assigned 1-hour table reservations).
 
 ## Analysis
 
@@ -13,57 +14,56 @@ email, phone_number, passwordHash) and the auth module. `test/app.test.js`
 checks the health route, 404 and registration validation; no database is
 needed for the current tests.
 
-The client screens and demo data define the domain that needs models:
+Agreed flow (from `plan.md`): only two order types (`delivery`, `dine-in`); a
+dine-in order is tied to a table reservation; the customer picks any start
+time, the system auto-assigns the smallest free table that fits for 60 minutes
+plus a 15-minute cleaning buffer, and returns the table number. Reservations
+are confirmed immediately and customers can pre-order food. Delivery is free
+for now with the fee left switchable in settings.
 
 | Screen | Data today (client demo) | Model needed |
 |---|---|---|
 | Auth | user first/last name, email, phone, password | `User` (exists, extend) |
 | Staff | name, email, phone, role (Admin/Manager/Staff), active | `User` with `role` + `isActive` |
-| Customers | name, email, phone, orders/spent/history | `User` role `customer`; stats come from `Order` |
+| Customers | name, email, phone, orders/spent/history | `User` role `customer`; stats from `Order` |
 | Categories | name, description, icon, active, item count | `Category` |
 | Food Menu | name, description, category, price, discount, available, featured | `FoodItem` |
 | Tables & Reservations | table number, seats, status; reservation name, phone, time, guests, table, status | `Table`, `Reservation` |
-| Orders | order id, customer/phone/email, type, table, items [{name, qty, price}], total, payment status, method, status | `Order` |
+| Orders | order id, customer/phone/email, type, table, items, total, payment, status | `Order` |
 | Payments & Expenses | transaction id/method/amount/status; expense title/category/date/amount | payment embedded in `Order`; `Expense` |
-| Settings | restaurant profile, tax %, service %, order preference toggles | `RestaurantSetting` (singleton) |
-| Dashboard low stock | ingredient name, left count, threshold | `Ingredient` (optional — see open questions) |
+| Settings | restaurant profile, tax %, service %, order toggles | `RestaurantSetting` (singleton) |
+| Dashboard low stock | ingredient name, left count, threshold | `Ingredient` |
 
 Domain rules from `AGENTS.md` section 7 that the schemas must support:
 
 1. Money is stored as integers in the smallest unit (poisha), never floats.
-   Price, discount, unit price, totals, expense and payment amounts are all
-   integers.
 2. An order saves each item's name and price at the time of ordering
-   (snapshot fields, with an optional reference to the current `FoodItem`).
-3. Only valid order status transitions are allowed:
-   `pending → confirmed → preparing → ready → completed`, with `cancelled`
-   reachable from `pending`, `confirmed` or `preparing`; terminal states take
-   no further transitions. The transition map lives with the `Order` model so
-   the service can enforce it.
+   (snapshot fields plus an optional reference to the current `FoodItem`).
+3. Only valid order status transitions are allowed; the transition map lives
+   with the `Order` model so the service can enforce it.
 4. Roles are enforced on the server: `User.role` enum
-   `admin | manager | staff | customer`, default `customer`. Registration
-   keeps its current behaviour (no role from the request).
+   `admin | manager | staff | customer`, default `customer`.
 
-Conventions proposed for the new models:
+Conventions for the new models:
 - One file per model in `src/models/`, default export, `timestamps: true`,
   `versionKey: false` (same as `User.js`).
 - Validation, enums, defaults and needed indexes declared in the schema.
-- New fields in camelCase (JS standard, matches `client/src/data`); the
-  existing `User` auth fields stay untouched so `services/index.js` and
+- New fields in camelCase (matches `client/src/data`); existing `User` auth
+  fields stay untouched so `services/index.js` and
   `validationSchema/auth.schema.js` keep working.
 - Enum values stored as lowercase identifiers (`'dine-in'`, `'pending'`,
-  `'paid'`), API responses will map to display labels later.
+  `'confirmed'`).
 - No routes, controllers, services or Zod schemas in this task.
 
 ## Plan
 1. Extend `src/models/User.js`:
    - `role`: enum `['admin', 'manager', 'staff', 'customer']`, default `'customer'`.
-   - `isActive`: Boolean, default `true` (staff deactivate / customer block).
+   - `isActive`: Boolean, default `true`.
    - Keep the existing unique `email` index; add `{ role: 1, isActive: 1 }`.
 2. Create `src/models/Category.js`:
    - `name` (required, trim, unique, 2–60), `description` (trim, max 200),
-     `icon` (Material Symbols name, default `'restaurant_menu'`),
-     `isActive` (default `true`), `sortOrder` (Number, min 0, default 0).
+     `icon` (default `'restaurant_menu'`), `isActive` (default `true`),
+     `sortOrder` (Number, min 0, default 0).
 3. Create `src/models/FoodItem.js`:
    - `name` (required, trim, 2–100), `description` (trim, max 500),
      `category` (ObjectId ref `Category`, required, indexed),
@@ -75,43 +75,56 @@ Conventions proposed for the new models:
 4. Create `src/models/Table.js`:
    - `number` (string, required, unique, trim, uppercase, e.g. `T-01`),
      `seats` (integer 1–50, required),
-     `status` enum `['available', 'occupied', 'reserved']`, default `'available'`.
-   - Index on `status`.
+     `status` enum `['available', 'occupied', 'reserved']`, default `'available'`,
+     `isActive` (Boolean, default `true`),
+     `bookingVersion` (integer, min 0, default 0; used as the per-table lock
+     inside the booking transaction).
+   - Indexes: `{ status: 1 }`, `{ seats: 1, isActive: 1 }`.
 5. Create `src/models/Reservation.js`:
-   - `customerName` (required, trim), `phone` (required, trim),
-     `reservedAt` (Date, required), `guests` (integer 1–20, required),
-     `table` (ObjectId ref `Table`, required), `user` (ObjectId ref `User`,
-     optional), `status` enum `['pending', 'confirmed', 'cancelled', 'completed']`
-     default `'pending'`, `notes` (trim, max 300).
-   - Index `{ reservedAt: 1, status: 1 }`.
+   - `customer` (ObjectId ref `User`, optional), `customerName` (required,
+     trim), `phone` (required, trim), `guests` (integer 1–20, required),
+     `table` (ObjectId ref `Table`, required; auto-assigned by the service),
+     `startsAt` (Date, required), `durationMinutes` (integer, default 60),
+     `endsAt` (Date, required; pre-validate hook sets
+     `startsAt + durationMinutes`), `status` enum
+     `['confirmed', 'seated', 'completed', 'cancelled', 'no-show']`,
+     default `'confirmed'`, `notes` (trim, max 300), `cancelledAt` (Date).
+   - Index `{ table: 1, startsAt: 1, endsAt: 1, status: 1 }`.
+   - Export `RESERVATION_STATUSES` and `INACTIVE_RESERVATION_STATUSES`
+     (`cancelled`, `no-show`, `completed`) for the availability query.
 6. Create `src/models/Order.js`:
    - `orderNumber` (string, required, unique, e.g. `ORD-1001`; generation left
      to the order service).
    - Customer snapshot: `customer` (ObjectId ref `User`, optional),
      `customerName` (required), `customerPhone` (required),
      `customerEmail` (optional).
-   - `type` enum `['dine-in', 'delivery']` required (no takeaway flow);
-     `table` (ObjectId ref `Table`, optional) + `tableNumber` snapshot string;
-     `deliveryAddress` (trim, optional for delivery).
+   - `type` enum `['dine-in', 'delivery']` required (no takeaway).
+   - `reservation` (ObjectId ref `Reservation`, required when type is
+     `dine-in`, null for delivery), `table` (ObjectId ref `Table`, optional),
+     `tableNumber` (string snapshot, optional).
+   - `deliveryAddress` subdocument `{ street, city, area, note }` (trim);
+     required only when type is `delivery`.
    - `items` subdocument array (min 1): `menuItem` (ObjectId ref `FoodItem`,
      optional), `name` (required snapshot), `unitPrice` (required integer
      poisha snapshot), `quantity` (required integer 1–99), `lineTotal`
-     (integer, set by a pre-validate hook as `unitPrice * quantity`).
+     (integer; parent pre-validate hook sets `unitPrice * quantity`).
    - Money integers (poisha) with defaults 0: `subtotal`, `taxAmount`,
-     `serviceCharge`, `discountAmount`, `total`; a validator checks
-     `total === subtotal + taxAmount + serviceCharge − discountAmount`.
-   - Embedded payment: `payment.method` enum `['card', 'online', 'cash']`,
-     `payment.status` enum `['pending', 'paid', 'refunded']` default
-     `'pending'`, `payment.transactionId` (trim, optional),
+     `serviceCharge`, `deliveryFee`, `discountAmount`, `total`; validator
+     checks `total === subtotal + taxAmount + serviceCharge + deliveryFee -
+     discountAmount`.
+   - Embedded payment: `payment.method` enum `['card', 'online', 'cash']`
+     default `'cash'`, `payment.status` enum `['pending', 'paid', 'refunded']`
+     default `'pending'`, `payment.transactionId` (trim, optional),
      `payment.paidAt` (Date, optional).
    - `status` enum `['pending', 'confirmed', 'preparing', 'ready',
      'completed', 'cancelled']` default `'pending'`,
-     `statusHistory` array `{ status, changedAt }` for tracking timestamps,
+     `statusHistory` array `{ status, changedAt }` (default empty),
      `notes` (trim, max 300), `estimatedReadyAt` (Date, optional).
-   - Export `ORDER_STATUS_TRANSITIONS` and add an instance method
-     `canTransitionTo(nextStatus)`.
+   - Export `ORDER_STATUSES`, `ORDER_STATUS_TRANSITIONS`, `ORDER_TYPES`, and
+     add instance method `canTransitionTo(nextStatus)`.
    - Indexes: `{ status: 1, createdAt: -1 }`, `{ customer: 1, createdAt: -1 }`,
-     `{ createdAt: -1 }`, `{ 'payment.status': 1, createdAt: -1 }`.
+     `{ createdAt: -1 }`, `{ 'payment.status': 1, createdAt: -1 }`,
+     `{ reservation: 1 }`.
 7. Create `src/models/Expense.js`:
    - `title` (required, trim, 2–100), `category` enum
      `['ingredients', 'utilities', 'equipment', 'payroll', 'other']`
@@ -123,19 +136,24 @@ Conventions proposed for the new models:
    - `key` (string, unique, default `'default'`).
    - `profile`: `name`, `phone`, `email`, `address`, `hours` strings.
    - `taxBps` (integer 0–10000, default `800` = 8.00%) and
-     `serviceChargeBps` (integer 0–10000, default `500` = 5.00%) to keep rates
-     as integers.
+     `serviceChargeBps` (integer 0–10000, default `500` = 5.00%).
+   - `deliveryFeeEnabled` (Boolean, default `false`), `deliveryFee` (integer
+     poisha min 0, default 0) so admin can turn the charge on later.
+   - `reservationDurationMinutes` (integer 15–240, default 60),
+     `reservationBufferMinutes` (integer 0–60, default 15).
    - `preferences`: `acceptOnlineOrders`, `kitchenSoundAlerts`,
      `lowStockEmailAlerts` booleans, default `true`.
-9. Create `src/models/Ingredient.js` (pending decision, question 4):
-   - `name` (required, unique), `unit` (string, default `'pcs'`),
-     `stockQuantity` (Number min 0), `lowStockThreshold` (Number min 0),
-     `isActive` (default `true`); index `{ stockQuantity: 1, lowStockThreshold: 1 }`.
+9. Create `src/models/Ingredient.js`:
+   - `name` (required, unique, trim), `unit` (string, default `'pcs'`),
+     `stockQuantity` (Number min 0, required), `lowStockThreshold` (Number
+     min 0, required), `isActive` (Boolean, default `true`).
+   - Index `{ stockQuantity: 1, lowStockThreshold: 1 }`.
 10. Create `test/models.test.js` using `node --test`, validating documents
     offline (no DB connection): defaults, required fields, enum rejection,
-    integer money checks, `discountPrice < price`, order line/tOTAL
-    computation, status transition helper, and schema indexes.
-11. Run `npm test` and confirm the 3 existing tests still pass.
+    integer money checks, `discountPrice < price`, reservation `endsAt`
+    computation, order line/TOTAL computation (with deliveryFee), status
+    transition helper, and schema indexes.
+11. Run `npm test` and confirm the existing tests still pass.
 12. Set the task status to `Done` and update `progress.md`.
 
 ## Files
@@ -147,7 +165,7 @@ Conventions proposed for the new models:
 - create: `src/models/Order.js`
 - create: `src/models/Expense.js`
 - create: `src/models/RestaurantSetting.js`
-- create: `src/models/Ingredient.js` (if approved)
+- create: `src/models/Ingredient.js`
 - create: `test/models.test.js` (schema validation tests)
 - modify: `progress.md` (task record)
 - modify: `task/prompt7.md` (status)
@@ -155,9 +173,9 @@ Conventions proposed for the new models:
 ## API and data changes
 No endpoints or request/response shapes change in this task. New MongoDB
 collections created by the models: `categories`, `fooditems`, `tables`,
-`reservations`, `orders`, `expenses`, `restaurantsettings`,
-`ingredients` (if approved). `users` gains `role` and `isActive` with
-backwards-compatible defaults (`customer`, `true`).
+`reservations`, `orders`, `expenses`, `restaurantsettings`, `ingredients`.
+`users` gains `role` and `isActive` with backwards-compatible defaults
+(`customer`, `true`).
 
 ## New dependencies
 None. Mongoose 9 is already installed.
@@ -168,22 +186,15 @@ npm test
 node -e "import('./src/models/Order.js').then(m => console.log(Object.keys(m)))"
 ```
 - `test/models.test.js` covers every model's required fields, enums,
-  defaults, integer money validation, `FoodItem` discount rule, `Order` item
-  totals/total consistency and allowed status transitions.
+  defaults, integer money validation, `FoodItem` discount rule, reservation
+  `endsAt` hook, `Order` item totals/total consistency including
+  `deliveryFee`, and allowed status transitions.
 - All existing tests in `test/app.test.js` still pass (3/3).
 
 ## Open questions
-1. **Field naming:** camelCase for new models (recommended) while keeping the
-   existing `User` auth fields (`first_name`, `phone_number`, `passwordHash`)
-   as they are. Or rename User's fields to camelCase in this task and update
-   auth service/schema too?
-2. **Enum values in DB:** store lowercase identifiers (`'dine-in'`,
-   `'pending'`, `'paid'`; recommended) or the display strings used by the
-   current client demo (`'Dine-In'`, `'Pending'`, `'Paid'`)?
-3. **Payments:** embed payment in `Order` + derive the transactions list from
-   orders (recommended), or add a separate `Payment` collection now?
-4. **Inventory:** include the `Ingredient` model now for the dashboard's Low
-   Stock Alerts, or leave inventory out until an inventory feature exists?
-5. **Reservation table:** should `Reservation.table` be required (current
-   demo always assigns one) or optional so a booking can be created before a
-   table is assigned?
+None — decisions recorded in `plan.md` section 7. Confirmed choices:
+only delivery + dine-in orders; any start time with 60-minute duration;
+system auto-assigns the smallest fitting free table and returns its number;
+instant confirmed reservations; optional pre-order food; dine-in pay at
+restaurant by default; delivery fee free now with an admin setting to enable
+it; 15-minute cleaning buffer.
