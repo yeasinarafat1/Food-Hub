@@ -384,6 +384,15 @@ test("fake payment handles card success, decline, invalid cards, online and cash
   assert.equal(staffOrder.status, 201);
   assert.equal((await staffOrder.json()).data.order.customer, null);
 
+  const beforeInvalidToken = await Order.countDocuments({});
+  const invalidTokenOrder = await request("/api/v1/orders", {
+    method: "POST",
+    token: "not-a-valid-token",
+    body: deliveryOrderPayload(burger, { payment: { method: "cash" } }),
+  });
+  assert.equal(invalidTokenOrder.status, 401);
+  assert.equal(await Order.countDocuments({}), beforeInvalidToken);
+
   const concurrent = await Promise.all(
     Array.from({ length: 5 }, () =>
       request("/api/v1/orders", {

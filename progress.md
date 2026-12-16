@@ -46,6 +46,7 @@ None.
 | 12 | Fix optional discount price saving as 0 | Done | 2026-12-17 |
 | 13 | Reservations API + customer date/availability booking + admin reservation management | Done | 2026-12-17 |
 | 14 | Order system with fake payment processing and checkout/admin wiring | Done | 2026-12-17 |
+| 15 | Fix customer order/reservation ownership when access token expires | Done | 2026-12-17 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
@@ -69,6 +70,7 @@ None.
 - Route access: guests -> `/signin` (remembering `state.from`), staff roles (`admin`, `manager`, `staff`) -> `/admin/*`, `admin` only -> `/admin/users`, any signed-in user -> `/my-orders`; wrong role sees an Access denied page. Sign-out goes through `/` then `/signin` so a stale `from` does not leak to the next user.
 - First admin comes from env (`ADMIN_*`) via `npm run seed:admin`; re-running updates name/phone/password and revokes sessions. Admins cannot change their own role or status.
 - Optional food item discount: blank/whitespace multipart values become `null` (validated without coercing `null` to `0`); omitting `discountPrice` on PATCH keeps the existing discount. Legacy local rows with `discountPrice: 0` were reset to `null`.
+- Session refresh: `AuthProvider` refreshes the access token every 10 minutes and when a tab becomes visible again; `apiRequest` retries a 401 response once after refreshing. Optional-auth routes (`POST /orders`, `POST /reservations`) now return 401 for an invalid/expired Bearer token instead of silently creating guest data; requests without an Authorization header are still guests. Existing local order `ORD-20261217-8742` was relinked to customer `yachenarafath@gmail.com`.
 - Orders: server prices every line from FoodItem in poisha (portion large +400, aioli +150, gluten-free 0); tax 8% + service 5% from RestaurantSetting apply to food subtotal; delivery fee only when `deliveryFeeEnabled`. Fake payments: card `4242...` succeeds, ending `0002` or expired declines 402, online always succeeds, cash pending until staff mark paid; card numbers never stored/logged; cancelling a paid order or its reservation issues a fake refund.
 - Reservations: 60-minute slot + 15-minute cleaning buffer, smallest fitting active table auto-assigned; local MongoDB is standalone so double-booking is blocked by an atomic per-table lock (`bookingLockId`/`bookingLockUntil`, 10s expiry) + `bookingVersion` instead of a transaction. Staff/admin-created reservations have no customer account attached; signed-in customers can list their own.
 - Food item images: Multer disk storage under `UPLOAD_DIR` (default `uploads/food`) with UUID names, JPEG/PNG/WebP only, max 5 MB; previous file is deleted on replace/remove/delete and failed requests clean up their upload. API money stays integer poisha; the UI converts to dollars at `services/menu.js`.

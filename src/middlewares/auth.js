@@ -36,26 +36,33 @@ export const authenticate = async (req, res, next) => {
 
 export const optionalAuthenticate = async (req, res, next) => {
   const header = req.headers.authorization ?? "";
+  if (!header.trim()) return next();
+
   const [scheme, token] = header.split(" ");
-
-  if (scheme !== "Bearer" || !token) return next();
-
-  try {
-    const payload = verifyAccessToken(token);
-    const user = await User.findById(payload.sub);
-    if (user && user.isActive) {
-      req.user = {
-        id: user._id.toString(),
-        first_name: user.first_name,
-        last_name: user.last_name,
-        email: user.email,
-        phone_number: user.phone_number,
-        role: user.role,
-      };
-    }
-  } catch {
-    // Guests may still book; an invalid token simply leaves req.user unset.
+  if (scheme !== "Bearer" || !token) {
+    return next(new AppError("Invalid or expired access token", 401));
   }
+
+  let payload;
+  try {
+    payload = verifyAccessToken(token);
+  } catch {
+    return next(new AppError("Invalid or expired access token", 401));
+  }
+
+  const user = await User.findById(payload.sub);
+  if (!user || !user.isActive) {
+    return next(new AppError("Authentication required", 401));
+  }
+
+  req.user = {
+    id: user._id.toString(),
+    first_name: user.first_name,
+    last_name: user.last_name,
+    email: user.email,
+    phone_number: user.phone_number,
+    role: user.role,
+  };
 
   return next();
 };

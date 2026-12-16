@@ -22,7 +22,14 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiRequest(path, { method = 'GET', body, token } = {}) {
+let authRefreshHandler = null
+
+/** Registered by AuthProvider so a 401 can transparently refresh the access token once. */
+export function setAuthRefreshHandler(handler) {
+  authRefreshHandler = handler
+}
+
+async function performRequest(path, { method, body, token }, retried) {
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData
   const headers = {}
 
@@ -48,6 +55,24 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
     payload = null
   }
 
+  if (
+    response.status === 401 &&
+    !retried &&
+    authRefreshHandler &&
+    token &&
+    !path.startsWith('/auth/')
+  ) {
+    let nextToken = null
+    try {
+      nextToken = await authRefreshHandler()
+    } catch {
+      nextToken = null
+    }
+    if (nextToken) {
+      return performRequest(path, { method, body, token: nextToken }, true)
+    }
+  }
+
   if (!response.ok || payload?.success === false) {
     throw new ApiError(
       payload?.message ?? 'Something went wrong. Please try again.',
@@ -57,4 +82,8 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
   }
 
   return payload?.data ?? payload
+}
+
+export async function apiRequest(path, { method = 'GET', body, token } = {}) {
+  return performRequest(path, { method, body, token }, false)
 }

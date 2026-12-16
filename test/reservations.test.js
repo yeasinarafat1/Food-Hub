@@ -262,6 +262,20 @@ test("guests and signed-in customers can book tables and see their own reservati
   });
   assert.equal(invalid.status, 400);
 
+  const beforeInvalidToken = await Reservation.countDocuments({});
+  const invalidTokenBooking = await request("/api/v1/reservations", {
+    method: "POST",
+    token: "not-a-valid-token",
+    body: {
+      customerName: "Expired User",
+      phone: "+15550122222",
+      guests: 2,
+      startsAt: futureAt(45 * 60).toISOString(),
+    },
+  });
+  assert.equal(invalidTokenBooking.status, 401);
+  assert.equal(await Reservation.countDocuments({}), beforeInvalidToken);
+
   const customerToken = await loginToken("customer.res@example.com");
   const otherToken = await loginToken("customer2.res@example.com");
 
