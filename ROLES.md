@@ -42,7 +42,7 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | Update order status / manage reservations | No | No | Planned | Planned | Planned |
 | View menu categories (`/admin/categories`) | No | No | Yes | Yes | Yes |
 | Add / hide / delete menu categories | No | No | No | Yes | Yes |
-| Manage menu items with image upload (Planned - Task 11) | No | No | Read only | Yes | Yes |
+| Manage menu items with image upload (`/admin/menu`) | No | No | Read only | Yes | Yes |
 | Manage tables, staff, payments, reports | No | No | Planned | Planned | Planned |
 | Change restaurant settings and delivery fee | No | No | No | No | Planned |
 
@@ -86,6 +86,20 @@ guard for those APIs will be added with them.
 Client admin screen `/admin/categories` shows the list to every staff
 role; Add Category, Hide/Activate and Delete controls only appear for
 `manager` and `admin`.
+
+### Food items (`/api/v1/food-items`)
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `GET /api/v1/food-items` | Public | Available items only, with category, paginated (`page`, `limit` max 100, `category`, `search`, `featured`, `available`, `sort`). |
+| `GET /api/v1/food-items/manage` | `staff`, `manager`, `admin` | All items including out-of-stock; same query params. |
+| `POST /api/v1/food-items` | `manager`, `admin` | Multipart form; optional `image` field (JPEG/PNG/WebP, max 5 MB) stored under `uploads/food/` and served at `/uploads`. Prices are poisha integers. |
+| `PATCH /api/v1/food-items/:id` | `manager`, `admin` | Partial multipart update; a new `image` replaces the old file, `removeImage=true` clears it. |
+| `DELETE /api/v1/food-items/:id` | `manager`, `admin` | Deletes the item and its uploaded image file. |
+
+Client admin screen `/admin/menu` reads from `/manage` and shows
+Add/Edit/Delete only to `manager` and `admin`; `/menu` reads the public
+endpoint.
 
 ### User Management (`/api/v1/users`)
 
@@ -132,8 +146,8 @@ These follow `plan.md` and are not implemented yet:
     (`confirmed → seated → completed`, `cancelled`, `no-show`).
 - **Restaurant management** (menu, tables, customers, staff, payments,
   reports): `staff`, `manager`, `admin` can read; writes restricted to
-  `manager`/`admin` where decided. Category rules are implemented (above);
-  menu items with image upload are Task 11.
+  `manager`/`admin` where decided. Category and food item rules are
+  implemented (above).
 - **Restaurant settings and delivery fee toggle**: `admin` only.
 - Every one of those APIs must enforce `authorize(...)` on the server, not
   just hide UI controls.

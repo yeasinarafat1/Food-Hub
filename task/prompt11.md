@@ -1,5 +1,5 @@
 # Task 11: Food menu with image upload (Multer) and frontend rendering
-Status: Pending approval (after Task 10)
+Status: Done
 Date: 2026-12-16
 
 ## Request

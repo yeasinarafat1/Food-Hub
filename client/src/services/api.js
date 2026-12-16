@@ -23,9 +23,10 @@ export class ApiError extends Error {
 }
 
 export async function apiRequest(path, { method = 'GET', body, token } = {}) {
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData
   const headers = {}
 
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (body !== undefined && !isFormData) headers['Content-Type'] = 'application/json'
   if (token) headers.Authorization = `Bearer ${token}`
 
   let response
@@ -34,7 +35,7 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
       method,
       headers,
       credentials: 'include',
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
     })
   } catch {
     throw new ApiError('Unable to reach the server. Check your connection and try again.')

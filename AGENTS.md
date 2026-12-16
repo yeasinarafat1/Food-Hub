@@ -120,6 +120,7 @@ D:\Resturant Mangement
 ├── design\                       # static HTML mockups, read before building UI
 ├── task\                         # task/promptN.md plan files
 ├── progress.md
+├── uploads\                      # uploaded food images (gitignored), served at /uploads
 ├── package.json                  # server package (client has its own)
 └── .env.example
 ```

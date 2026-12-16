@@ -6,9 +6,13 @@ function lineKey(dishId, unitPrice, options) {
   return [dishId, unitPrice ?? 'base', ...options].join('|')
 }
 
+function findDemoDish(dishId) {
+  return MENU_DISHES.find((dish) => dish.id === dishId) ?? null
+}
+
 /**
- * Client-only storefront bag. A reload resets to the demo bag until ordering
- * is wired to the server.
+ * Client-only storefront bag. Each line keeps the dish snapshot it was added
+ * with (name, price, image, icon) so API dishes and demo dishes both work.
  */
 export function CartProvider({ children }) {
   const [lines, setLines] = useState(() =>
@@ -18,20 +22,21 @@ export function CartProvider({ children }) {
       qty: line.qty,
       unitPrice: null,
       options: [],
+      dish: findDemoDish(line.id),
     })),
   )
 
-  const add = useCallback((dishId, { qty = 1, unitPrice = null, options = [] } = {}) => {
-    if (!MENU_DISHES.some((dish) => dish.id === dishId)) return
+  const add = useCallback((dish, { qty = 1, unitPrice = null, options = [] } = {}) => {
+    if (!dish || dish.id === undefined || dish.id === null) return
 
-    const key = lineKey(dishId, unitPrice, options)
+    const key = lineKey(dish.id, unitPrice, options)
     setLines((current) => {
       const existing = current.find((line) => line.key === key)
       if (existing) {
         return current.map((line) => (line.key === key ? { ...line, qty: line.qty + qty } : line))
       }
 
-      return [...current, { key, id: dishId, qty, unitPrice, options }]
+      return [...current, { key, id: dish.id, qty, unitPrice, options, dish }]
     })
   }, [])
 
@@ -48,12 +53,13 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const items = lines
       .map((line) => {
-        const dish = MENU_DISHES.find((item) => item.id === line.id)
+        const dish = line.dish ?? findDemoDish(line.id)
         if (!dish) return null
         return {
           ...line,
           name: dish.name,
-          icon: dish.icon,
+          icon: dish.icon ?? 'restaurant_menu',
+          imageUrl: dish.imageUrl ?? '',
           unitPrice: line.unitPrice ?? dish.price,
         }
       })

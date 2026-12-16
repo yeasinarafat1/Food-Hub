@@ -31,7 +31,7 @@ export function HomePage() {
   const [leadDish, popularDish, ...moreDishes] = featured
 
   function addDish(dish) {
-    add(dish.id)
+    add(dish)
     show(`Added ${dish.name} to your order`)
   }
 

@@ -37,7 +37,12 @@ const foodItemSchema = new mongoose.Schema(
         validator(value) {
           if (value === null || value === undefined) return true;
           if (!Number.isInteger(value) || value < 0) return false;
-          return value < this.price;
+          // In update validators `this` is a Query, not the document.
+          const update = typeof this.getUpdate === "function" ? this.getUpdate() : null;
+          const price =
+            typeof this.price === "number" ? this.price : (update?.$set?.price ?? update?.price);
+          if (typeof price !== "number") return true;
+          return value < price;
         },
         message: "discountPrice must be a non-negative integer in poisha less than price",
       },

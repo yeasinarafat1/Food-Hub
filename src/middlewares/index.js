@@ -1,10 +1,12 @@
 import { AppError } from "../common/index.js";
+import { removeUploadedFile } from "../config/upload.js";
 
 export const validate = (schema) => {
   return (req, res, next) => {
     const result = schema.safeParse(req.body);
 
     if (!result.success) {
+      if (req.file) removeUploadedFile(req.file);
       return next(
         new AppError(
           "Request validation failed",
@@ -39,6 +41,14 @@ export const validateQuery = (schema) => {
 export const errorHandler = (error, req, res, next) => {
   if (res.headersSent) {
     return next(error);
+  }
+
+  if (error?.name === "MulterError") {
+    const message =
+      error.code === "LIMIT_FILE_SIZE"
+        ? "Image must be 5 MB or smaller"
+        : "Image upload failed";
+    return res.status(400).json({ success: false, message });
   }
 
   const candidateStatus = error.statusCode ?? error.status;

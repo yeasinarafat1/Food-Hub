@@ -33,7 +33,16 @@ export function DishCard({
           mediaClassName,
         )}
       >
-        <Icon name={dish.icon} size={56} className="text-primary/30" />
+        {dish.imageUrl ? (
+          <img
+            src={dish.imageUrl}
+            alt={dish.name}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <Icon name={dish.icon ?? 'restaurant_menu'} size={56} className="text-primary/30" />
+        )}
         {badge ? (
           <span className="absolute top-3 left-3 rounded-full border border-outline bg-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-primary">
             {badge}
@@ -47,16 +56,25 @@ export function DishCard({
             <span className="font-label text-label-sm tracking-wider text-primary uppercase">
               {dish.category}
             </span>
-            <span className="font-label text-label-md text-on-surface-variant tabular-nums">
-              <span aria-hidden="true">{dish.rating} ★</span>
-              <span className="sr-only">Rated {dish.rating} out of 5</span>
-            </span>
+            {dish.rating !== undefined && dish.rating !== null ? (
+              <span className="font-label text-label-md text-on-surface-variant tabular-nums">
+                <span aria-hidden="true">{dish.rating} ★</span>
+                <span className="sr-only">Rated {dish.rating} out of 5</span>
+              </span>
+            ) : null}
           </div>
 
           <div className="flex items-start justify-between gap-3">
             <h3 className="text-title-lg text-on-surface">{dish.name}</h3>
-            <span className="shrink-0 text-title-lg text-primary tabular-nums">
-              {formatMoney(dish.price)}
+            <span className="shrink-0 text-right">
+              {dish.originalPrice ? (
+                <span className="block text-body-sm text-on-surface-variant line-through tabular-nums">
+                  {formatMoney(dish.originalPrice)}
+                </span>
+              ) : null}
+              <span className="text-title-lg text-primary tabular-nums">
+                {formatMoney(dish.price)}
+              </span>
             </span>
           </div>
 

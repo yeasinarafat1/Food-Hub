@@ -7,7 +7,8 @@
     "start": "node ./src/server.js",
     "dev": "node --watch ./src/server.js",
     "test": "node --test",
-    "seed:admin": "node ./src/scripts/seedAdmin.js"
+    "seed:admin": "node ./src/scripts/seedAdmin.js",
+    "seed:menu": "node ./src/scripts/seedMenu.js"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +23,7 @@
     "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.2",
+    "multer": "^2.5.0",
     "zod": "^4.6.7"
   }
 }

@@ -18,3 +18,17 @@ export function formatMoneyCompact(value) {
   if (value >= 1000) return `$${(value / 1000).toFixed(1)}k`
   return `$${value}`
 }
+
+/** Server money is integer poisha; the UI displays dollar amounts. */
+export function poishaToAmount(poisha) {
+  if (poisha === null || poisha === undefined) return null
+  return poisha / 100
+}
+
+export function amountToPoisha(amount) {
+  return Math.round(Number(amount) * 100)
+}
+
+export function formatPoisha(poisha) {
+  return formatMoney((poisha ?? 0) / 100)
+}

@@ -10,6 +10,7 @@ import { useToast } from '../../hooks/useToast.js'
 import { cn } from '../../lib/cn.js'
 import { formatMoney } from '../../lib/format.js'
 import { ACTIVE_ORDER, GUEST_OPTIONS, PAST_ORDERS } from '../../data/reservations.js'
+import { MENU_DISHES } from '../../data/menu.js'
 
 const STEP_STYLES = {
   done: 'bg-secondary text-on-secondary',
@@ -23,7 +24,10 @@ export function OrdersPage() {
   const [confirmed, setConfirmed] = useState(false)
 
   function reorder(order) {
-    order.items.forEach((item) => add(item.id, { qty: item.qty }))
+    order.items.forEach((item) => {
+      const dish = MENU_DISHES.find((entry) => entry.id === item.id)
+      if (dish) add(dish, { qty: item.qty })
+    })
     show(`Items from ${order.id} added to your bag`)
   }
 

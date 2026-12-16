@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/ui/Button.jsx'
 import { Card } from '../../components/ui/Card.jsx'
@@ -18,14 +18,28 @@ import { formatMoney } from '../../lib/format.js'
 import {
   CUSTOMIZATION_OPTIONS,
   DINING_TABLES,
-  MENU_CATEGORIES,
-  MENU_DISHES,
   ORDER_TYPES,
   PAYMENT_METHODS,
   PORTION_OPTIONS,
-  SORT_OPTIONS,
   TAX_RATE,
 } from '../../data/menu.js'
+import { categoryService } from '../../services/category.js'
+import { menuService } from '../../services/menu.js'
+
+const SORT_OPTIONS = [
+  { value: 'featured', label: 'Sort: Featured' },
+  { value: 'price-asc', label: 'Price: Low to High' },
+  { value: 'price-desc', label: 'Price: High to Low' },
+]
+
+function toStorefrontDish(item) {
+  const price = item.discount ?? item.price
+  return {
+    ...item,
+    price,
+    originalPrice: item.discount ? item.price : null,
+  }
+}
 
 export function MenuPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -36,13 +50,48 @@ export function MenuPage() {
   const [sort, setSort] = useState('featured')
   const [orderType, setOrderType] = useState(ORDER_TYPES[0].value)
   const [table, setTable] = useState(DINING_TABLES[0])
+  const [dishes, setDishes] = useState([])
+  const [categories, setCategories] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [reloadKey, setReloadKey] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+
+    Promise.all([
+      menuService.listPublicFoodItems({ page: 1, limit: 100 }),
+      categoryService.listCategories({ page: 1, limit: 100 }),
+    ])
+      .then(([itemsData, categoriesData]) => {
+        if (cancelled) return
+        setDishes(itemsData.items.map(toStorefrontDish))
+        setCategories(categoriesData.categories)
+      })
+      .catch((loadError) => {
+        if (cancelled) return
+        setError(loadError.message ?? 'Could not load the menu.')
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [reloadKey])
+
+  const categoryNames = useMemo(
+    () => categories.map((entry) => entry.name),
+    [categories],
+  )
 
   // Category and dish deep links live in the URL so the footer links and the
   // home page cards can drive this page without extra synchronisation state.
   const requestedCategory = searchParams.get('category')
-  const category = MENU_CATEGORIES.includes(requestedCategory) ? requestedCategory : 'All'
-  const requestedDish = Number(searchParams.get('dish'))
-  const detailDish = MENU_DISHES.find((dish) => dish.id === requestedDish) ?? null
+  const category = categoryNames.includes(requestedCategory) ? requestedCategory : 'All'
+  const requestedDish = searchParams.get('dish')
+  const detailDish = dishes.find((dish) => String(dish.id) === requestedDish) ?? null
 
   function setParam(name, value) {
     setSearchParams(
@@ -69,41 +118,48 @@ export function MenuPage() {
   }
 
   const categoryChips = useMemo(
-    () =>
-      MENU_CATEGORIES.map((name) => ({
+    () => [
+      { value: 'All', label: 'All Dishes', count: dishes.length },
+      ...categoryNames.map((name) => ({
         value: name,
-        label: name === 'All' ? 'All Dishes' : name,
-        count:
-          name === 'All'
-            ? MENU_DISHES.length
-            : MENU_DISHES.filter((dish) => dish.category === name).length,
+        label: name,
+        count: dishes.filter((dish) => dish.category === name).length,
       })),
-    [],
+    ],
+    [categoryNames, dishes],
   )
 
   const visibleDishes = useMemo(() => {
     const term = query.trim().toLowerCase()
-    const filtered = MENU_DISHES.filter((dish) => {
+    const filtered = dishes.filter((dish) => {
       const matchesCategory = category === 'All' || dish.category === category
-      const matchesQuery = !term || dish.name.toLowerCase().includes(term)
+      const matchesQuery =
+        !term ||
+        dish.name.toLowerCase().includes(term) ||
+        dish.description.toLowerCase().includes(term)
       return matchesCategory && matchesQuery
     })
 
     if (sort === 'price-asc') return [...filtered].sort((a, b) => a.price - b.price)
     if (sort === 'price-desc') return [...filtered].sort((a, b) => b.price - a.price)
-    if (sort === 'rating') return [...filtered].sort((a, b) => b.rating - a.rating)
-    return filtered
-  }, [category, query, sort])
+    return [...filtered].sort((a, b) => Number(b.featured) - Number(a.featured))
+  }, [dishes, category, query, sort])
 
   function addDish(dish) {
-    add(dish.id)
+    add(dish)
     show(`Added ${dish.name} to your bag`)
   }
 
   function addCustomized(dish, { qty, unitPrice, options }) {
-    add(dish.id, { qty, ...(options.length > 0 ? { unitPrice, options } : {}) })
+    add(dish, { qty, ...(options.length > 0 ? { unitPrice, options } : {}) })
     show(`Added ${qty} × ${dish.name} to your bag`)
     closeDetail()
+  }
+
+  function retryLoad() {
+    setError(null)
+    setLoading(true)
+    setReloadKey((key) => key + 1)
   }
 
   function changeQty(key, qty) {
@@ -174,7 +230,25 @@ export function MenuPage() {
           onChange={selectCategory}
         />
 
-        {visibleDishes.length === 0 ? (
+        {loading ? (
+          <p
+            role="status"
+            className="rounded-md border border-outline bg-surface-container-lowest p-8 text-center text-body-md text-on-surface-variant shadow-card"
+          >
+            Loading menu…
+          </p>
+        ) : error ? (
+          <EmptyState
+            icon="cloud_off"
+            title="Could not load the menu"
+            description={error}
+            action={
+              <Button variant="outline" size="sm" onClick={retryLoad}>
+                Try again
+              </Button>
+            }
+          />
+        ) : visibleDishes.length === 0 ? (
           <EmptyState
             icon="search_off"
             title="No dishes found"
@@ -422,6 +496,13 @@ function DishDetailDialog({ dish, onClose, onAdd }) {
       }
     >
       <div className="flex flex-col gap-5">
+        {dish.imageUrl ? (
+          <img
+            src={dish.imageUrl}
+            alt={dish.name}
+            className="h-48 w-full rounded-base object-cover"
+          />
+        ) : null}
         <p className="text-body-md text-on-surface-variant">{dish.description}</p>
 
         <fieldset className="flex flex-col gap-2">
