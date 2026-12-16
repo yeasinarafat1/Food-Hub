@@ -1,7 +1,10 @@
-# Task 10 Summary: Food Menu with Image Upload (Multer) + Category Management
+# Menu Upload + Category Management Summary
 
-Status: Pending approval (implementation on hold)
-Full plan file: `task/prompt10.md`
+Status: Split into two tasks
+- Category management (backend API + admin Categories screen): `task/prompt10.md` (do this first)
+- Food menu with image upload (Multer) + frontend rendering: `task/prompt11.md`
+
+This file is the combined summary from before the split; see the task files for the exact plans.
 Last updated: 2026-12-16
 
 ## Request
