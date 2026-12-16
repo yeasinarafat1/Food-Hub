@@ -22,11 +22,11 @@ Date: 2026-12-16
 5. Optionally pre-orders food on that reservation, or orders when seated.
 6. The dine-in `Order` references the reservation/table; payment either prepaid or at the restaurant.
 
-### Takeaway (existing in UI)
+### Order types (decided)
 
-The UI/mockups also have Takeaway. Recommendation: keep it as a third order type
-(no table, no address) instead of removing existing screens. Confirm if you only
-want two options.
+Only two order types: `delivery` and `dine-in`. There is no takeaway flow; the
+current UI's Takeaway option/filter entries will be removed when the storefront
+is wired to the API.
 
 ## 2. Model changes (vs `task/prompt7.md`)
 
@@ -44,7 +44,7 @@ want two options.
 
 ### Order
 
-- `type`: `'delivery' | 'dine-in' | 'takeaway'`
+- `type`: `'delivery' | 'dine-in'`
 - `reservation` (ObjectId ref `Reservation`, optional; required for dine-in)
 - `deliveryAddress`: `{ street, city, area, note }` (required only for delivery)
 - `deliveryFee` (integer poisha, default 0) added to totals; total formula becomes
@@ -106,7 +106,7 @@ Rules enforced on the server, not only in the UI.
 - `GET /api/v1/tables/availability?date=&time=&guests=` -> free tables
 - `POST /api/v1/reservations` -> validates slot + creates booking (optional pre-order)
 - `PATCH /api/v1/reservations/:id/status` -> confirm / seat / complete / cancel / no-show
-- `POST /api/v1/orders` -> delivery / takeaway / dine-in (server calculates totals)
+- `POST /api/v1/orders` -> delivery / dine-in (server calculates totals)
 - `PATCH /api/v1/orders/:id/status` -> validated transitions
 - `GET /api/v1/orders` / `GET /api/v1/reservations` -> paginated admin lists
 
@@ -124,7 +124,7 @@ Rules enforced on the server, not only in the UI.
 
 ## 7. Decisions needed before updating task 7
 
-1. Keep **Takeaway** as a third option, or only Delivery + Dine-In?
+1. ~~Keep Takeaway as a third option?~~ Decided: only Delivery + Dine-In.
 2. Booking slots: fixed 1-hour slots (e.g. 7:00-8:00, 8:00-9:00) or any start
    time with 1-hour duration?
 3. Table selection: customer picks from available tables, or system auto-assigns?

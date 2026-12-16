@@ -90,7 +90,7 @@ Conventions proposed for the new models:
    - Customer snapshot: `customer` (ObjectId ref `User`, optional),
      `customerName` (required), `customerPhone` (required),
      `customerEmail` (optional).
-   - `type` enum `['dine-in', 'takeaway', 'delivery']` required;
+   - `type` enum `['dine-in', 'delivery']` required (no takeaway flow);
      `table` (ObjectId ref `Table`, optional) + `tableNumber` snapshot string;
      `deliveryAddress` (trim, optional for delivery).
    - `items` subdocument array (min 1): `menuItem` (ObjectId ref `FoodItem`,
