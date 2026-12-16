@@ -1,5 +1,5 @@
 # Task 8: Secure authentication (bcrypt + JWT sessions) and wire register/login in the client
-Status: Pending approval
+Status: Done
 Date: 2026-12-16
 
 ## Request
@@ -223,3 +223,20 @@ Browser check with `npm run dev` (server) and `npm run dev` (client):
 5. **Route guards**: include protecting `/admin/*` and `/my-orders` in this
    task, or handle it in the next task (recommended: next task; this task
    only adds redirect after login + sign out)?
+
+## Result
+Approved with the recommended defaults; role-based route guards were
+deferred to the next task as requested.
+- Auth moved to `/api/v1/auth` with register, login, refresh, logout and me.
+- bcrypt (12 rounds), 15-min access JWT in memory, hashed refresh sessions in
+  `src/models/Session.js` behind an httpOnly cookie with rotation/revocation.
+- `authenticate` and `authorize` middleware added; rate limiting on
+  register/login; `JWT_ACCESS_SECRET` required from env (documented in
+  `.env.example`).
+- Client: `services/api.js`, `services/auth.js`, `AuthProvider`/`useAuth`,
+  wired Sign In/Sign Up forms with loading/error states and role redirect,
+  navbar user + Sign out, Vite `/api` proxy.
+- Verified: `npm test` 20/20 (incl. auth integration on `foodhub_auth_test`),
+  client lint/build/check:pages, and a headless Chrome run covering signup,
+  reload session restore, HttpOnly cookie invisibility, sign out, wrong
+  password error, login, duplicate-email error and admin redirect.

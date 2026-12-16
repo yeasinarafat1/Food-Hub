@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../hooks/useAuth.js'
 import { useCart } from '../../hooks/useCart.js'
 import { cn } from '../../lib/cn.js'
 import { BadgeNumeric } from '../ui/Badge.jsx'
@@ -15,15 +16,27 @@ const LINKS = [
   { to: '/#footer', label: 'Contact', anchor: true },
 ]
 
-const MOBILE_LINKS = [
-  ...LINKS,
-  { to: '/my-orders', label: 'My Orders & Account' },
-  { to: '/signin', label: 'Sign in' },
-]
+function initialsFor(person) {
+  return `${person.first_name?.[0] ?? ''}${person.last_name?.[0] ?? ''}`.toUpperCase()
+}
 
 export function CustomerNavbar() {
   const [open, setOpen] = useState(false)
   const { count } = useCart()
+  const { user, isAuthenticated, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const mobileLinks = [
+    ...LINKS,
+    { to: '/my-orders', label: 'My Orders & Account' },
+    ...(isAuthenticated ? [] : [{ to: '/signin', label: 'Sign in' }]),
+  ]
+
+  async function handleSignOut() {
+    setOpen(false)
+    await logout()
+    navigate('/')
+  }
 
   return (
     <header className="sticky top-0 z-30 border-b border-outline bg-surface-container-lowest">
@@ -59,13 +72,37 @@ export function CustomerNavbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <NavLink
-            to="/my-orders"
-            className="hidden h-10 items-center gap-1.5 rounded-base px-3 font-label text-label-lg text-on-surface-variant transition-colors motion-state hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
-          >
-            <Icon name="person" size={18} />
-            Account
-          </NavLink>
+          {isAuthenticated ? (
+            <>
+              <Link
+                to="/my-orders"
+                className="hidden h-10 items-center gap-2 rounded-base px-2 font-label text-label-lg text-on-surface-variant transition-colors motion-state hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex size-8 items-center justify-center rounded-full bg-primary-container font-label text-label-md text-on-primary-container"
+                >
+                  {initialsFor(user)}
+                </span>
+                <span className="max-w-24 truncate">{user.first_name}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="hidden h-10 items-center rounded-base px-3 font-label text-label-lg text-on-surface-variant transition-colors motion-state hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/signin"
+              className="hidden h-10 items-center gap-1.5 rounded-base px-3 font-label text-label-lg text-on-surface-variant transition-colors motion-state hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
+            >
+              <Icon name="person" size={18} />
+              Sign in
+            </Link>
+          )}
 
           <Link
             to="/menu#checkout"
@@ -105,7 +142,7 @@ export function CustomerNavbar() {
           className="border-t border-outline px-4 py-3 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {MOBILE_LINKS.map((link) => (
+            {mobileLinks.map((link) => (
               <li key={link.to}>
                 {link.anchor ? (
                   <Link
@@ -135,6 +172,19 @@ export function CustomerNavbar() {
               </li>
             ))}
           </ul>
+
+          {isAuthenticated ? (
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-outline pt-3">
+              <span className="px-3 font-label text-label-lg text-on-surface">{user.first_name}</span>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="rounded-base px-3 py-2 font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Sign out
+              </button>
+            </div>
+          ) : null}
         </nav>
       ) : null}
     </header>

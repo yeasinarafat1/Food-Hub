@@ -39,7 +39,7 @@ test("unknown routes return 404", async () => {
 });
 
 test("registration rejects invalid input before database access", async () => {
-  const response = await fetch(`${baseUrl}/auth/register`, {
+  const response = await fetch(`${baseUrl}/api/v1/auth/register`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ email: "not-an-email" }),

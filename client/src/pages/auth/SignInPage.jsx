@@ -1,16 +1,52 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/Button.jsx'
 import { Checkbox, Field, Input } from '../../components/ui/Form.jsx'
 import { PasswordField } from '../../components/ui/PasswordField.jsx'
 import { Toast } from '../../components/ui/Toast.jsx'
+import { useAuth } from '../../hooks/useAuth.js'
 import { useToast } from '../../hooks/useToast.js'
+
+const STAFF_ROLES = ['admin', 'manager', 'staff']
+
+function homeForRole(role) {
+  return STAFF_ROLES.includes(role) ? '/admin/dashboard' : '/'
+}
+
+function errorMessage(error) {
+  if (error?.errors?.length) {
+    return error.errors.map((issue) => issue.message).join(' ')
+  }
+  return error?.message ?? 'Something went wrong. Please try again.'
+}
 
 export function SignInPage() {
   const { message, show, dismiss } = useToast()
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const [error, setError] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    show('Demo only — sign-in is not connected to the server yet.')
+    if (submitting) return
+
+    const data = new FormData(event.currentTarget)
+    setError(null)
+    setSubmitting(true)
+
+    try {
+      const user = await login({
+        email: String(data.get('email') ?? '').trim(),
+        password: String(data.get('password') ?? ''),
+        remember: data.get('remember') === 'on',
+      })
+      navigate(homeForRole(user.role), { replace: true })
+    } catch (submitError) {
+      setError(errorMessage(submitError))
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -26,6 +62,15 @@ export function SignInPage() {
         onSubmit={handleSubmit}
         className="flex flex-col gap-5 rounded-md border border-outline bg-surface-container-lowest p-6 shadow-card sm:p-8"
       >
+        {error ? (
+          <p
+            role="alert"
+            className="rounded-base border border-error/30 bg-error-container px-4 py-3 text-body-sm text-on-error-container"
+          >
+            {error}
+          </p>
+        ) : null}
+
         <Field id="signin-email" label="Email Address" required>
           {(props) => (
             <Input
@@ -64,8 +109,8 @@ export function SignInPage() {
           defaultChecked
         />
 
-        <Button type="submit" className="w-full">
-          Sign In
+        <Button type="submit" className="w-full" disabled={submitting} aria-busy={submitting}>
+          {submitting ? 'Signing in…' : 'Sign In'}
         </Button>
 
         <div className="relative flex items-center py-1">

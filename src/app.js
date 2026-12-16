@@ -1,19 +1,29 @@
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
+import dotenv from "dotenv";
 import authRouter from "./routes/auth.router.js";
 import { AppError } from "./common/index.js";
 import { errorHandler } from "./middlewares/index.js";
 
+dotenv.config();
+
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
+app.use(cookieParser());
 
 app.get("/", (req, res) => {
   res.status(200).json({ success: true, message: "hello world" });
 });
 
-app.use("/auth", authRouter);
+app.use("/api/v1/auth", authRouter);
 
 app.use((req, res, next) => {
   return next(new AppError("Route not found", 404));

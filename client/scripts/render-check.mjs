@@ -38,6 +38,7 @@ let failures = 0
 
 try {
   const { AppRoutes } = await vite.ssrLoadModule('/src/app/router.jsx')
+  const { AuthProvider } = await vite.ssrLoadModule('/src/hooks/AuthProvider.jsx')
 
   for (const [path, expected] of ROUTES) {
     capturedMessages = []
@@ -45,7 +46,11 @@ try {
     let html = ''
     try {
       html = renderToString(
-        createElement(MemoryRouter, { initialEntries: [path] }, createElement(AppRoutes)),
+        createElement(
+          MemoryRouter,
+          { initialEntries: [path] },
+          createElement(AuthProvider, null, createElement(AppRoutes)),
+        ),
       )
     } catch (error) {
       failures += 1

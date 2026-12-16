@@ -2,23 +2,25 @@
 Last updated: 2026-12-16
 
 ## Current state
-- Express 5 server at the repo root boots on 5001 against local MongoDB: `GET /`, `POST /auth/register`, `POST /auth/login`; `npm test` passes 14/14.
+- Express 5 server at the repo root boots on 5001 against local MongoDB: `GET /` plus `POST /api/v1/auth/register`, `/login`, `/refresh`, `/logout` and `GET /api/v1/auth/me`; `npm test` passes 20/20 (app, auth integration and model tests).
+- Auth uses bcrypt (12 rounds), a 15-minute access JWT kept in memory, and an opaque refresh token stored hashed in the `sessions` collection behind an httpOnly `fh_refresh` cookie that rotates on every refresh and is revoked on logout. Register/login are rate limited; `authenticate`/`authorize` middleware exist.
 - All Mongoose models exist in `src/models/`: User (with role/isActive), Category, FoodItem, Table, Reservation, Order, Expense, RestaurantSetting, Ingredient. Schema validation is covered by offline tests in `test/models.test.js`.
 - React client in `client/` (Vite 8, React 19, Tailwind v4, React Router 7) with the full `design.md` token set and a shared component library.
 - All ten admin screens are built on the admin shell: dashboard, orders, food menu, categories, tables & reservations, customers, staff, payments & expenses, reports & analytics, settings. Filters, grid/list toggle, drawers, modals and status cycling work on local demo state only.
 - Admin tables share one card shell (`TableCard`) and are responsive: below 768px each row becomes a stacked label/value card, and Orders/Customers hide secondary columns between 768px and 1279px so the action column is always visible.
 - Customer storefront is built: `/` home, `/menu` menu + cart + checkout, `/my-orders` tracking, past orders and reservations. `/signin` and `/signup` use the auth shell; the catch-all is a full-page 404.
 - The cart is client state only (`hooks/CartProvider.jsx` + `hooks/useCart.js`), shared by the navbar badge, home quick-add, menu checkout and order reorder; a reload resets it to the mockup's two demo lines.
+- Auth is wired in the client: `services/api.js`, `services/auth.js`, `hooks/AuthProvider.jsx` + `useAuth`, real Sign In/Sign Up forms (inline errors, loading, role-based redirect), session restore on reload via the refresh cookie, and Sign in / name + Sign out in the customer navbar. Vite proxies `/api` to the server on 5001.
 - The design-system showcase is saved as reference at `client/design/DesignSystemPage.jsx` and is not routed or built.
-- `.env` (gitignored) and `.env.example` document `PORT`, `MONGO_URI`, `NODE_ENV`.
+- `.env` (gitignored) and `.env.example` document `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`.
 
 ## In progress
 None.
 
 ## Next
+- Role work: protect `/admin/*` and `/my-orders` routes, use `authorize` on role-restricted API routes, and show the real signed-in user in admin shell/navbar instead of "Daniel Mercer".
 - Order and reservation APIs (availability check, auto-assign table, totals, status transitions) following `plan.md`.
-- Client API services layer and a Vite dev proxy once the auth shape is agreed.
-- Server routes are under `/auth` only; `AGENTS.md` asks for `/api/v1` — needs a decision and its own task.
+- Client services layer for menu/orders/reservations (auth services exist now).
 - Replace the Vite default `client/README.md` with real project notes.
 - Real dish photos and staff avatars (the mockups use external placeholder URLs; the UI currently uses category icons and initials).
 
@@ -32,6 +34,7 @@ None.
 | 5 | Customer storefront, auth screens, 404 | Done | 2026-12-16 |
 | 6 | Fix responsive tables and unify table UI across admin screens | Done | 2026-12-16 |
 | 7 | Create backend Mongoose models for the restaurant domain | Done | 2026-12-16 |
+| 8 | Secure auth (bcrypt + JWT sessions) and wire register/login in the client | Done | 2026-12-16 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
@@ -50,14 +53,16 @@ None.
 - Responsive tables stack rows as label/value cards below `md`; `md:max-xl:hidden` removes secondary columns only in the 768–1279px band.
 - Money values are integers in poisha; rates are stored in basis points (`taxBps`, `serviceChargeBps`).
 - Order types are `dine-in` and `delivery` only (no takeaway); dine-in orders reference a reservation. Reservations are auto-assigned to the smallest free table for 60 min + 15 min buffer; delivery fee defaults to 0 and is switchable in `RestaurantSetting`.
+- Auth routes live under `/api/v1/auth` (old `/auth` removed). Access token (15m) stays in React memory; refresh token is an opaque hashed DB session in an httpOnly cookie, rotated per refresh, with "remember me" 30 days vs 1 day.
+- Sign-up uses separate first/last name fields and the server normalizes phone formatting before validating.
 
 ## Known issues
 - All admin table screens were re-verified in headless Chrome at 320/390/640/768/900/1024/1279/1280 on 2026-12-16 (no page overflow, no table scroll except intentionally hidden columns); non-table admin screens were only re-checked for page overflow at 390 and 1024.
 - Mobile customer nav does not close on Escape (the toggle button and link clicks do close it).
 - Visual review of screenshots was not done through the vision model (call returned HTTP 403); verification used DOM measurements, and task 6 screenshots are in `shots/inv-*.png`.
-- The auth forms validate and then show a demo toast; no API calls anywhere in the client yet.
+- Admin routes and `/my-orders` are not guarded by role yet; admin shell still shows the demo identity. Google sign-in and Forgot password are still demo stubs.
 - List footers show demo row counts; there is no pagination UI until real data exists.
-- Auth service does not yet check `User.isActive` or enforce `User.role`; those guards arrive with the auth/authorization task.
+- `authorize(...roles)` exists but no route uses it yet; `User.isActive` is enforced on login/refresh/authenticate.
 - Client demo still shows Takeaway; remove it when the storefront is wired to the API.
 - Demo money strings use `lib/format.js`; the real rule (poisha integers, server-calculated totals) arrives with the data layer.
 - Headings use the Inter type scale; the mockups' Fraunces editorial serif is not part of the token set.
@@ -79,4 +84,4 @@ npm run build
 npm run lint
 npm run check:pages   # SSR-renders 16 routes, fails on warnings
 ```
-Env variable names: `PORT`, `MONGO_URI`, `NODE_ENV`. Local MongoDB: `mongodb://127.0.0.1:27017/foodhub`.
+Env variable names: `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`. Local MongoDB: `mongodb://127.0.0.1:27017/foodhub` (auth tests use `foodhub_auth_test` on the same local MongoDB).

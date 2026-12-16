@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AppRoutes } from './app/router.jsx'
+import { AuthProvider } from './hooks/AuthProvider.jsx'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -22,10 +23,10 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <>
+    <AuthProvider>
       <ScrollToTop />
       <AppRoutes />
-    </>
+    </AuthProvider>
   )
 }
 
