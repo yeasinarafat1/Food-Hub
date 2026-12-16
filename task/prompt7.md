@@ -1,5 +1,5 @@
 # Task 7: Create the backend Mongoose models for the restaurant domain
-Status: Pending approval
+Status: Done
 Date: 2026-12-16
 
 ## Request

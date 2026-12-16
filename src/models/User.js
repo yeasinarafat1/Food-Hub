@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+export const USER_ROLES = ["customer", "staff", "manager", "admin"];
+
 const userSchema = new mongoose.Schema(
   {
     first_name: {
@@ -33,12 +35,23 @@ const userSchema = new mongoose.Schema(
       required: true,
       select: false,
     },
+    role: {
+      type: String,
+      enum: USER_ROLES,
+      default: "customer",
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
   },
   {
     timestamps: true,
     versionKey: false,
   },
 );
+
+userSchema.index({ role: 1, isActive: 1 });
 
 const User = mongoose.model("User", userSchema);
 
