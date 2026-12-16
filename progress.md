@@ -7,7 +7,7 @@ Last updated: 2026-12-17
 - Auth uses bcrypt (12 rounds), a 15-minute access JWT kept in memory, and an opaque refresh token stored hashed in the `sessions` collection behind an httpOnly `fh_refresh` cookie that rotates on every refresh and is revoked on logout. Register/login are rate limited; `authenticate`/`authorize` middleware exist.
 - All Mongoose models exist in `src/models/`: User (with role/isActive), Category, FoodItem, Table, Reservation, Order, Expense, RestaurantSetting, Ingredient. Schema validation is covered by offline tests in `test/models.test.js`.
 - React client in `client/` (Vite 8, React 19, Tailwind v4, React Router 7) with the full `design.md` token set and a shared component library.
-- All ten admin screens are built on the admin shell: dashboard, orders, food menu, categories, tables & reservations, customers, staff, payments & expenses, reports & analytics, settings. Filters, grid/list toggle, drawers, modals and status cycling work on local demo state only.
+- All ten admin screens are built on the admin shell: dashboard, orders, food menu, categories, tables & reservations, customers, staff, payments & expenses, reports & analytics, settings. The dashboard, orders, menu, categories, tables and users screens use the real API; customers, staff, payments, reports and settings still work on local demo state.
 - Admin tables share one card shell (`TableCard`) and are responsive: below 768px each row becomes a stacked label/value card, and Orders/Customers hide secondary columns between 768px and 1279px so the action column is always visible.
 - Customer storefront is built: `/` home, `/menu` menu + cart + checkout, `/my-orders` tracking, past orders and reservations. `/signin` and `/signup` use the auth shell; the catch-all is a full-page 404.
 - The cart is client state only (`hooks/CartProvider.jsx` + `hooks/useCart.js`), shared by the navbar badge, home quick-add, menu checkout and order reorder; a reload resets it to the mockup's two demo lines.
@@ -49,6 +49,7 @@ None.
 | 15 | Fix customer order/reservation ownership when access token expires | Done | 2026-12-17 |
 | 16 | Attach storefront orders to any signed-in user | Done | 2026-12-17 |
 | — | Admin dashboard: real uncompleted order count KPI | Done | 2026-12-17 |
+| 17 | Admin dashboard widgets from the orders stats API + live sidebar badge | Done | 2026-12-17 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
@@ -58,6 +59,8 @@ None.
 - Primitives live in `components/ui` with variant props; screens in `pages/`; demo content in `data/`; only `app/router.jsx` defines routes.
 - `/` is the customer home. The design system reference is kept in `client/design/`, unrouted.
 - Demo actions (add/edit/delete/status change/exports) change local state only and confirm through a toast; nothing is persisted.
+- **Admin dashboard** reads `GET /api/v1/orders/stats?range=today|7d|30d` (staff/manager/admin): KPIs (revenue, orders, uncompleted, customers), daily paid-revenue series, status shares and top dishes. Cancelled orders are excluded everywhere and revenue counts only `payment.status = "paid"`. The date-range select drives every widget. Only **Low Stock Alerts** is still demo content (no inventory data exists).
+- The admin sidebar's Orders badge is the live all-time uncompleted count, refreshed on navigation and on the `orders:changed` window event that order mutations fire.
 - Dialogs and drawers close on Escape, trap Tab and return focus to the trigger.
 - Demo dish photos are category icon tiles and staff photos are initials avatars, because the mockup images are external placeholders that are not part of the repo. Task 5 kept that choice instead of loading remote photos.
 - Admin shell identity comes from the signed-in user (name, initials, role label) with Sign out; the mock "Daniel Mercer" identity is no longer used.

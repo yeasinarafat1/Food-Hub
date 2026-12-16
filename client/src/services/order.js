@@ -44,6 +44,24 @@ export const orderService = {
     const data = await apiRequest('/orders/mine', { token })
     return (data.orders ?? []).map(toUiOrder)
   },
+  getDashboardStats: async (range, token) => {
+    const data = await apiRequest(`/orders/stats${buildQuery({ range })}`, { token })
+    return {
+      range: data.range,
+      kpis: {
+        revenue: poishaToAmount(data.kpis?.revenue) ?? 0,
+        orders: data.kpis?.orders ?? 0,
+        uncompleted: data.kpis?.uncompleted ?? 0,
+        customers: data.kpis?.customers ?? 0,
+      },
+      revenueSeries: (data.revenueSeries ?? []).map((day) => ({
+        date: day.date,
+        revenue: poishaToAmount(day.revenue) ?? 0,
+      })),
+      statusBreakdown: data.statusBreakdown ?? [],
+      popularDishes: data.popularDishes ?? [],
+    }
+  },
   listOrders: async (params, token) => {
     const data = await apiRequest(`/orders${buildQuery(params)}`, { token })
     return {

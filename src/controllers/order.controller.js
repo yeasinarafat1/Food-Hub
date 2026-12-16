@@ -1,5 +1,6 @@
 import {
   createOrder as createOrderService,
+  getOrderStats as getOrderStatsService,
   listMine as listMineService,
   listOrders as listOrdersService,
   markOrderPaid as markOrderPaidService,
@@ -33,6 +34,12 @@ export const listOrders = async (req, res) => {
   const result = await listOrdersService(req.validatedQuery);
 
   res.status(200).json({ success: true, data: result });
+};
+
+export const getOrderStats = async (req, res) => {
+  const stats = await getOrderStatsService(req.validatedQuery);
+
+  res.status(200).json({ success: true, data: stats });
 };
 
 export const updateOrderStatus = async (req, res) => {

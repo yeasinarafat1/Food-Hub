@@ -3,6 +3,7 @@ import { validate, validateQuery } from "../middlewares/index.js";
 import { authenticate, authorize, optionalAuthenticate } from "../middlewares/auth.js";
 import {
   createOrder,
+  getOrderStats,
   listMyOrders,
   listOrders,
   markOrderPaid,
@@ -12,6 +13,7 @@ import {
 import {
   createOrderSchema,
   listOrdersQuerySchema,
+  orderStatsQuerySchema,
   quoteOrderSchema,
   updateOrderStatusSchema,
   updatePaymentStatusSchema,
@@ -27,6 +29,13 @@ router.post(
   createOrder,
 );
 router.get("/mine", authenticate, listMyOrders);
+router.get(
+  "/stats",
+  authenticate,
+  authorize("staff", "manager", "admin"),
+  validateQuery(orderStatsQuerySchema),
+  getOrderStats,
+);
 router.get(
   "/",
   authenticate,

@@ -166,6 +166,7 @@ export function OrdersPage() {
       show(`${updated.orderNumber} marked ${ORDER_STATUS_META[nextStatus]?.label ?? nextStatus}`)
       setActiveOrder((current) => (current?.id === updated.id ? updated : current))
       setCancelTarget(null)
+      window.dispatchEvent(new Event('orders:changed'))
       reloadOrders()
     } catch (actionError) {
       show(errorMessage(actionError))
@@ -191,6 +192,7 @@ export function OrdersPage() {
       const { order: updated } = await orderService.markOrderPaid(order.id, accessToken)
       show(`${updated.orderNumber} payment marked as paid`)
       setActiveOrder((current) => (current?.id === updated.id ? updated : current))
+      window.dispatchEvent(new Event('orders:changed'))
       reloadOrders()
     } catch (actionError) {
       show(errorMessage(actionError))

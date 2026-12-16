@@ -133,6 +133,12 @@ export const listOrdersQuerySchema = z.object({
   to: isoDateField.optional(),
 });
 
+export const DASHBOARD_RANGES = ["today", "7d", "30d"];
+
+export const orderStatsQuerySchema = z.object({
+  range: z.enum(DASHBOARD_RANGES).default("7d"),
+});
+
 export const updateOrderStatusSchema = z.object({
   status: z.enum(ORDER_STATUS_VALUES),
 });

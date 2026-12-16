@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
 import { cn } from '../../lib/cn.js'
 import { ROLE_LABELS, initialsFor } from '../../lib/roles.js'
+import { orderService } from '../../services/order.js'
 import { BadgeNumeric } from '../ui/Badge.jsx'
 import { Brand } from '../ui/Brand.jsx'
 import { Icon } from '../ui/Icon.jsx'
@@ -11,7 +13,7 @@ const NAV_GROUPS = [
     label: 'Overview',
     items: [
       { to: '/admin/dashboard', label: 'Dashboard', icon: 'dashboard' },
-      { to: '/admin/orders', label: 'Orders', icon: 'receipt_long', badge: 8 },
+      { to: '/admin/orders', label: 'Orders', icon: 'receipt_long', showUncompleted: true },
     ],
   },
   {
@@ -48,7 +50,29 @@ const NAV_GROUPS = [
 export function AdminSidebar({ open, onClose }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const { user, logout } = useAuth()
+  const { user, accessToken, logout } = useAuth()
+  const [uncompletedOrders, setUncompletedOrders] = useState(null)
+
+  useEffect(() => {
+    if (!accessToken) return undefined
+    let cancelled = false
+
+    function loadUncompleted() {
+      orderService
+        .listOrders({ uncompleted: 'true', limit: 1 }, accessToken)
+        .then((data) => {
+          if (!cancelled) setUncompletedOrders(data.pagination.total)
+        })
+        .catch(() => {})
+    }
+
+    loadUncompleted()
+    window.addEventListener('orders:changed', loadUncompleted)
+    return () => {
+      cancelled = true
+      window.removeEventListener('orders:changed', loadUncompleted)
+    }
+  }, [accessToken, pathname])
 
   async function handleSignOut() {
     onClose?.()
@@ -106,8 +130,11 @@ export function AdminSidebar({ open, onClose }) {
                       <Icon name={item.icon} size={20} />
                       <span>{item.label}</span>
                     </span>
-                    {item.badge ? (
-                      <BadgeNumeric value={item.badge} label={`${item.label} pending`} />
+                    {item.showUncompleted && uncompletedOrders > 0 ? (
+                      <BadgeNumeric
+                        value={uncompletedOrders}
+                        label={`${item.label} uncompleted`}
+                      />
                     ) : null}
                   </Link>
                 )
