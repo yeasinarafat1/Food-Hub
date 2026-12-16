@@ -8,6 +8,7 @@ import categoryRouter from "./routes/category.router.js";
 import foodItemRouter from "./routes/foodItem.router.js";
 import tableRouter from "./routes/table.router.js";
 import reservationRouter from "./routes/reservation.router.js";
+import orderRouter from "./routes/order.router.js";
 import { UPLOAD_ROOT } from "./config/upload.js";
 import { AppError } from "./common/index.js";
 import { errorHandler } from "./middlewares/index.js";
@@ -35,6 +36,7 @@ app.use("/api/v1/categories", categoryRouter);
 app.use("/api/v1/food-items", foodItemRouter);
 app.use("/api/v1/tables", tableRouter);
 app.use("/api/v1/reservations", reservationRouter);
+app.use("/api/v1/orders", orderRouter);
 app.use("/uploads", express.static(UPLOAD_ROOT));
 
 app.use((req, res, next) => {

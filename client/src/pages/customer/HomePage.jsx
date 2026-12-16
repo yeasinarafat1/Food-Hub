@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/Button.jsx'
 import { CategoryCard } from '../../components/ui/CategoryCard.jsx'
@@ -10,13 +10,8 @@ import { TestimonialCard } from '../../components/ui/TestimonialCard.jsx'
 import { Toast } from '../../components/ui/Toast.jsx'
 import { useCart } from '../../hooks/useCart.js'
 import { useToast } from '../../hooks/useToast.js'
-import {
-  FEATURED_BADGES,
-  FEATURED_DISH_IDS,
-  HOME_CATEGORIES,
-  TESTIMONIALS,
-} from '../../data/home.js'
-import { MENU_DISHES } from '../../data/menu.js'
+import { HOME_CATEGORIES, TESTIMONIALS } from '../../data/home.js'
+import { menuService } from '../../services/menu.js'
 
 export function HomePage() {
   const navigate = useNavigate()
@@ -24,10 +19,35 @@ export function HomePage() {
   const { message, show, dismiss } = useToast()
   const [email, setEmail] = useState('')
   const [feedback, setFeedback] = useState(null)
+  const [featured, setFeatured] = useState([])
 
-  const featured = FEATURED_DISH_IDS.map((id) => MENU_DISHES.find((dish) => dish.id === id)).filter(
-    Boolean,
-  )
+  useEffect(() => {
+    let cancelled = false
+
+    menuService
+      .listPublicFoodItems({ limit: 100 })
+      .then((data) => {
+        if (cancelled) return
+        setFeatured(
+          data.items.slice(0, 5).map((item) => {
+            const discount = item.discount > 0 ? item.discount : null
+            return {
+              ...item,
+              price: discount ?? item.price,
+              originalPrice: discount ? item.price : null,
+            }
+          }),
+        )
+      })
+      .catch(() => {
+        if (!cancelled) setFeatured([])
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   const [leadDish, popularDish, ...moreDishes] = featured
 
   function addDish(dish) {
@@ -149,35 +169,39 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <DishCard
-            dish={leadDish}
-            layout="row"
-            badge={FEATURED_BADGES[leadDish.id]}
-            className="lg:col-span-7"
-            onAdd={addDish}
-            onCustomize={(dish) => navigate(`/menu?dish=${dish.id}`)}
-          />
-          <DishCard
-            dish={popularDish}
-            badge={FEATURED_BADGES[popularDish.id]}
-            mediaClassName="h-56"
-            className="lg:col-span-5"
-            onAdd={addDish}
-            onCustomize={(dish) => navigate(`/menu?dish=${dish.id}`)}
-          />
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {moreDishes.map((dish) => (
+        {leadDish && popularDish ? (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <DishCard
-              key={dish.id}
-              dish={dish}
+              dish={leadDish}
+              layout="row"
+              badge="Chef's Choice"
+              className="lg:col-span-7"
               onAdd={addDish}
-              onCustomize={(item) => navigate(`/menu?dish=${item.id}`)}
+              onCustomize={(dish) => navigate(`/menu?dish=${dish.id}`)}
             />
-          ))}
-        </div>
+            <DishCard
+              dish={popularDish}
+              badge="Most Popular"
+              mediaClassName="h-56"
+              className="lg:col-span-5"
+              onAdd={addDish}
+              onCustomize={(dish) => navigate(`/menu?dish=${dish.id}`)}
+            />
+          </div>
+        ) : null}
+
+        {moreDishes.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {moreDishes.map((dish) => (
+              <DishCard
+                key={dish.id}
+                dish={dish}
+                onAdd={addDish}
+                onCustomize={(item) => navigate(`/menu?dish=${item.id}`)}
+              />
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <section className="relative overflow-hidden bg-primary text-on-primary">

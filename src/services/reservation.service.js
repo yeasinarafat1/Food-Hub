@@ -3,6 +3,7 @@ import { AppError } from "../common/index.js";
 import Reservation, { INACTIVE_RESERVATION_STATUSES } from "../models/Reservation.js";
 import RestaurantSetting, { DEFAULT_SETTING_KEY } from "../models/RestaurantSetting.js";
 import Table from "../models/Table.js";
+import { cancelOrdersForReservation } from "./order.service.js";
 
 const DEFAULT_DURATION_MINUTES = 60;
 const DEFAULT_BUFFER_MINUTES = 15;
@@ -286,6 +287,10 @@ export const updateReservationStatus = async (id, nextStatus) => {
       "No-show can only be marked 15 minutes after the reservation start time",
       400,
     );
+  }
+
+  if (nextStatus === "cancelled") {
+    await cancelOrdersForReservation(reservation._id);
   }
 
   reservation.status = nextStatus;

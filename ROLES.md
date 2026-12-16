@@ -40,8 +40,9 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | Admin shell identity shows signed-in name, role and Sign out | No | No | Yes | Yes | Yes |
 | Reserve a table with live availability | Yes (guest) | Yes (+ saved to My Reservations) | Via admin page | Via admin page | Via admin page |
 | Manage reservations & floor plan (`/admin/tables`) | No | No | Yes (status updates, floor status, New Reservation) | Yes (+ Add Table) | Yes (+ Add Table) |
-| Place a delivery or dine-in order | Planned (guest or customer) | Planned | — | — | — |
-| Update order status | No | No | Planned | Planned | Planned |
+| Place a delivery or dine-in order (`/menu` checkout) | Yes (delivery only) | Yes (delivery + dine-in with a reservation) | — | — | — |
+| Track own orders (`/my-orders`) | No (redirect to sign in) | Yes | Yes (own orders) | Yes (own orders) | Yes (own orders) |
+| Manage all orders & payments (`/admin/orders`) | No | No | Yes | Yes | Yes |
 | View menu categories (`/admin/categories`) | No | No | Yes | Yes | Yes |
 | Add / hide / delete menu categories | No | No | No | Yes | Yes |
 | Manage menu items with image upload (`/admin/menu`) | No | No | Read only | Yes | Yes |
@@ -59,9 +60,10 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | `/admin/users` | `admin` only | Guest → `/signin`; `customer`, `staff`, `manager` → Access denied |
 | Any unknown path | Everyone (404 page) | — |
 
-Note: User Management, Categories, Food Menu and Tables & Reservations are
-backed by the API. The other admin screens still use demo data and are open
-to every staff role in the UI until their APIs exist.
+Note: User Management, Categories, Food Menu, Tables & Reservations and Orders
+are backed by the API. Customers, Staff, Payments, Reports and Settings still
+use demo data and are open to every staff role in the UI until their APIs
+exist.
 
 ## API access
 
@@ -125,6 +127,23 @@ Client forms `/my-orders#reservations` and `/admin/tables` check availability
 before enabling submit; the server re-checks atomically. `npm run seed:tables`
 seeds T-01..T-08.
 
+### Orders (`/api/v1/orders`)
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `POST /api/v1/orders/quote` | Public | Server-calculated totals preview for a cart (`type`, `items` with menu item id, quantity, portion, extra codes). |
+| `POST /api/v1/orders` | Public (optional auth) | Guest delivery or signed-in customer order; fake payment charge runs before saving. Dine-in requires a `confirmed`/`seated` reservation belonging to that customer; delivery requires street + city and no reservation. Returns order with table/payment snapshot. |
+| `GET /api/v1/orders/mine` | Any signed-in user | Own orders (`customer` matches the signed-in user), newest first. |
+| `GET /api/v1/orders` | `staff`, `manager`, `admin` | Paginated list; filters `status`, `type`, `paymentStatus`, `search` (order number/name/phone), `from`, `to`. |
+| `PATCH /api/v1/orders/:id/status` | `staff`, `manager`, `admin` | Valid transitions `pending -> confirmed -> preparing -> ready -> completed` and cancel from `pending`/`confirmed`/`preparing`; cancelling a paid order issues a fake refund (`payment.status = refunded`). |
+| `PATCH /api/v1/orders/:id/payment` | `staff`, `manager`, `admin` | Marks a pending **cash** order as paid with a fake cash transaction id. |
+
+Order rules:
+- Server recalculates every price from `FoodItem` (`discountPrice ?? price`) in poisha; client prices are ignored. Portion `large` adds 400 poisha; extra `aioli` adds 150 poisha; `gluten-free` is free.
+- Tax (`taxBps`, default 8%) and service charge (`serviceChargeBps`, default 5%) come from `RestaurantSetting` and apply to the food subtotal; `deliveryFee` applies only to delivery when `deliveryFeeEnabled` is true.
+- **Fake payments:** `card` with `4242 4242 4242 4242` succeeds; any card ending `0002` (`4000 0000 0000 0002`) or an expired card is declined with 402; `online` always succeeds; `cash` stays `pending` until staff mark it paid. Card numbers are never stored or logged, only a fake transaction id.
+- Cancelling a reservation cancels its linked orders (refunding paid ones); it is blocked with 400 while a linked order is `preparing` or `ready`.
+
 ### User Management (`/api/v1/users`)
 
 All routes require `authenticate` + `authorize('admin')`.
@@ -160,14 +179,10 @@ Reads `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_EMAIL`,
 
 These follow `plan.md` and are not implemented yet:
 
-- **Orders**
-  - Guests or customers can create a delivery order or a dine-in order linked
-    to a reservation and optionally pre-order food.
-  - Customers can view only their own orders.
-  - `staff`, `manager`, `admin` can view all orders and move order status
-    along valid transitions.
 - Reservation booking and status management are implemented (above);
   customer self-cancel is not included.
+- Order placement, fake payments, status transitions and admin management are
+  implemented (above). Pre-ordering food on a reservation is not built yet.
 - **Restaurant management** (menu, tables, customers, staff, payments,
   reports): `staff`, `manager`, `admin` can read; writes restricted to
   `manager`/`admin` where decided. Category and food item rules are

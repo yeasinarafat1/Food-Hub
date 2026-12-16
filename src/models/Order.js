@@ -61,6 +61,10 @@ const orderItemSchema = new mongoose.Schema(
       default: 0,
       validate: poishaValidator,
     },
+    options: {
+      type: [String],
+      default: [],
+    },
   },
   { versionKey: false },
 );
@@ -93,6 +97,15 @@ const paymentSchema = new mongoose.Schema(
       default: "",
     },
     paidAt: {
+      type: Date,
+      default: null,
+    },
+    refundId: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    refundedAt: {
       type: Date,
       default: null,
     },

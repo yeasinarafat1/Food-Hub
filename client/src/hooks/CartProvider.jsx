@@ -1,44 +1,48 @@
 import { useCallback, useMemo, useState } from 'react'
-import { INITIAL_CART, MENU_DISHES, TAX_RATE } from '../data/menu.js'
 import { CartContext } from './useCart.js'
 
-function lineKey(dishId, unitPrice, options) {
-  return [dishId, unitPrice ?? 'base', ...options].join('|')
-}
-
-function findDemoDish(dishId) {
-  return MENU_DISHES.find((dish) => dish.id === dishId) ?? null
+function lineKey(dishId, portion, extras) {
+  return [dishId, portion, [...extras].sort().join(',')].join('|')
 }
 
 /**
- * Client-only storefront bag. Each line keeps the dish snapshot it was added
- * with (name, price, image, icon) so API dishes and demo dishes both work.
+ * Storefront bag. Each line keeps the dish snapshot it was added with plus the
+ * chosen portion/extras codes; the server re-prices everything on checkout.
  */
 export function CartProvider({ children }) {
-  const [lines, setLines] = useState(() =>
-    INITIAL_CART.map((line) => ({
-      key: lineKey(line.id, null, []),
-      id: line.id,
-      qty: line.qty,
-      unitPrice: null,
-      options: [],
-      dish: findDemoDish(line.id),
-    })),
+  const [lines, setLines] = useState([])
+
+  const add = useCallback(
+    (dish, { qty = 1, portion = 'standard', extras = [], options = [], unitPrice = null } = {}) => {
+      if (!dish || dish.id === undefined || dish.id === null) return
+      if (qty <= 0) return
+
+      const key = lineKey(dish.id, portion, extras)
+      setLines((current) => {
+        const existing = current.find((line) => line.key === key)
+        if (existing) {
+          return current.map((line) =>
+            line.key === key ? { ...line, qty: line.qty + qty } : line,
+          )
+        }
+
+        return [
+          ...current,
+          {
+            key,
+            id: dish.id,
+            qty,
+            portion,
+            extras,
+            options,
+            unitPrice: unitPrice ?? dish.price,
+            dish,
+          },
+        ]
+      })
+    },
+    [],
   )
-
-  const add = useCallback((dish, { qty = 1, unitPrice = null, options = [] } = {}) => {
-    if (!dish || dish.id === undefined || dish.id === null) return
-
-    const key = lineKey(dish.id, unitPrice, options)
-    setLines((current) => {
-      const existing = current.find((line) => line.key === key)
-      if (existing) {
-        return current.map((line) => (line.key === key ? { ...line, qty: line.qty + qty } : line))
-      }
-
-      return [...current, { key, id: dish.id, qty, unitPrice, options, dish }]
-    })
-  }, [])
 
   const setQty = useCallback((key, qty) => {
     setLines((current) =>
@@ -51,25 +55,17 @@ export function CartProvider({ children }) {
   const clear = useCallback(() => setLines([]), [])
 
   const value = useMemo(() => {
-    const items = lines
-      .map((line) => {
-        const dish = line.dish ?? findDemoDish(line.id)
-        if (!dish) return null
-        return {
-          ...line,
-          name: dish.name,
-          icon: dish.icon ?? 'restaurant_menu',
-          imageUrl: dish.imageUrl ?? '',
-          unitPrice: line.unitPrice ?? dish.price,
-        }
-      })
-      .filter(Boolean)
+    const items = lines.map((line) => ({
+      ...line,
+      name: line.dish?.name ?? 'Dish',
+      icon: line.dish?.icon ?? 'restaurant_menu',
+      imageUrl: line.dish?.imageUrl ?? '',
+    }))
 
     const count = items.reduce((sum, item) => sum + item.qty, 0)
     const subtotal = items.reduce((sum, item) => sum + item.qty * item.unitPrice, 0)
-    const tax = subtotal * TAX_RATE
 
-    return { items, count, subtotal, tax, total: subtotal + tax, add, setQty, clear }
+    return { items, count, subtotal, add, setQty, clear }
   }, [lines, add, setQty, clear])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
