@@ -6,6 +6,8 @@ import authRouter from "./routes/auth.router.js";
 import userRouter from "./routes/user.router.js";
 import categoryRouter from "./routes/category.router.js";
 import foodItemRouter from "./routes/foodItem.router.js";
+import tableRouter from "./routes/table.router.js";
+import reservationRouter from "./routes/reservation.router.js";
 import { UPLOAD_ROOT } from "./config/upload.js";
 import { AppError } from "./common/index.js";
 import { errorHandler } from "./middlewares/index.js";
@@ -31,6 +33,8 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/users", userRouter);
 app.use("/api/v1/categories", categoryRouter);
 app.use("/api/v1/food-items", foodItemRouter);
+app.use("/api/v1/tables", tableRouter);
+app.use("/api/v1/reservations", reservationRouter);
 app.use("/uploads", express.static(UPLOAD_ROOT));
 
 app.use((req, res, next) => {

@@ -34,6 +34,32 @@ export const authenticate = async (req, res, next) => {
   return next();
 };
 
+export const optionalAuthenticate = async (req, res, next) => {
+  const header = req.headers.authorization ?? "";
+  const [scheme, token] = header.split(" ");
+
+  if (scheme !== "Bearer" || !token) return next();
+
+  try {
+    const payload = verifyAccessToken(token);
+    const user = await User.findById(payload.sub);
+    if (user && user.isActive) {
+      req.user = {
+        id: user._id.toString(),
+        first_name: user.first_name,
+        last_name: user.last_name,
+        email: user.email,
+        phone_number: user.phone_number,
+        role: user.role,
+      };
+    }
+  } catch {
+    // Guests may still book; an invalid token simply leaves req.user unset.
+  }
+
+  return next();
+};
+
 export const authorize = (...roles) => {
   return (req, res, next) => {
     if (!req.user) {

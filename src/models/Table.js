@@ -40,6 +40,18 @@ const tableSchema = new mongoose.Schema(
       default: 0,
       validate: integerValidator,
     },
+    // Short-lived lock so two booking requests cannot pick the same table on a
+    // standalone MongoDB (no multi-document transactions). Expires on crash.
+    bookingLockId: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    bookingLockUntil: {
+      type: Date,
+      default: null,
+      select: false,
+    },
   },
   {
     timestamps: true,

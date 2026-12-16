@@ -2,7 +2,7 @@
 Last updated: 2026-12-17
 
 ## Current state
-- Express 5 server at the repo root boots on 5001 against local MongoDB: `GET /` plus `/api/v1/auth/*` (register, login, refresh, logout, me), admin-only `/api/v1/users` (list + role/status update), `/api/v1/categories` (public active list, staff manage list, manager/admin create/update/delete) and `/api/v1/food-items` (public available list, staff manage list, manager/admin create/update/delete with Multer image upload); uploaded images live in `uploads/food/` (gitignored) and are served at `/uploads`; `npm test` passes 34/34.
+- Express 5 server at the repo root boots on 5001 against local MongoDB: `GET /` plus `/api/v1/auth/*` (register, login, refresh, logout, me), admin-only `/api/v1/users` (list + role/status update), `/api/v1/categories` (public active list, staff manage list, manager/admin create/update/delete), `/api/v1/food-items` (public available list, staff manage list, manager/admin create/update/delete with Multer image upload), `/api/v1/tables` (staff floor plan list, manager/admin create, staff+ status) and `/api/v1/reservations` (public availability + guest/customer booking with atomic table lock, `/mine`, staff list, status transitions); uploaded images live in `uploads/food/` (gitignored) and are served at `/uploads`; `npm test` passes 39/39.
 - First admin is seeded from `.env` with `npm run seed:admin` (`src/scripts/seedAdmin.js`), idempotent and revoking old sessions. Client route guards protect `/admin/*` (staff roles), `/admin/users` (admin only) and `/my-orders` (signed in); admin shell shows the signed-in name, role and Sign out.
 - Auth uses bcrypt (12 rounds), a 15-minute access JWT kept in memory, and an opaque refresh token stored hashed in the `sessions` collection behind an httpOnly `fh_refresh` cookie that rotates on every refresh and is revoked on logout. Register/login are rate limited; `authenticate`/`authorize` middleware exist.
 - All Mongoose models exist in `src/models/`: User (with role/isActive), Category, FoodItem, Table, Reservation, Order, Expense, RestaurantSetting, Ingredient. Schema validation is covered by offline tests in `test/models.test.js`.
@@ -15,6 +15,7 @@ Last updated: 2026-12-17
 - Admin **User Management** (`/admin/users`) is live against the API: role filter chips, search, pagination, inline role select, Activate/Deactivate with confirm modal, own-row controls disabled, responsive stacked rows; only visible to admins.
 - Admin **Categories** (`/admin/categories`) is live against the API: search + pagination, Add Category modal (name, description, icon select, active, duplicate-name error), Hide/Activate toggle, Delete for empty categories only, read-only for staff, responsive stacked rows.
 - Admin **Food Menu** (`/admin/menu`) and customer **Menu** (`/menu`) are live against the API: category filter (ids for admin, names for storefront in URL), search, grid/list, add/edit modal with image upload + preview + remove, delete confirm, read-only for staff, dollar↔poisha conversion in `services/menu.js`; storefront cart keeps dish snapshots and renders uploaded photos. `npm run seed:menu` seeds 5 categories and 8 dishes (idempotent).
+- **Tables & Reservations** are live against the API on both sides: customer form on `/my-orders#reservations` has a date picker, 30-minute time slots (11:00–22:00), guests 1–12, live availability check (`useReservationAvailability` + `AvailabilityNotice`), disabled submit until free, confirmation with assigned table, and a signed-in My Reservations list; admin `/admin/tables` shows the real floor plan (click to cycle status via API, Add Table for manager/admin) and reservation management (New Reservation modal with the same availability check, search, status chips, pagination, Seat/Complete/Cancel/No-show with confirm modals). `npm run seed:tables` seeds T-01..T-08.
 - The design-system showcase is saved as reference at `client/design/DesignSystemPage.jsx` and is not routed or built.
 - `.env` (gitignored) and `.env.example` document `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`.
 
@@ -22,7 +23,7 @@ Last updated: 2026-12-17
 None.
 
 ## Next
-- Order and reservation APIs (availability check, auto-assign table, totals, status transitions) following `plan.md`.
+- Order APIs (delivery + dine-in linked to reservations, server-calculated totals, status transitions) and checkout wiring following `plan.md`.
 - Replace demo data in the other admin screens (staff, customers, orders, etc.) with real API services.
 - Replace the Vite default `client/README.md` with real project notes.
 - Real dish photos and staff avatars (the mockups use external placeholder URLs; the UI currently uses category icons and initials).
@@ -42,6 +43,7 @@ None.
 | 10 | Category management (backend API + admin Categories screen) | Done | 2026-12-16 |
 | 11 | Food menu with Multer image upload + admin/customer menu from API | Done | 2026-12-17 |
 | 12 | Fix optional discount price saving as 0 | Done | 2026-12-17 |
+| 13 | Reservations API + customer date/availability booking + admin reservation management | Done | 2026-12-17 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
@@ -65,13 +67,17 @@ None.
 - Route access: guests -> `/signin` (remembering `state.from`), staff roles (`admin`, `manager`, `staff`) -> `/admin/*`, `admin` only -> `/admin/users`, any signed-in user -> `/my-orders`; wrong role sees an Access denied page. Sign-out goes through `/` then `/signin` so a stale `from` does not leak to the next user.
 - First admin comes from env (`ADMIN_*`) via `npm run seed:admin`; re-running updates name/phone/password and revokes sessions. Admins cannot change their own role or status.
 - Optional food item discount: blank/whitespace multipart values become `null` (validated without coercing `null` to `0`); omitting `discountPrice` on PATCH keeps the existing discount. Legacy local rows with `discountPrice: 0` were reset to `null`.
+- Reservations: 60-minute slot + 15-minute cleaning buffer, smallest fitting active table auto-assigned; local MongoDB is standalone so double-booking is blocked by an atomic per-table lock (`bookingLockId`/`bookingLockUntil`, 10s expiry) + `bookingVersion` instead of a transaction. Staff/admin-created reservations have no customer account attached; signed-in customers can list their own.
 - Food item images: Multer disk storage under `UPLOAD_DIR` (default `uploads/food`) with UUID names, JPEG/PNG/WebP only, max 5 MB; previous file is deleted on replace/remove/delete and failed requests clean up their upload. API money stays integer poisha; the UI converts to dollars at `services/menu.js`.
 
 ## Known issues
 - All admin table screens were re-verified in headless Chrome at 320/390/640/768/900/1024/1279/1280 on 2026-12-16 (no page overflow, no table scroll except intentionally hidden columns); non-table admin screens were only re-checked for page overflow at 390 and 1024.
 - Mobile customer nav does not close on Escape (the toggle button and link clicks do close it).
 - Visual review of screenshots was not done through the vision model (call returned HTTP 403); verification used DOM measurements, and task 6 screenshots are in `shots/inv-*.png`.
-- User Management, Categories, Food Menu and the customer Menu are backed by the API; the other admin screens (staff, customers, orders, tables, payments, reports, settings) and storefront checkout still use demo data. Google sign-in and Forgot password are still demo stubs.
+- User Management, Categories, Food Menu, Tables & Reservations and the customer Menu/reservation form are backed by the API; the other admin screens (staff, customers, orders, payments, reports, settings) and storefront checkout still use demo data. Google sign-in and Forgot password are still demo stubs.
+- `client/src/data/tables.js` is now unused demo data (kept until you confirm deleting it).
+- `client/src/data/reservations.js` still exports `GUEST_OPTIONS` (now unused; reservation form uses `lib/reservation.js`).
+- Customer self-cancel of reservations is not implemented; staff/admin manage reservation statuses.
 - List footers show demo row counts; there is no pagination UI until real data exists.
 - Backend `authorize('admin')` guards `/api/v1/users`; other admin APIs will need the same guard when added.
 - Client demo still shows Takeaway; remove it when the storefront is wired to the API.
@@ -88,6 +94,7 @@ npm test              # node --test
 npm run dev           # http://localhost:5001
 npm run seed:admin    # create/update the first admin from .env
 npm run seed:menu     # seed menu categories and dishes
+npm run seed:tables   # seed tables T-01..T-08
 
 # client
 cd client
@@ -97,4 +104,4 @@ npm run build
 npm run lint
 npm run check:pages   # SSR-renders 17 routes, fails on warnings
 ```
-Env variable names: `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`, `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_EMAIL`, `ADMIN_PHONE_NUMBER`, `ADMIN_PASSWORD`, optional `UPLOAD_DIR`. Local MongoDB: `mongodb://127.0.0.1:27017/foodhub` (tests use `foodhub_auth_test`, `foodhub_users_test`, `foodhub_categories_test` and `foodhub_menu_test` on the same local MongoDB).
+Env variable names: `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`, `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_EMAIL`, `ADMIN_PHONE_NUMBER`, `ADMIN_PASSWORD`, optional `UPLOAD_DIR`. Local MongoDB: `mongodb://127.0.0.1:27017/foodhub` (tests use `foodhub_auth_test`, `foodhub_users_test`, `foodhub_categories_test`, `foodhub_menu_test` and `foodhub_reservations_test` on the same local MongoDB).

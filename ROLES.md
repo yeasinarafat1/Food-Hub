@@ -38,12 +38,14 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | Open User Management (`/admin/users`) | No | No | No (Access denied) | No (Access denied) | Yes |
 | See the **User Management** sidebar item | No | No | No | No | Yes |
 | Admin shell identity shows signed-in name, role and Sign out | No | No | Yes | Yes | Yes |
-| Place a delivery or dine-in order + reserve a table | Planned (guest or customer) | Planned | — | — | — |
-| Update order status / manage reservations | No | No | Planned | Planned | Planned |
+| Reserve a table with live availability | Yes (guest) | Yes (+ saved to My Reservations) | Via admin page | Via admin page | Via admin page |
+| Manage reservations & floor plan (`/admin/tables`) | No | No | Yes (status updates, floor status, New Reservation) | Yes (+ Add Table) | Yes (+ Add Table) |
+| Place a delivery or dine-in order | Planned (guest or customer) | Planned | — | — | — |
+| Update order status | No | No | Planned | Planned | Planned |
 | View menu categories (`/admin/categories`) | No | No | Yes | Yes | Yes |
 | Add / hide / delete menu categories | No | No | No | Yes | Yes |
 | Manage menu items with image upload (`/admin/menu`) | No | No | Read only | Yes | Yes |
-| Manage tables, staff, payments, reports | No | No | Planned | Planned | Planned |
+| Manage staff, payments, reports | No | No | Planned | Planned | Planned |
 | Change restaurant settings and delivery fee | No | No | No | No | Planned |
 
 ## Route access (client)
@@ -57,9 +59,9 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | `/admin/users` | `admin` only | Guest → `/signin`; `customer`, `staff`, `manager` → Access denied |
 | Any unknown path | Everyone (404 page) | — |
 
-Note: all the admin screens except User Management still use demo data. They
-are open to every staff role in the UI until their APIs exist; the server
-guard for those APIs will be added with them.
+Note: User Management, Categories, Food Menu and Tables & Reservations are
+backed by the API. The other admin screens still use demo data and are open
+to every staff role in the UI until their APIs exist.
 
 ## API access
 
@@ -101,6 +103,28 @@ Client admin screen `/admin/menu` reads from `/manage` and shows
 Add/Edit/Delete only to `manager` and `admin`; `/menu` reads the public
 endpoint.
 
+### Tables (`/api/v1/tables`)
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `GET /api/v1/tables` | `staff`, `manager`, `admin` | Floor plan list sorted by number, paginated; filters `status`, `isActive`. |
+| `POST /api/v1/tables` | `manager`, `admin` | Create table (`number`, `seats`); duplicate number -> 409. |
+| `PATCH /api/v1/tables/:id` | `staff`, `manager`, `admin` | Update live floor `status` (`available | occupied | reserved`). |
+
+### Reservations (`/api/v1/reservations`)
+
+| Endpoint | Who | Notes |
+|---|---|---|
+| `GET /api/v1/reservations/availability?startsAt=&guests=` | Public | Future slot check; returns `{ available, startsAt, endsAt, table }` using 60 min slot + 15 min buffer (from `RestaurantSetting`) and smallest fitting active table. |
+| `POST /api/v1/reservations` | Public (optional auth) | Guest booking or signed-in customer (attached to `customer`); staff/admin tokens do not attach a customer. Auto-assigns table atomically; 409 when no table is free. |
+| `GET /api/v1/reservations/mine` | Any signed-in user | Own reservations (`customer` matches the signed-in user), soonest first, with table. |
+| `GET /api/v1/reservations` | `staff`, `manager`, `admin` | Paginated list; filters `status`, `search` (name/phone), `from`, `to`, `sort` (`asc`/`desc`). |
+| `PATCH /api/v1/reservations/:id/status` | `staff`, `manager`, `admin` | Transitions `confirmed -> seated | cancelled | no-show`, `seated -> completed`; `no-show` only 15 min after start; terminal states cannot change. |
+
+Client forms `/my-orders#reservations` and `/admin/tables` check availability
+before enabling submit; the server re-checks atomically. `npm run seed:tables`
+seeds T-01..T-08.
+
 ### User Management (`/api/v1/users`)
 
 All routes require `authenticate` + `authorize('admin')`.
@@ -136,14 +160,14 @@ Reads `ADMIN_FIRST_NAME`, `ADMIN_LAST_NAME`, `ADMIN_EMAIL`,
 
 These follow `plan.md` and are not implemented yet:
 
-- **Orders / reservations**
-  - Guests or customers can create a delivery order or a table reservation
-    (auto-assigned table, 60 minutes + 15 minute buffer) and optionally
-    pre-order food.
-  - Customers can view only their own orders/reservations.
-  - `staff`, `manager`, `admin` can view all orders/reservations, move order
-    status along valid transitions, and manage reservation status
-    (`confirmed → seated → completed`, `cancelled`, `no-show`).
+- **Orders**
+  - Guests or customers can create a delivery order or a dine-in order linked
+    to a reservation and optionally pre-order food.
+  - Customers can view only their own orders.
+  - `staff`, `manager`, `admin` can view all orders and move order status
+    along valid transitions.
+- Reservation booking and status management are implemented (above);
+  customer self-cancel is not included.
 - **Restaurant management** (menu, tables, customers, staff, payments,
   reports): `staff`, `manager`, `admin` can read; writes restricted to
   `manager`/`admin` where decided. Category and food item rules are
