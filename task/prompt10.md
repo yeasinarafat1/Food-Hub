@@ -111,9 +111,16 @@ customer menu).
 - Read-only for `staff` (Add/Edit/Delete hidden or disabled); `manager` and
   `admin` can manage, matching `ROLES.md`.
 
-**Admin Categories (`pages/admin/CategoriesPage.jsx`)**
-- Wire list/add/hide-activate to the Category API with loading/error/empty
-  states; writes only for `manager`/`admin`.
+**Admin Categories (`pages/admin/CategoriesPage.jsx`)** — included in this task
+- Wire the existing screen to the Category API with loading/error/empty states:
+  - **Add Category** modal posts `{ name, description, icon, isActive }` to
+    `POST /api/v1/categories` (icon defaults to `restaurant_menu`), shows the
+    server error (duplicate name etc.) and refreshes the table; writes only
+    for `manager`/`admin` (staff read-only).
+  - Hide / Activate toggles `isActive` via `PATCH /api/v1/categories/:id`.
+  - Newly added categories immediately appear in the Food Menu category filter
+    and the Add/Edit dish category select (`GET /api/v1/categories/manage`).
+  - Item counts in the Menu Items column come from the API (`itemCount`).
 
 **Customer Menu (`pages/customer/MenuPage.jsx`, `DishCard.jsx`)**
 - Fetch active categories + available food items once (limit 100) from the
@@ -214,8 +221,9 @@ Headless Chrome with server + client running:
 - uploaded image URL `/uploads/food/...` loads through the Vite proxy.
 
 ## Open questions
-1. Include the Category API and wire the existing Categories admin screen in
-   this same task (recommended — the dish form needs real categories)?
+1. ~~Include the Category API and wire the existing Categories admin screen
+   in this same task?~~ Confirmed: yes — adding/managing categories is part
+   of this feature (see the Admin Categories section).
 2. Write access: `manager` + `admin` can create/edit/delete dishes and
    categories, `staff` is read-only (per `ROLES.md`) — confirm?
 3. Uploads stored in root `uploads/` (gitignored, served at `/uploads`,
