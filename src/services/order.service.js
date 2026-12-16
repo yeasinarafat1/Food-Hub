@@ -246,7 +246,7 @@ export const createOrder = async ({ data, user }) => {
   });
 
   const order = await createUniqueOrder({
-    customer: user?.role === "customer" ? user.id : null,
+    customer: user?.id ?? null,
     customerName: data.customerName,
     customerPhone: data.customerPhone,
     customerEmail: data.customerEmail ?? "",

@@ -376,13 +376,30 @@ test("fake payment handles card success, decline, invalid cards, online and cash
   const ownOrder = (await customerOrder.json()).data.order;
   assert.ok(ownOrder.customer);
 
+  const staff = await User.findOne({ email: "staff.ord@example.com" });
   const staffOrder = await request("/api/v1/orders", {
     method: "POST",
     token: staffToken,
     body: deliveryOrderPayload(burger, { payment: { method: "cash" } }),
   });
   assert.equal(staffOrder.status, 201);
-  assert.equal((await staffOrder.json()).data.order.customer, null);
+  const staffOrderBody = (await staffOrder.json()).data.order;
+  assert.equal(staffOrderBody.customer, staff._id.toString());
+
+  const staffMine = await request("/api/v1/orders/mine", { token: staffToken });
+  assert.equal(staffMine.status, 200);
+  const staffMineOrders = (await staffMine.json()).data.orders;
+  assert.ok(staffMineOrders.some((order) => order.id === staffOrderBody.id));
+
+  const adminToken = await loginToken("admin.ord@example.com");
+  const admin = await User.findOne({ email: "admin.ord@example.com" });
+  const adminOrder = await request("/api/v1/orders", {
+    method: "POST",
+    token: adminToken,
+    body: deliveryOrderPayload(burger, { payment: { method: "cash" } }),
+  });
+  assert.equal(adminOrder.status, 201);
+  assert.equal((await adminOrder.json()).data.order.customer, admin._id.toString());
 
   const beforeInvalidToken = await Order.countDocuments({});
   const invalidTokenOrder = await request("/api/v1/orders", {

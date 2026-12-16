@@ -132,7 +132,7 @@ seeds T-01..T-08.
 | Endpoint | Who | Notes |
 |---|---|---|
 | `POST /api/v1/orders/quote` | Public | Server-calculated totals preview for a cart (`type`, `items` with menu item id, quantity, portion, extra codes). |
-| `POST /api/v1/orders` | Public (optional auth) | Guest delivery or signed-in customer order; fake payment charge runs before saving. Dine-in requires a `confirmed`/`seated` reservation belonging to that customer; delivery requires street + city and no reservation. Returns order with table/payment snapshot. |
+| `POST /api/v1/orders` | Public (optional auth) | Guest delivery or signed-in user order linked to their account (any staff/customer role); fake payment charge runs before saving. Dine-in requires a `confirmed`/`seated` reservation belonging to that customer; delivery requires street + city and no reservation. Returns order with table/payment snapshot. |
 | `GET /api/v1/orders/mine` | Any signed-in user | Own orders (`customer` matches the signed-in user), newest first. |
 | `GET /api/v1/orders` | `staff`, `manager`, `admin` | Paginated list; filters `status`, `type`, `paymentStatus`, `search` (order number/name/phone), `from`, `to`. |
 | `PATCH /api/v1/orders/:id/status` | `staff`, `manager`, `admin` | Valid transitions `pending -> confirmed -> preparing -> ready -> completed` and cancel from `pending`/`confirmed`/`preparing`; cancelling a paid order issues a fake refund (`payment.status = refunded`). |
