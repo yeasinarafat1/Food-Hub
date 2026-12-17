@@ -79,7 +79,7 @@ export function HomePage() {
             <Button as={Link} to="/menu" icon="arrow_forward" iconPosition="end" className="h-11 px-5">
               Explore Menu
             </Button>
-            <Button as={Link} to="/my-orders#reservations" variant="outline" className="h-11 px-5">
+            <Button as={Link} to="/reservations" variant="outline" className="h-11 px-5">
               Reserve a Table
             </Button>
           </>
@@ -292,7 +292,7 @@ export function HomePage() {
             celebration with friends, every plate receives the same care.
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button as={Link} to="/my-orders#reservations" className="h-11 px-5">
+            <Button as={Link} to="/reservations" className="h-11 px-5">
               Reserve Your Experience
             </Button>
             <Button as={Link} to="/menu" variant="outline" className="h-11 px-5">
@@ -324,7 +324,7 @@ export function HomePage() {
               </div>
             </dl>
             <div>
-              <Button as={Link} to="/my-orders#reservations" icon="event">
+              <Button as={Link} to="/reservations" icon="event">
                 Book a Table Now
               </Button>
             </div>

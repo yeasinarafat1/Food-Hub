@@ -12,7 +12,7 @@ const LINKS = [
   { to: '/menu', label: 'Our Menu' },
   // Section anchors use plain links so only real pages get the active style.
   { to: '/#experience', label: 'About Us', anchor: true },
-  { to: '/my-orders#reservations', label: 'Reservations', anchor: true },
+  { to: '/reservations', label: 'Reservations' },
   { to: '/#footer', label: 'Contact', anchor: true },
 ]
 

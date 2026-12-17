@@ -8,7 +8,7 @@ const QUICK_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/menu', label: 'Our Menu' },
   { to: '/#experience', label: 'About Us' },
-  { to: '/my-orders#reservations', label: 'Reservations' },
+  { to: '/reservations', label: 'Reservations' },
   { to: '/my-orders', label: 'Track My Order' },
   { to: '/signin', label: 'Sign in' },
 ]

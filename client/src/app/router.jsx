@@ -8,6 +8,7 @@ import { SignUpPage } from '../pages/auth/SignUpPage.jsx'
 import { HomePage } from '../pages/customer/HomePage.jsx'
 import { MenuPage } from '../pages/customer/MenuPage.jsx'
 import { OrdersPage as CustomerOrdersPage } from '../pages/customer/OrdersPage.jsx'
+import { ReservationsPage } from '../pages/customer/ReservationsPage.jsx'
 import { CategoriesPage } from '../pages/admin/CategoriesPage.jsx'
 import { CustomersPage } from '../pages/admin/CustomersPage.jsx'
 import { DashboardPage } from '../pages/admin/DashboardPage.jsx'
@@ -36,6 +37,7 @@ export function AppRoutes() {
             </RequireAuth>
           }
         />
+        <Route path="reservations" element={<ReservationsPage />} />
       </Route>
 
       <Route element={<AuthLayout />}>

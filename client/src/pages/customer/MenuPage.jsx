@@ -672,7 +672,7 @@ export function MenuPage() {
                       <div className="rounded-base border border-outline bg-surface p-4 text-body-sm text-on-surface-variant">
                         You have no confirmed table reservation yet.{' '}
                         <Link
-                          to="/my-orders#reservations"
+                          to="/reservations"
                           className="font-label text-primary hover:underline"
                         >
                           Reserve a table
