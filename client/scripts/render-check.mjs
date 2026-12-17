@@ -9,7 +9,7 @@ const ROUTES = [
   ['/admin/menu', ['Food Menu', 'Loading menu', 'Add Food Item']],
   ['/admin/categories', ['Menu Categories', 'Loading categories']],
   ['/admin/tables', ['Dining Floor Plan', 'Loading floor plan', 'New Reservation']],
-  ['/admin/customers', ['Customers', 'Elena Rostova', 'View Profile']],
+  ['/admin/customers', ['Customers', 'Loading customers', 'Search by name, email, or phone']],
   ['/admin/staff', ['Staff Management', 'Claire Bennett', 'Add Staff Member']],
   ['/admin/payments', ['Payment Transactions', 'Expense Records', 'Add Expense']],
   ['/admin/reports', ['Daily Revenue', 'Category Performance', 'Best-Selling Food Items']],

@@ -32,3 +32,12 @@ export function amountToPoisha(amount) {
 export function formatPoisha(poisha) {
   return formatMoney((poisha ?? 0) / 100)
 }
+
+export function formatShortDate(iso) {
+  if (!iso) return ''
+  return new Date(iso).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
+}

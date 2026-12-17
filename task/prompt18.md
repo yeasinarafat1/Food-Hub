@@ -1,5 +1,5 @@
 # Task 18: Admin Customers screen backed by a real customers API
-Status: In progress
+Status: Done
 Date: 2026-12-17
 
 ## Request
