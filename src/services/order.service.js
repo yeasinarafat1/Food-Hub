@@ -183,6 +183,10 @@ export const quoteOrder = async (data) => {
 };
 
 export const createOrder = async ({ data, user }) => {
+  if (!user?.id) {
+    throw new AppError("Authentication required", 401);
+  }
+
   const settings = await getSettings();
   let reservation = null;
   let tableId = null;
@@ -203,7 +207,7 @@ export const createOrder = async ({ data, user }) => {
     }
     if (
       reservation.customer &&
-      user?.role === "customer" &&
+      user.role === "customer" &&
       reservation.customer.toString() !== user.id
     ) {
       throw new AppError("You can only order for your own reservation", 403);
@@ -246,7 +250,7 @@ export const createOrder = async ({ data, user }) => {
   });
 
   const order = await createUniqueOrder({
-    customer: user?.id ?? null,
+    customer: user.id,
     customerName: data.customerName,
     customerPhone: data.customerPhone,
     customerEmail: data.customerEmail ?? "",

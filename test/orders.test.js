@@ -282,10 +282,20 @@ test("fake payment handles card success, decline, invalid cards, online and cash
   await seedUsers();
   const { burger } = await seedMenu();
   const customerToken = await loginToken("customer.ord@example.com");
+  const customer = await User.findOne({ email: "customer.ord@example.com" });
   const staffToken = await loginToken("staff.ord@example.com");
+
+  const beforeGuest = await Order.countDocuments({});
+  const guest = await request("/api/v1/orders", {
+    method: "POST",
+    body: deliveryOrderPayload(burger),
+  });
+  assert.equal(guest.status, 401);
+  assert.equal(await Order.countDocuments({}), beforeGuest);
 
   const paid = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, {
       payment: cardPayment("4242 4242 4242 4242"),
       items: [{ menuItem: burger._id.toString(), quantity: 2 }],
@@ -299,7 +309,7 @@ test("fake payment handles card success, decline, invalid cards, online and cash
   assert.equal(paidOrder.payment.method, "card");
   assert.match(paidOrder.payment.transactionId, /^FAKE-CARD-/);
   assert.ok(paidOrder.payment.paidAt);
-  assert.equal(paidOrder.customer, null);
+  assert.equal(paidOrder.customer, customer._id.toString());
   assert.equal(paidOrder.subtotal, 2400);
   assert.equal(paidOrder.taxAmount, 192);
   assert.equal(paidOrder.serviceCharge, 120);
@@ -311,6 +321,7 @@ test("fake payment handles card success, decline, invalid cards, online and cash
   const beforeDecline = await Order.countDocuments({});
   const declined = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, {
       payment: cardPayment("4000 0000 0000 0002"),
     }),
@@ -321,6 +332,7 @@ test("fake payment handles card success, decline, invalid cards, online and cash
 
   const expired = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, {
       payment: {
         method: "card",
@@ -337,6 +349,7 @@ test("fake payment handles card success, decline, invalid cards, online and cash
 
   const invalidCard = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, {
       payment: cardPayment("1234"),
     }),
@@ -345,12 +358,14 @@ test("fake payment handles card success, decline, invalid cards, online and cash
 
   const missingCard = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, { payment: { method: "card" } }),
   });
   assert.equal(missingCard.status, 400);
 
   const online = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, { payment: { method: "online" } }),
   });
   assert.equal(online.status, 201);
@@ -360,6 +375,7 @@ test("fake payment handles card success, decline, invalid cards, online and cash
 
   const cash = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, { payment: { method: "cash" } }),
   });
   assert.equal(cash.status, 201);
@@ -414,6 +430,7 @@ test("fake payment handles card success, decline, invalid cards, online and cash
     Array.from({ length: 5 }, () =>
       request("/api/v1/orders", {
         method: "POST",
+        token: customerToken,
         body: deliveryOrderPayload(burger, { payment: { method: "cash" } }),
       }),
     ),
@@ -512,6 +529,7 @@ test("dine-in orders require a valid reservation and snapshot the table", async 
 
   const deliveryWithReservation = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, {
       reservationId: reservation._id.toString(),
     }),
@@ -520,6 +538,7 @@ test("dine-in orders require a valid reservation and snapshot the table", async 
 
   const missingAddress = await request("/api/v1/orders", {
     method: "POST",
+    token: customerToken,
     body: deliveryOrderPayload(burger, { deliveryAddress: undefined }),
   });
   assert.equal(missingAddress.status, 400);
@@ -537,6 +556,7 @@ test("order lists enforce roles and support filters, search and pagination", asy
   await seedUsers();
   const { burger } = await seedMenu();
   const customerToken = await loginToken("customer.ord@example.com");
+  const otherToken = await loginToken("customer2.ord@example.com");
   const staffToken = await loginToken("staff.ord@example.com");
   const adminToken = await loginToken("admin.ord@example.com");
 
@@ -553,8 +573,9 @@ test("order lists enforce roles and support filters, search and pagination", asy
 
   await request("/api/v1/orders", {
     method: "POST",
+    token: otherToken,
     body: deliveryOrderPayload(burger, {
-      customerName: "Guest Diner",
+      customerName: "Other Diner",
       customerPhone: "+15559998888",
       payment: { method: "online" },
     }),
@@ -588,7 +609,7 @@ test("order lists enforce roles and support filters, search and pagination", asy
   const pending = await request("/api/v1/orders?paymentStatus=pending", { token: staffToken });
   assert.equal((await pending.json()).data.orders.length, 1);
 
-  const byName = await request("/api/v1/orders?search=Guest", { token: staffToken });
+  const byName = await request("/api/v1/orders?search=Other", { token: staffToken });
   assert.equal((await byName.json()).data.orders.length, 1);
 
   const byNumber = await request(
@@ -598,7 +619,7 @@ test("order lists enforce roles and support filters, search and pagination", asy
   assert.equal((await byNumber.json()).data.orders[0].orderNumber, ownOrder.orderNumber);
 
   const byPhone = await request("/api/v1/orders?search=9998888", { token: staffToken });
-  assert.equal((await byPhone.json()).data.orders[0].customerName, "Guest Diner");
+  assert.equal((await byPhone.json()).data.orders[0].customerName, "Other Diner");
 
   const byType = await request("/api/v1/orders?type=delivery", { token: staffToken });
   assert.equal((await byType.json()).data.orders.length, 2);
@@ -623,7 +644,7 @@ test("order lists enforce roles and support filters, search and pagination", asy
   const remaining = await request("/api/v1/orders?uncompleted=true", { token: staffToken });
   const remainingBody = (await remaining.json()).data;
   assert.equal(remainingBody.pagination.total, 1);
-  assert.equal(remainingBody.orders[0].customerName, "Guest Diner");
+  assert.equal(remainingBody.orders[0].customerName, "Other Diner");
 });
 
 test("order status transitions, fake refunds and cash mark-paid rules", async () => {
@@ -635,6 +656,7 @@ test("order status transitions, fake refunds and cash mark-paid rules", async ()
   async function createOrder(payment) {
     const response = await request("/api/v1/orders", {
       method: "POST",
+      token: customerToken,
       body: deliveryOrderPayload(burger, { payment }),
     });
     assert.equal(response.status, 201);
@@ -752,6 +774,7 @@ test("cancelling a reservation cancels linked orders but blocks while preparing"
   await seedUsers();
   const { burger } = await seedMenu();
   const staffToken = await loginToken("staff.ord@example.com");
+  const customerToken = await loginToken("customer.ord@example.com");
   const customer = await User.findOne({ email: "customer.ord@example.com" });
   const table = await Table.create({ number: "T-01", seats: 4 });
 
@@ -771,6 +794,7 @@ test("cancelling a reservation cancels linked orders but blocks while preparing"
   async function makeDineInOrder(reservation, payment) {
     const response = await request("/api/v1/orders", {
       method: "POST",
+      token: customerToken,
       body: {
         type: "dine-in",
         items: [{ menuItem: burger._id.toString(), quantity: 1 }],

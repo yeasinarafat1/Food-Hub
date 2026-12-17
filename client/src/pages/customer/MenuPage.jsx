@@ -286,8 +286,8 @@ export function MenuPage() {
 
   async function placeOrder(event) {
     event.preventDefault()
-    if (!quoteData || submitting || items.length === 0) return
-    if (orderType === 'dine-in' && (!accessToken || !selectedReservationId)) return
+    if (!accessToken || !quoteData || submitting || items.length === 0) return
+    if (orderType === 'dine-in' && !selectedReservationId) return
 
     setSubmitting(true)
     setOrderError(null)
@@ -590,18 +590,33 @@ export function MenuPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  {accessToken ? (
-                    <Link to="/my-orders">
-                      <Button variant="outline">Track in My Orders</Button>
-                    </Link>
-                  ) : (
-                    <p className="text-body-sm text-on-surface-variant">
-                      Sign in before ordering to track your orders in My Orders.
-                    </p>
-                  )}
+                  <Link to="/my-orders">
+                    <Button variant="outline">Track in My Orders</Button>
+                  </Link>
                   <Button variant="ghost" onClick={() => setPlacedOrder(null)}>
                     Place another order
                   </Button>
+                </div>
+              </div>
+            ) : !accessToken ? (
+              <div className="flex flex-col items-start gap-4 rounded-md border border-outline bg-surface-container-lowest p-6 lg:col-span-7">
+                <span className="flex size-11 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
+                  <Icon name="lock" size={22} />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-title-lg text-on-surface">Sign in to place your order</h3>
+                  <p className="text-body-md text-on-surface-variant">
+                    Orders are placed from your account so you can track them in My Orders. Your
+                    bag stays saved while you sign in or create an account.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link to="/signin" state={{ from: '/menu#checkout' }}>
+                    <Button icon="login">Sign in</Button>
+                  </Link>
+                  <Link to="/signup" state={{ from: '/menu#checkout' }}>
+                    <Button variant="outline">Create account</Button>
+                  </Link>
                 </div>
               </div>
             ) : (
@@ -649,15 +664,7 @@ export function MenuPage() {
 
                 {orderType === 'dine-in' ? (
                   <>
-                    {!accessToken ? (
-                      <div className="rounded-base border border-outline bg-surface p-4 text-body-sm text-on-surface-variant">
-                        Dine-in orders need a table reservation.{' '}
-                        <Link to="/signin" className="font-label text-primary hover:underline">
-                          Sign in
-                        </Link>{' '}
-                        and reserve a table from My Orders first.
-                      </div>
-                    ) : reservationsLoading ? (
+                    {reservationsLoading ? (
                       <p role="status" className="text-body-sm text-on-surface-variant">
                         Loading your reservations…
                       </p>
@@ -918,7 +925,8 @@ export function MenuPage() {
                     items.length === 0 ||
                     !quoteData ||
                     submitting ||
-                    (orderType === 'dine-in' && (!accessToken || !selectedReservationId))
+                    !accessToken ||
+                    (orderType === 'dine-in' && !selectedReservationId)
                   }
                   aria-busy={submitting}
                 >

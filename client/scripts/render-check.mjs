@@ -16,7 +16,7 @@ const ROUTES = [
   ['/admin/users', ['User Management', 'Loading users']],
   ['/admin/settings', ['Restaurant Settings', 'Restaurant Profile', 'Notification Preferences']],
   ['/', ['Honest Ingredients', 'Explore Our Kitchen', 'Something Delicious Is Coming']],
-  ['/menu', ['Our Seasonal Menu', 'Review Your Order', 'Place Order']],
+  ['/menu', ['Our Seasonal Menu', 'Review Your Order', 'Sign in to place your order']],
   ['/my-orders', ['My Orders', 'Loading your orders', 'Reserve a Dining Experience']],
   ['/signin', ['Sign in to FoodHub', 'Continue with Google', 'Keep me signed in']],
   ['/signup', ['Create your account', 'Create Account', 'Terms of Service']],

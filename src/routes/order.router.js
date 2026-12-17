@@ -1,6 +1,6 @@
 import express from "express";
 import { validate, validateQuery } from "../middlewares/index.js";
-import { authenticate, authorize, optionalAuthenticate } from "../middlewares/auth.js";
+import { authenticate, authorize } from "../middlewares/auth.js";
 import {
   createOrder,
   getOrderStats,
@@ -24,7 +24,7 @@ const router = express.Router();
 router.post("/quote", validate(quoteOrderSchema), quoteOrder);
 router.post(
   "/",
-  optionalAuthenticate,
+  authenticate,
   validate(createOrderSchema),
   createOrder,
 );
