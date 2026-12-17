@@ -35,7 +35,7 @@ export function Tabs({ items, value, onChange, label, className }) {
   )
 }
 
-export function Avatar({ name, size = 'md', className }) {
+export function Avatar({ name, src, size = 'md', className }) {
   const initials = name
     .split(' ')
     .filter(Boolean)
@@ -43,13 +43,26 @@ export function Avatar({ name, size = 'md', className }) {
     .map((part) => part[0])
     .join('')
     .toUpperCase()
+  const sizeClass =
+    size === 'sm' ? 'size-8 text-label-md' : size === 'lg' ? 'size-12 text-title-md' : 'size-10 text-label-lg'
+
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        className={cn('inline-block shrink-0 rounded-full object-cover', sizeClass, className)}
+      />
+    )
+  }
 
   return (
     <span
       aria-hidden="true"
       className={cn(
         'inline-flex shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-on-primary-container',
-        size === 'sm' ? 'size-8 text-label-md' : size === 'lg' ? 'size-12 text-title-md' : 'size-10 text-label-lg',
+        sizeClass,
         className,
       )}
     >

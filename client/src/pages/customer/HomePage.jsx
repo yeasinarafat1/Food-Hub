@@ -85,9 +85,17 @@ export function HomePage() {
           </>
         }
         media={
-          <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-lg border border-outline bg-primary p-6 sm:min-h-[460px]">
-            <Icon name="restaurant" size={220} className="text-on-primary/10" />
-            <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-4 rounded-md border border-outline bg-surface-container-lowest p-4 shadow-card sm:right-auto sm:max-w-xs">
+          <div className="relative flex min-h-[360px] items-end overflow-hidden rounded-lg border border-outline bg-primary sm:min-h-[460px]">
+            <img
+              src="/images/hero-dining.jpg"
+              alt="Signature plated dish served on a dark table at FoodHub"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"
+            />
+            <div className="relative m-5 flex w-[calc(100%-2.5rem)] items-center justify-between gap-4 rounded-md border border-outline bg-surface-container-lowest p-4 shadow-card sm:max-w-xs">
               <div>
                 <p className="font-label text-label-sm tracking-wider text-primary uppercase">
                   Tonight&apos;s Feature
@@ -149,6 +157,7 @@ export function HomePage() {
                 key={category.category}
                 label={category.label}
                 icon={category.icon}
+                image={category.image}
                 to={`/menu?category=${encodeURIComponent(category.category)}`}
               />
             ))}
@@ -205,10 +214,16 @@ export function HomePage() {
       </section>
 
       <section className="relative overflow-hidden bg-primary text-on-primary">
-        <Icon
-          name="local_fire_department"
-          size={300}
-          className="pointer-events-none absolute -right-10 -bottom-16 text-on-primary/5"
+        <img
+          src="/images/tasting-band.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/45"
         />
         <div className="relative mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:py-24">
           <div className="flex max-w-xl flex-col gap-5">
@@ -236,12 +251,22 @@ export function HomePage() {
         className="mx-auto grid max-w-[1200px] scroll-mt-24 grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:py-20"
       >
         <div className="grid grid-cols-12 items-end gap-4 lg:col-span-6">
-          <div className="col-span-8 flex h-80 items-center justify-center rounded-md border border-outline bg-primary-container">
-            <Icon name="storefront" size={96} className="text-primary/30" />
+          <div className="col-span-8 h-80 overflow-hidden rounded-md border border-outline bg-primary-container">
+            <img
+              src="/images/story/dining-room.jpg"
+              alt="Warm FoodHub dining room with oak tables set for dinner"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div className="col-span-4 flex flex-col gap-4">
-            <div className="flex h-44 items-center justify-center rounded-md border border-outline bg-surface-container">
-              <Icon name="restaurant" size={48} className="text-primary/30" />
+            <div className="h-44 overflow-hidden rounded-md border border-outline bg-surface-container">
+              <img
+                src="/images/story/chef-plating.jpg"
+                alt="Chef finishing a plated dish in the open kitchen"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="rounded-md bg-primary-container p-4 text-on-primary-container">
               <p className="text-headline-md tabular-nums">100%</p>
@@ -306,9 +331,15 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-lg border border-outline bg-surface-container-lowest p-8">
-              <Icon name="event_available" size={140} className="text-primary/15" />
-              <div className="absolute right-5 bottom-5 rounded-md border border-outline bg-surface-container-lowest p-4 shadow-card">
+            <div className="relative flex min-h-[320px] items-end justify-end overflow-hidden rounded-lg border border-outline bg-surface-container-lowest p-5 sm:p-8">
+              <img
+                src="/images/reservation/table.jpg"
+                alt="Table set with wine glasses and cutlery in the dining room"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent" aria-hidden="true" />
+              <div className="relative rounded-md border border-outline bg-surface-container-lowest p-4 shadow-card">
                 <p className="font-label text-label-sm tracking-wider text-primary uppercase">
                   Instant confirmation
                 </p>

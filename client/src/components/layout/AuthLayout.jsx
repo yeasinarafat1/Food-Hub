@@ -25,14 +25,24 @@ export function AuthLayout() {
     <div className="flex min-h-screen bg-surface">
       <section
         aria-label="FoodHub"
-        className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-primary p-12 text-on-primary lg:flex"
+        className="relative isolate hidden w-1/2 flex-col justify-between overflow-hidden bg-primary p-12 text-on-primary lg:flex"
       >
+        <img
+          src="/images/auth-panel.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-primary/90 via-primary/75 to-primary/95"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-secondary/20 blur-2xl"
         />
 
-        <Brand inverted subtitle="Craft Kitchen" to="/" />
+        <Brand inverted subtitle="Craft Kitchen" to="/" className="relative z-10" />
 
         <div className="relative z-10 flex max-w-md flex-col gap-4">
           <p className="font-label text-label-md tracking-widest text-secondary-container uppercase">

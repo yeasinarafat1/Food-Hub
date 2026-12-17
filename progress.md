@@ -18,6 +18,7 @@ Last updated: 2026-12-17
 - **Tables & Reservations** are live against the API on both sides: customer form on `/my-orders#reservations` has a date picker, 30-minute time slots (11:00–22:00), guests 1–12, live availability check (`useReservationAvailability` + `AvailabilityNotice`), disabled submit until free, confirmation with assigned table, and a signed-in My Reservations list; admin `/admin/tables` shows the real floor plan (click to cycle status via API, Add Table for manager/admin) and reservation management (New Reservation modal with the same availability check, search, status chips, pagination, Seat/Complete/Cancel/No-show with confirm modals). `npm run seed:tables` seeds T-01..T-08.
 - **Admin Customers** (`/admin/customers`) is live against `GET /api/v1/customers` (staff/manager/admin): registered `role: "customer"` accounts with non-cancelled order count and paid spending, sorted by spending, searchable by name/email/phone, paginated; the profile drawer fetches `GET /api/v1/customers/:id` for contact info, stats, Inactive badge and the 10 most recent non-cancelled orders.
 - **Orders & fake payments** are live end to end: `/menu` checkout uses Dine-In (signed-in customer picks a confirmed/seated reservation) or Delivery (address form), server quote totals, card/online/cash payment with fake card fields (`4242 4242 4242 4242` succeeds, `4000 0000 0000 0002` declines with 402), order confirmation panel, and clears the cart; `/my-orders` lists the signed-in customer's real orders with status steps and payment badges; `/admin/orders` lists/filters/searches real orders, opens a drawer with items/options/payment/totals, advances statuses along valid transitions, cancels with fake refund, marks cash paid, and shows a printable receipt. Home page featured dishes load from the API; cart starts empty and customization codes (portion/extras) are re-priced on the server.
+- Real photos are stored locally in `client/public/images/` (Unsplash, ~1.8 MB, sources in `CREDITS.md`): home hero, tasting band, 6 category cards, story tiles, reservation panel, auth split-panel background, 3 testimonial avatars, and one photo per seeded dish (used by the home featured grid, `/menu`, the dish dialog and admin Food Menu). `npm run seed:menu` fills a seeded dish's `imageUrl` only when it is empty, so admin uploads are never overwritten.
 - The design-system showcase is saved as reference at `client/design/DesignSystemPage.jsx` and is not routed or built.
 - `.env` (gitignored) and `.env.example` document `PORT`, `MONGO_URI`, `NODE_ENV`, `JWT_ACCESS_SECRET`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_DAYS`, `REFRESH_TOKEN_SESSION_DAYS`, `CORS_ORIGIN`.
 
@@ -28,7 +29,7 @@ None.
 - Replace demo data in the remaining admin screens (staff, payments, reports, settings) with real API services.
 - Pre-ordering food on a reservation and order notifications are not built yet.
 - Replace the Vite default `client/README.md` with real project notes.
-- Real dish photos and staff avatars (the mockups use external placeholder URLs; the UI currently uses category icons and initials).
+- Staff portraits on the demo Staff screen (currently initials avatars).
 
 ## Tasks
 | # | Title | Status | Date |
@@ -53,6 +54,7 @@ None.
 | 17 | Admin dashboard widgets from the orders stats API + live sidebar badge | Done | 2026-12-17 |
 | 18 | Admin Customers screen backed by a real customers API | Done | 2026-12-17 |
 | 19 | Require sign-in to place an order (no guest orders) | Done | 2026-12-17 |
+| 20 | Replace placeholder visuals with local Unsplash photos | Done | 2026-12-17 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
@@ -65,7 +67,7 @@ None.
 - **Admin dashboard** reads `GET /api/v1/orders/stats?range=today|7d|30d` (staff/manager/admin): KPIs (revenue, orders, uncompleted, customers), daily paid-revenue series, status shares and top dishes. Cancelled orders are excluded everywhere and revenue counts only `payment.status = "paid"`. The date-range select drives every widget. Only **Low Stock Alerts** is still demo content (no inventory data exists).
 - The admin sidebar's Orders badge is the live all-time uncompleted count, refreshed on navigation and on the `orders:changed` window event that order mutations fire.
 - Dialogs and drawers close on Escape, trap Tab and return focus to the trigger.
-- Demo dish photos are category icon tiles and staff photos are initials avatars, because the mockup images are external placeholders that are not part of the repo. Task 5 kept that choice instead of loading remote photos.
+- Storefront photos are real Unsplash JPEGs saved locally in `client/public/images/` (resized on Unsplash's CDN, ~1.8 MB total) with sources listed in `client/public/images/CREDITS.md`. `CategoryCard` takes an optional `image` (icon tile fallback), `Avatar` takes an optional `src` (initials fallback). Seeded dishes point `imageUrl` at `/images/dishes/<slug>.jpg`; `removeUploadedFile` only deletes under `/uploads/food/`, so seeded public images are never touched by admin edits. Demo staff rows still use initials.
 - Admin shell identity comes from the signed-in user (name, initials, role label) with Sign out; the mock "Daniel Mercer" identity is no longer used.
 - Storefront cart is client-only React state; the server owns real prices, tax and totals once ordering is wired (poisha integers, per `AGENTS.md`).
 - Menu category and dish deep links use `?category=` / `?dish=` so nav, footer and home cards can drive the menu page.
@@ -88,7 +90,7 @@ None.
 ## Known issues
 - All admin table screens were re-verified in headless Chrome at 320/390/640/768/900/1024/1279/1280 on 2026-12-16 (no page overflow, no table scroll except intentionally hidden columns); non-table admin screens were only re-checked for page overflow at 390 and 1024.
 - Mobile customer nav does not close on Escape (the toggle button and link clicks do close it).
-- Visual review of screenshots was not done through the vision model (call returned HTTP 403); verification used DOM measurements, and task 6 screenshots are in `shots/inv-*.png`.
+- Visual review of screenshots was not done through the vision model (`look_at_image` is unavailable for this account: it needs a linked GitHub account / 7-day-old Freepi account or credits). Task 20 photo relevance was chosen from Unsplash's own photo descriptions and verified as loading in the browser (no broken images, no 404s); screenshots are in `shots/home-final-*.png`, `shots/menu-final-1280.png`, `shots/signin-final-1280.png`.
 - User Management, Categories, Food Menu, Tables & Reservations, Orders, Customers and the customer Menu/checkout/My Orders/reservation form are backed by the API; the remaining admin screens (staff, payments, reports, settings) still use demo data. Google sign-in and Forgot password are still demo stubs.
 - `client/src/data/tables.js`, `client/src/data/reservations.js`, `client/src/data/orders.js` and `client/src/data/customers.js` are now unused demo data (kept until you confirm deleting them).
 - Legacy guest orders (`customer: null`) already stored in an older local DB still appear on the Orders screen but are not listed under Customers (new orders always require sign-in).

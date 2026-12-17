@@ -3,12 +3,12 @@
  * storefront has one source of truth for names, prices and descriptions.
  */
 export const HOME_CATEGORIES = [
-  { label: 'Burgers', category: 'Burgers', icon: 'lunch_dining' },
-  { label: 'Pizza', category: 'Pizza', icon: 'local_pizza' },
-  { label: 'Pasta', category: 'Pasta & Steaks', icon: 'dinner_dining' },
-  { label: 'Rice Meals', category: 'Rice Meals', icon: 'set_meal' },
-  { label: 'Drinks', category: 'Drinks', icon: 'local_cafe' },
-  { label: 'Desserts', category: 'Desserts', icon: 'cake' },
+  { label: 'Burgers', category: 'Burgers', icon: 'lunch_dining', image: '/images/categories/burgers.jpg' },
+  { label: 'Pizza', category: 'Pizza', icon: 'local_pizza', image: '/images/categories/pizza.jpg' },
+  { label: 'Pasta', category: 'Pasta & Steaks', icon: 'dinner_dining', image: '/images/categories/pasta.jpg' },
+  { label: 'Rice Meals', category: 'Rice Meals', icon: 'set_meal', image: '/images/categories/rice-meals.jpg' },
+  { label: 'Drinks', category: 'Drinks', icon: 'local_cafe', image: '/images/categories/drinks.jpg' },
+  { label: 'Desserts', category: 'Desserts', icon: 'cake', image: '/images/categories/desserts.jpg' },
 ]
 
 /** Dish ids shown in the "Made with Passion" section, in layout order. */
@@ -26,6 +26,7 @@ export const TESTIMONIALS = {
       "FoodHub is our go-to for Friday night dinners. The 12oz Ribeye and Wood-Fired Margherita arrive with the kind of care you rarely see, whether we're seated by the window or ordering from home.",
     name: 'Elena Rostova',
     role: 'Portland Local Guide',
+    avatar: '/images/avatars/elena-rostova.jpg',
   },
   supporting: [
     {
@@ -35,6 +36,7 @@ export const TESTIMONIALS = {
       name: 'Marcus Vance',
       role: 'Verified Guest',
       accent: 'primary',
+      avatar: '/images/avatars/marcus-vance.jpg',
     },
     {
       rating: '5.0 ★★★★★',
@@ -43,6 +45,7 @@ export const TESTIMONIALS = {
       name: 'Nadia Patel',
       role: 'Takeaway Guest',
       accent: 'secondary',
+      avatar: '/images/avatars/nadia-patel.jpg',
     },
   ],
 }

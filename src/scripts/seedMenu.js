@@ -48,6 +48,7 @@ const SEED_ITEMS = [
     price: 1400,
     available: true,
     featured: true,
+    imageUrl: "/images/dishes/crispy-chicken-burger.jpg",
   },
   {
     name: "Pizza Margherita",
@@ -57,6 +58,7 @@ const SEED_ITEMS = [
     discountPrice: 1600,
     available: true,
     featured: true,
+    imageUrl: "/images/dishes/pizza-margherita.jpg",
   },
   {
     name: "Sea Salt French Fries",
@@ -65,6 +67,7 @@ const SEED_ITEMS = [
     price: 600,
     available: true,
     featured: false,
+    imageUrl: "/images/dishes/sea-salt-french-fries.jpg",
   },
   {
     name: "Grilled Caesar Salad",
@@ -73,6 +76,7 @@ const SEED_ITEMS = [
     price: 1500,
     available: true,
     featured: false,
+    imageUrl: "/images/dishes/grilled-caesar-salad.jpg",
   },
   {
     name: "Grilled Ribeye Steak",
@@ -81,6 +85,7 @@ const SEED_ITEMS = [
     price: 3200,
     available: true,
     featured: true,
+    imageUrl: "/images/dishes/grilled-ribeye-steak.jpg",
   },
   {
     name: "Spaghetti Carbonara",
@@ -89,6 +94,7 @@ const SEED_ITEMS = [
     price: 1900,
     available: false,
     featured: false,
+    imageUrl: "/images/dishes/spaghetti-carbonara.jpg",
   },
   {
     name: "Iced Matcha Latte",
@@ -97,6 +103,7 @@ const SEED_ITEMS = [
     price: 650,
     available: true,
     featured: false,
+    imageUrl: "/images/dishes/iced-matcha-latte.jpg",
   },
   {
     name: "Chocolate Lava Cake",
@@ -105,6 +112,7 @@ const SEED_ITEMS = [
     price: 950,
     available: true,
     featured: true,
+    imageUrl: "/images/dishes/chocolate-lava-cake.jpg",
   },
 ];
 
@@ -121,7 +129,7 @@ export async function seedMenu() {
   }
 
   for (const item of SEED_ITEMS) {
-    await FoodItem.findOneAndUpdate(
+    const saved = await FoodItem.findOneAndUpdate(
       { name: item.name },
       {
         $set: {
@@ -132,10 +140,17 @@ export async function seedMenu() {
           available: item.available,
           featured: item.featured,
         },
-        $setOnInsert: { imageUrl: "" },
+        $setOnInsert: { imageUrl: item.imageUrl },
       },
       { returnDocument: "after", upsert: true, runValidators: true, setDefaultsOnInsert: true },
     );
+
+    // Give the seeded photo to dishes that still have none, without replacing
+    // an image an admin uploaded later.
+    if (item.imageUrl && !saved.imageUrl) {
+      saved.imageUrl = item.imageUrl;
+      await saved.save();
+    }
   }
 
   return { categories: SEED_CATEGORIES.length, items: SEED_ITEMS.length };
