@@ -45,6 +45,13 @@ const NAV_GROUPS = [
       { to: '/admin/settings', label: 'Settings', icon: 'settings' },
     ],
   },
+  {
+    label: 'Customer View',
+    items: [
+      { to: '/menu', label: 'Order Food', icon: 'restaurant' },
+      { to: '/my-orders', label: 'My Orders', icon: 'receipt_long' },
+    ],
+  },
 ]
 
 export function AdminSidebar({ open, onClose }) {

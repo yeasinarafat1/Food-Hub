@@ -131,11 +131,26 @@ async function request(pathname, { method = "GET", token, body } = {}) {
   });
 }
 
-async function reserve({ token, name, phone = "+15550100000", guests = 2, startsAt, notes = "" }) {
+async function reserve({
+  token,
+  name,
+  phone = "+15550100000",
+  guests = 2,
+  startsAt,
+  notes = "",
+  forSelf,
+}) {
   return request("/api/v1/reservations", {
     method: "POST",
     token,
-    body: { customerName: name, phone, guests, startsAt: startsAt.toISOString(), notes },
+    body: {
+      customerName: name,
+      phone,
+      guests,
+      startsAt: startsAt.toISOString(),
+      notes,
+      ...(forSelf ? { forSelf: true } : {}),
+    },
   });
 }
 
@@ -303,6 +318,62 @@ test("guests and signed-in customers can book tables and see their own reservati
   assert.equal((await otherMine.json()).data.reservations.length, 0);
 
   assert.equal((await request("/api/v1/reservations/mine")).status, 401);
+});
+
+test("storefront self-bookings link staff roles; admin-panel guest bookings stay unlinked", async () => {
+  await seedUsers();
+  await Table.create([
+    { number: "T-01", seats: 4 },
+    { number: "T-02", seats: 4 },
+    { number: "T-03", seats: 4 },
+  ]);
+
+  const staffToken = await loginToken("staff.res@example.com");
+  const adminToken = await loginToken("admin.res@example.com");
+  const staff = await User.findOne({ email: "staff.res@example.com" });
+  const admin = await User.findOne({ email: "admin.res@example.com" });
+
+  const staffSelf = await reserve({
+    token: staffToken,
+    forSelf: true,
+    name: "Sam Staffer",
+    startsAt: futureAt(60 * 60),
+  });
+  assert.equal(staffSelf.status, 201);
+  const staffReservation = (await staffSelf.json()).data.reservation;
+  assert.equal(staffReservation.customer, staff._id.toString());
+
+  const staffMine = await request("/api/v1/reservations/mine", { token: staffToken });
+  assert.equal(staffMine.status, 200);
+  const staffMineList = (await staffMine.json()).data.reservations;
+  assert.equal(staffMineList.length, 1);
+  assert.equal(staffMineList[0].id, staffReservation.id);
+
+  // Admin panel "New Reservation" books on behalf of a guest and omits forSelf.
+  const guestByAdmin = await reserve({
+    token: adminToken,
+    name: "Guest Of Admin",
+    startsAt: futureAt(180 * 60),
+  });
+  assert.equal(guestByAdmin.status, 201);
+  const guestReservation = (await guestByAdmin.json()).data.reservation;
+  assert.equal(guestReservation.customer, null);
+
+  const adminSelf = await reserve({
+    token: adminToken,
+    forSelf: true,
+    name: "Ada Admin",
+    startsAt: futureAt(300 * 60),
+  });
+  assert.equal(adminSelf.status, 201);
+  const adminReservation = (await adminSelf.json()).data.reservation;
+  assert.equal(adminReservation.customer, admin._id.toString());
+
+  const adminMine = await request("/api/v1/reservations/mine", { token: adminToken });
+  assert.equal(adminMine.status, 200);
+  const adminMineList = (await adminMine.json()).data.reservations;
+  assert.equal(adminMineList.length, 1);
+  assert.equal(adminMineList[0].id, adminReservation.id);
 });
 
 test("concurrent bookings for one fitting table never double-book", async () => {

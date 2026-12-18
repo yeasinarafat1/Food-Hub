@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useCart } from '../../hooks/useCart.js'
 import { cn } from '../../lib/cn.js'
+import { isStaffRole } from '../../lib/roles.js'
 import { BadgeNumeric } from '../ui/Badge.jsx'
 import { Brand } from '../ui/Brand.jsx'
 import { Icon } from '../ui/Icon.jsx'
@@ -26,9 +27,12 @@ export function CustomerNavbar() {
   const { user, isAuthenticated, logout } = useAuth()
   const navigate = useNavigate()
 
+  const canOpenAdmin = isAuthenticated && isStaffRole(user?.role)
+
   const mobileLinks = [
     ...LINKS,
     { to: '/my-orders', label: 'My Orders & Account' },
+    ...(canOpenAdmin ? [{ to: '/admin/dashboard', label: 'Admin Dashboard' }] : []),
     ...(isAuthenticated ? [] : [{ to: '/signin', label: 'Sign in' }]),
   ]
 
@@ -74,6 +78,15 @@ export function CustomerNavbar() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {isAuthenticated ? (
             <>
+              {canOpenAdmin ? (
+                <Link
+                  to="/admin/dashboard"
+                  className="hidden h-10 items-center gap-1.5 rounded-base px-3 font-label text-label-lg text-on-surface-variant transition-colors motion-state hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
+                >
+                  <Icon name="admin_panel_settings" size={18} />
+                  Admin
+                </Link>
+              ) : null}
               <Link
                 to="/my-orders"
                 className="hidden h-10 items-center gap-2 rounded-base px-2 font-label text-label-lg text-on-surface-variant transition-colors motion-state hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"

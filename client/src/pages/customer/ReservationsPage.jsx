@@ -96,6 +96,7 @@ export function ReservationsPage() {
           guests: Number(form.guests),
           startsAt: startsAt.toISOString(),
           notes: form.notes.trim(),
+          ...(accessToken ? { forSelf: true } : {}),
         },
         accessToken,
       )

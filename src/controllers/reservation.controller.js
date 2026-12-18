@@ -13,10 +13,14 @@ export const checkAvailability = async (req, res) => {
 };
 
 export const createReservation = async (req, res) => {
+  const attachCustomer =
+    Boolean(req.user) &&
+    (req.user.role === "customer" || req.body.forSelf === true);
   const reservation = await createReservationService({
     data: req.body,
-    // Staff booking on behalf of a guest must not attach their own account.
-    customerId: req.user?.role === "customer" ? req.user.id : null,
+    // Staff booking on behalf of a guest in the admin panel omits forSelf and
+    // must not attach their own account.
+    customerId: attachCustomer ? req.user.id : null,
   });
 
   res.status(201).json({

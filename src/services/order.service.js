@@ -207,7 +207,6 @@ export const createOrder = async ({ data, user }) => {
     }
     if (
       reservation.customer &&
-      user.role === "customer" &&
       reservation.customer.toString() !== user.id
     ) {
       throw new AppError("You can only order for your own reservation", 403);

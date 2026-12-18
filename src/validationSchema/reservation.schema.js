@@ -22,6 +22,8 @@ export const createReservationSchema = z.object({
   guests: guestsField,
   startsAt: isoDateField,
   notes: z.string().trim().max(300).optional().default(""),
+  // Storefront self-booking for staff roles; admin-panel guest bookings omit it.
+  forSelf: z.boolean().optional().default(false),
 });
 
 export const availabilityQuerySchema = z.object({

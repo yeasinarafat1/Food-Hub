@@ -38,9 +38,10 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | Open User Management (`/admin/users`) | No | No | No (Access denied) | No (Access denied) | Yes |
 | See the **User Management** sidebar item | No | No | No | No | Yes |
 | Admin shell identity shows signed-in name, role and Sign out | No | No | Yes | Yes | Yes |
-| Reserve a table with live availability | Yes (guest) | Yes (+ saved to My Reservations) | Via admin page | Via admin page | Via admin page |
+| Reserve a table with live availability | Yes (guest) | Yes (+ saved to My Reservations) | Yes (+ saved to My Reservations) or guest via admin page | Same as Staff | Same as Staff |
 | Manage reservations & floor plan (`/admin/tables`) | No | No | Yes (status updates, floor status, New Reservation) | Yes (+ Add Table) | Yes (+ Add Table) |
-| Place a delivery or dine-in order (`/menu` checkout) | Yes (delivery only) | Yes (delivery + dine-in with a reservation) | — | — | — |
+| Place a delivery or dine-in order (`/menu` checkout) | No (sign in to place an order) | Yes (delivery + dine-in with own reservation) | Yes (delivery + dine-in with own reservation) | Yes | Yes |
+| Reach the storefront ordering flow from the admin shell (`Customer View`: Order Food, My Orders) | No | No | Yes | Yes | Yes |
 | Track own orders (`/my-orders`) | No (redirect to sign in) | Yes | Yes (own orders) | Yes (own orders) | Yes (own orders) |
 | Manage all orders & payments (`/admin/orders`) | No | No | Yes | Yes | Yes |
 | View menu categories (`/admin/categories`) | No | No | Yes | Yes | Yes |
@@ -60,8 +61,8 @@ Legend: Yes = allowed, No = blocked, Planned = agreed/next, not built yet.
 | `/admin/users` | `admin` only | Guest → `/signin`; `customer`, `staff`, `manager` → Access denied |
 | Any unknown path | Everyone (404 page) | — |
 
-Note: User Management, Categories, Food Menu, Tables & Reservations and Orders
-are backed by the API. Customers, Staff, Payments, Reports and Settings still
+Note: User Management, Categories, Food Menu, Tables & Reservations, Orders and
+Customers are backed by the API. Staff, Payments, Reports and Settings still
 use demo data and are open to every staff role in the UI until their APIs
 exist.
 
@@ -118,21 +119,23 @@ endpoint.
 | Endpoint | Who | Notes |
 |---|---|---|
 | `GET /api/v1/reservations/availability?startsAt=&guests=` | Public | Future slot check; returns `{ available, startsAt, endsAt, table }` using 60 min slot + 15 min buffer (from `RestaurantSetting`) and smallest fitting active table. |
-| `POST /api/v1/reservations` | Public (optional auth) | Guest booking or signed-in customer (attached to `customer`); staff/admin tokens do not attach a customer. Auto-assigns table atomically; 409 when no table is free. |
+| `POST /api/v1/reservations` | Public (optional auth) | Guest booking (unlinked), signed-in customer (always attached to `customer`), or staff/manager/admin with optional `forSelf: true` (storefront self-booking, attached to them). Admin-panel "New Reservation" omits `forSelf`, so guest bookings stay unlinked. Auto-assigns table atomically; 409 when no table is free. |
 | `GET /api/v1/reservations/mine` | Any signed-in user | Own reservations (`customer` matches the signed-in user), soonest first, with table. |
 | `GET /api/v1/reservations` | `staff`, `manager`, `admin` | Paginated list; filters `status`, `search` (name/phone), `from`, `to`, `sort` (`asc`/`desc`). |
 | `PATCH /api/v1/reservations/:id/status` | `staff`, `manager`, `admin` | Transitions `confirmed -> seated | cancelled | no-show`, `seated -> completed`; `no-show` only 15 min after start; terminal states cannot change. |
 
-Client forms `/my-orders#reservations` and `/admin/tables` check availability
-before enabling submit; the server re-checks atomically. `npm run seed:tables`
-seeds T-01..T-08.
+Client forms `/reservations` and `/admin/tables` check availability
+before enabling submit; the server re-checks atomically. The storefront
+`/reservations` page sends `forSelf: true` when signed in so staff roles also
+see their booking under My Reservations and can use it for dine-in checkout.
+`npm run seed:tables` seeds T-01..T-08.
 
 ### Orders (`/api/v1/orders`)
 
 | Endpoint | Who | Notes |
 |---|---|---|
 | `POST /api/v1/orders/quote` | Public | Server-calculated totals preview for a cart (`type`, `items` with menu item id, quantity, portion, extra codes). |
-| `POST /api/v1/orders` | Public (optional auth) | Guest delivery or signed-in user order linked to their account (any staff/customer role); fake payment charge runs before saving. Dine-in requires a `confirmed`/`seated` reservation belonging to that customer; delivery requires street + city and no reservation. Returns order with table/payment snapshot. |
+| `POST /api/v1/orders` | Any signed-in user (guests get 401) | Order is linked to the signed-in user for every role (`customer`, `staff`, `manager`, `admin`); fake payment charge runs before saving. Dine-in requires a `confirmed`/`seated` reservation, and if that reservation is linked to another user the request is rejected with 403 for every role; delivery requires street + city and no reservation. Returns order with table/payment snapshot. |
 | `GET /api/v1/orders/mine` | Any signed-in user | Own orders (`customer` matches the signed-in user), newest first. |
 | `GET /api/v1/orders` | `staff`, `manager`, `admin` | Paginated list; filters `status`, `type`, `paymentStatus`, `search` (order number/name/phone), `from`, `to`. |
 | `PATCH /api/v1/orders/:id/status` | `staff`, `manager`, `admin` | Valid transitions `pending -> confirmed -> preparing -> ready -> completed` and cancel from `pending`/`confirmed`/`preparing`; cancelling a paid order issues a fake refund (`payment.status = refunded`). |

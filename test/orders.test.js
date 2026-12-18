@@ -552,6 +552,106 @@ test("dine-in orders require a valid reservation and snapshot the table", async 
   assert.equal(seatedOrder.status, 201);
 });
 
+test("staff and admin can place dine-in orders on their own reservations only", async () => {
+  await seedUsers();
+  const { burger } = await seedMenu();
+  const [adminTable, staffTable, customerTable] = await Table.create([
+    { number: "T-01", seats: 4 },
+    { number: "T-02", seats: 4 },
+    { number: "T-03", seats: 4 },
+  ]);
+
+  const adminToken = await loginToken("admin.ord@example.com");
+  const staffToken = await loginToken("staff.ord@example.com");
+  const customerToken = await loginToken("customer.ord@example.com");
+  const admin = await User.findOne({ email: "admin.ord@example.com" });
+  const staff = await User.findOne({ email: "staff.ord@example.com" });
+  const customer = await User.findOne({ email: "customer.ord@example.com" });
+
+  const adminReservation = await Reservation.create({
+    customer: admin._id,
+    customerName: "Ada Admin",
+    phone: "+15550001111",
+    guests: 2,
+    table: adminTable._id,
+    startsAt: futureAt(60),
+    durationMinutes: 60,
+    status: "confirmed",
+  });
+  const staffReservation = await Reservation.create({
+    customer: staff._id,
+    customerName: "Sam Staffer",
+    phone: "+15550003333",
+    guests: 2,
+    table: staffTable._id,
+    startsAt: futureAt(240),
+    durationMinutes: 60,
+    status: "confirmed",
+  });
+  const customerReservation = await Reservation.create({
+    customer: customer._id,
+    customerName: "Cara Customer",
+    phone: "+15550004444",
+    guests: 2,
+    table: customerTable._id,
+    startsAt: futureAt(420),
+    durationMinutes: 60,
+    status: "confirmed",
+  });
+
+  function dineInPayload(reservation, name) {
+    return {
+      type: "dine-in",
+      items: [{ menuItem: burger._id.toString(), quantity: 1 }],
+      customerName: name,
+      customerPhone: "+15550000000",
+      reservationId: reservation._id.toString(),
+      payment: { method: "cash" },
+    };
+  }
+
+  const adminOrder = await request("/api/v1/orders", {
+    method: "POST",
+    token: adminToken,
+    body: dineInPayload(adminReservation, "Ada Admin"),
+  });
+  assert.equal(adminOrder.status, 201);
+  const adminOrderBody = (await adminOrder.json()).data.order;
+  assert.equal(adminOrderBody.customer, admin._id.toString());
+  assert.equal(adminOrderBody.table.number, "T-01");
+
+  const staffOrder = await request("/api/v1/orders", {
+    method: "POST",
+    token: staffToken,
+    body: dineInPayload(staffReservation, "Sam Staffer"),
+  });
+  assert.equal(staffOrder.status, 201);
+  const staffOrderBody = (await staffOrder.json()).data.order;
+  assert.equal(staffOrderBody.customer, staff._id.toString());
+  assert.equal(staffOrderBody.table.number, "T-02");
+
+  const staffOnCustomer = await request("/api/v1/orders", {
+    method: "POST",
+    token: staffToken,
+    body: dineInPayload(customerReservation, "Sam Staffer"),
+  });
+  assert.equal(staffOnCustomer.status, 403);
+
+  const adminOnStaff = await request("/api/v1/orders", {
+    method: "POST",
+    token: adminToken,
+    body: dineInPayload(staffReservation, "Ada Admin"),
+  });
+  assert.equal(adminOnStaff.status, 403);
+
+  const deliveryOrder = await request("/api/v1/orders", {
+    method: "POST",
+    token: adminToken,
+    body: deliveryOrderPayload(burger, { payment: { method: "cash" } }),
+  });
+  assert.equal(deliveryOrder.status, 201);
+});
+
 test("order lists enforce roles and support filters, search and pagination", async () => {
   await seedUsers();
   const { burger } = await seedMenu();
