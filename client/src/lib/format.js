@@ -1,25 +1,24 @@
 /**
- * Demo money helpers. The server stores poisha integers and formats totals;
- * these only keep the static demo strings consistent until the data layer
- * arrives.
+ * Money helpers. The server stores integer poisha (1 BDT = 100 poisha) and the
+ * UI displays Bangladeshi Taka (৳) amounts.
  */
 export function formatMoney(value) {
-  return `$${value.toLocaleString('en-US', {
+  return `৳${value.toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`
 }
 
 export function formatMoneyWhole(value) {
-  return `$${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
+  return `৳${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
 }
 
 export function formatMoneyCompact(value) {
-  if (value >= 1000) return `$${(value / 1000).toFixed(1)}k`
-  return `$${value}`
+  if (value >= 1000) return `৳${(value / 1000).toFixed(1)}k`
+  return `৳${value}`
 }
 
-/** Server money is integer poisha; the UI displays dollar amounts. */
+/** Server money is integer poisha; the UI displays BDT (৳) amounts. */
 export function poishaToAmount(poisha) {
   if (poisha === null || poisha === undefined) return null
   return poisha / 100

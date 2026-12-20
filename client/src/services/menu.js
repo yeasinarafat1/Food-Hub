@@ -1,7 +1,7 @@
 import { apiRequest, buildQuery } from './api.js'
 import { poishaToAmount } from '../lib/format.js'
 
-/** API food items use poisha + category objects; the UI works in dollars. */
+/** API food items use poisha + category objects; the UI works in BDT (৳). */
 export function toUiFoodItem(item) {
   const hasDiscount =
     item.discountPrice !== null && item.discountPrice !== undefined && item.discountPrice > 0

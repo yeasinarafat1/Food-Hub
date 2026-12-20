@@ -286,7 +286,7 @@ export function PaymentsPage() {
     const note = String(formData.get('note') ?? '').trim()
 
     if (!title || !Number.isFinite(amount) || amount <= 0) {
-      setFormError('Enter a valid title and an amount greater than $0.00.')
+      setFormError('Enter a valid title and an amount greater than ৳0.00.')
       return
     }
 
@@ -824,14 +824,14 @@ export function PaymentsPage() {
                 </Select>
               )}
             </Field>
-            <Field id="expense-amount" label="Amount ($)" required>
+            <Field id="expense-amount" label="Amount (৳)" required>
               {(props) => (
                 <Input
                   {...props}
                   name="amount"
                   type="number"
                   min="0.01"
-                  max="100000"
+                  max="1000000"
                   step="0.01"
                   defaultValue={editing ? editing.amount.toFixed(2) : ''}
                   placeholder="0.00"

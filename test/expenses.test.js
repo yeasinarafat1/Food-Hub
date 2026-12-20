@@ -224,7 +224,7 @@ test("expense validation rejects invalid amount, future date, empty patch, and u
       await request("/api/v1/expenses", {
         method: "POST",
         token,
-        body: { title: "Huge Cost", category: "other", amount: 99999999 },
+        body: { title: "Huge Cost", category: "other", amount: 100000001 },
       })
     ).status,
     400,

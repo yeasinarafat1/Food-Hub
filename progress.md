@@ -62,6 +62,7 @@ None.
 | 22 | Let admin/staff accounts order food like customers (storefront links, self-booked reservations, ownership check) | Done | 2026-12-18 |
 | 23 | Admin Payments & Expenses backed by real APIs | Done | 2026-12-20 |
 | 24 | Admin Stocks management (Ingredient catalog + Stock collection) and live Dashboard low-stock updates | Done | 2026-12-20 |
+| 25 | Switch application currency from USD ($) to BDT (৳) | Done | 2026-12-20 |
 
 ## Decisions
 - Server repo lives at the workspace root; React lives in `client/` per `AGENTS.md`.
@@ -108,7 +109,7 @@ None.
 - Remaining demo admin lists still show local demo row counts; API-backed lists have pagination.
 - Manual browser verification of Task 22 (admin ordering flow in a live browser) was not run in this session; covered by server tests (`npm test` 56/56), client `check:pages` (18 routes), lint and build.
 - Backend role guards are in place for Users, Categories, Food Items, Tables, Reservations and Orders.
-- Server money is poisha and converted to dollars at the client service boundary (`services/menu.js`, `services/order.js`); customer/admin tables display dollar amounts.
+- Server money is integer poisha (1 BDT = 100 poisha) and converted to BDT (`৳`) at the client service/format boundary (`lib/format.js`, `services/menu.js`, `services/order.js`, `services/payment.js`, `services/expense.js`).
 - Headings use the Inter type scale; the mockups' Fraunces editorial serif is not part of the token set.
 - Google Fonts and Material Symbols load from the network; they need self-hosting before production.
 - `.env` is local only; there is no `.env` in the repo history.

@@ -78,7 +78,7 @@ export function ReportsPage() {
           />
           <BarChart
             series={DAILY_REVENUE}
-            ariaLabel="Daily revenue bar chart, Monday to Sunday, peaking Saturday at $6.4k"
+            ariaLabel="Daily revenue bar chart, Monday to Sunday, peaking Saturday at ৳6.4k"
             formatValue={formatMoneyCompact}
           />
         </Card>
@@ -96,7 +96,7 @@ export function ReportsPage() {
           <LineChart
             series={MONTHLY_REVENUE}
             area
-            ariaLabel="Monthly revenue line chart, July to December, rising to $27.8k in December"
+            ariaLabel="Monthly revenue line chart, July to December, rising to ৳27.8k in December"
             formatValue={formatMoneyCompact}
           />
         </Card>

@@ -16,7 +16,7 @@ export function CustomerLayout() {
 
         <div className="bg-primary px-4 py-2 text-center text-on-primary sm:px-6">
           <p className="font-label text-label-md tracking-wide">
-            Open Daily 10:00 AM – 11:00 PM · Complimentary Delivery on Orders Over $35 · Weekend
+            Open Daily 10:00 AM – 11:00 PM · Complimentary Delivery on Orders Over ৳35 · Weekend
             Tables Now Open
           </p>
         </div>

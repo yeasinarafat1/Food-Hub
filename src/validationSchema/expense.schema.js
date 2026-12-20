@@ -2,7 +2,7 @@ import { z } from "zod";
 import { DATE_RANGES, endOfToday } from "../common/dateRange.js";
 import { EXPENSE_CATEGORIES } from "../models/Expense.js";
 
-export const MAX_EXPENSE_AMOUNT = 10_000_000;
+export const MAX_EXPENSE_AMOUNT = 100_000_000;
 
 const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 

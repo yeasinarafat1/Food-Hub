@@ -468,7 +468,7 @@ export function FoodMenuPage() {
         open={formOpen}
         onClose={closeForm}
         title={editing ? 'Edit Food Item' : 'Add Food Item'}
-        description="Prices are entered in dollars and saved in poisha on the server."
+        description="Prices are entered in BDT (৳) and saved in poisha on the server."
         footer={
           <>
             <Button variant="ghost" onClick={closeForm}>
@@ -550,7 +550,7 @@ export function FoodMenuPage() {
               )}
             </Field>
 
-            <Field id="food-price" label="Price ($)" required>
+            <Field id="food-price" label="Price (৳)" required>
               {(props) => (
                 <Input
                   {...props}
@@ -565,7 +565,7 @@ export function FoodMenuPage() {
               )}
             </Field>
 
-            <Field id="food-discount" label="Discount ($)" hint="Leave blank for none.">
+            <Field id="food-discount" label="Discount (৳)" hint="Leave blank for none.">
               {(props) => (
                 <Input
                   {...props}

@@ -4,7 +4,7 @@
  */
 export const PORTION_OPTIONS = [
   { value: 'standard', label: 'Standard', hint: 'Included', extra: 0 },
-  { value: 'large', label: 'Double / Large', hint: '+$4.00', extra: 4 },
+  { value: 'large', label: 'Double / Large', hint: '+৳4.00', extra: 4 },
 ]
 
 export const CUSTOMIZATION_OPTIONS = [
