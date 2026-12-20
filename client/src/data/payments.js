@@ -1,32 +1,41 @@
-export const PAYMENT_SUMMARY = {
-  revenue: 28750,
-  expenses: 9420,
-  methods: [
-    { label: 'Card', share: 58, barClassName: 'bg-primary' },
-    { label: 'Online', share: 27, barClassName: 'bg-secondary' },
-    { label: 'Cash', share: 15, barClassName: 'bg-muted' },
-  ],
+export const PAYMENT_RANGE_OPTIONS = [
+  { value: 'today', label: 'Today' },
+  { value: '7d', label: 'Last 7 days' },
+  { value: '30d', label: 'Last 30 days' },
+]
+
+export const PAYMENT_METHOD_LABELS = {
+  card: 'Card',
+  online: 'Online',
+  cash: 'Cash',
 }
 
-export const TRANSACTIONS = [
-  { id: '#TXN-8841', method: 'Card', amount: 36.72, status: 'Paid' },
-  { id: '#TXN-8840', method: 'Online', amount: 33.48, status: 'Paid' },
-  { id: '#TXN-8839', method: 'Cash', amount: 16.2, status: 'Paid' },
-  { id: '#TXN-8838', method: 'Card', amount: 44.82, status: 'Pending' },
-  { id: '#TXN-8837', method: 'Online', amount: 71.2, status: 'Paid' },
-]
+export const PAYMENT_METHOD_BAR_CLASSES = {
+  card: 'bg-primary',
+  online: 'bg-secondary',
+  cash: 'bg-muted',
+}
+
+export const PAYMENT_STATUS_LABELS = {
+  paid: 'Paid',
+  pending: 'Pending',
+  refunded: 'Refunded',
+}
 
 export const TRANSACTION_STATUS_TONES = {
-  Paid: 'success',
-  Pending: 'warning',
-  Refunded: 'error',
+  paid: 'success',
+  pending: 'warning',
+  refunded: 'error',
 }
 
-export const EXPENSES = [
-  { id: 1, title: 'Organic Produce & Greens', category: 'Ingredients', date: 'Today', amount: 640 },
-  { id: 2, title: 'Prime Beef & Poultry Supply', category: 'Ingredients', date: 'Yesterday', amount: 1280 },
-  { id: 3, title: 'Kitchen Electricity & Gas', category: 'Utilities', date: 'Dec 12', amount: 495.5 },
-  { id: 4, title: 'Espresso Machine Servicing', category: 'Equipment', date: 'Dec 10', amount: 220 },
+export const EXPENSE_CATEGORY_OPTIONS = [
+  { value: 'ingredients', label: 'Ingredients' },
+  { value: 'utilities', label: 'Utilities' },
+  { value: 'equipment', label: 'Equipment' },
+  { value: 'payroll', label: 'Payroll' },
+  { value: 'other', label: 'Other' },
 ]
 
-export const EXPENSE_CATEGORIES = ['Ingredients', 'Utilities', 'Equipment', 'Payroll']
+export const EXPENSE_CATEGORY_LABELS = Object.fromEntries(
+  EXPENSE_CATEGORY_OPTIONS.map((option) => [option.value, option.label]),
+)

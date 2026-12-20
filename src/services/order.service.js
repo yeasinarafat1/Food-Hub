@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { AppError } from "../common/index.js";
+import { RANGE_DAYS, rangeStart } from "../common/dateRange.js";
 import { EXTRA_OPTIONS, PORTION_OPTIONS } from "../common/orderPricing.js";
 import FoodItem from "../models/FoodItem.js";
 import Order, { ORDER_STATUSES } from "../models/Order.js";
@@ -326,16 +327,7 @@ export const listOrders = async (query) => {
   };
 };
 
-const DASHBOARD_RANGE_DAYS = { today: 1, "7d": 7, "30d": 30 };
 const ACTIVE_STATUSES = ORDER_STATUSES.filter((status) => status !== "cancelled");
-
-/** Local midnight at the start of the selected dashboard range. */
-function rangeStart(range) {
-  const start = new Date();
-  start.setHours(0, 0, 0, 0);
-  start.setDate(start.getDate() - (DASHBOARD_RANGE_DAYS[range] - 1));
-  return start;
-}
 
 function dayKey(date) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -398,7 +390,7 @@ export const getOrderStats = async (query) => {
   const revenueByDay = new Map((facet.byDay ?? []).map((day) => [day._id, day.revenue]));
   const revenueSeries = [];
   const cursor = new Date(start);
-  for (let index = 0; index < DASHBOARD_RANGE_DAYS[query.range]; index += 1) {
+  for (let index = 0; index < RANGE_DAYS[query.range]; index += 1) {
     const key = dayKey(cursor);
     revenueSeries.push({ date: key, revenue: revenueByDay.get(key) ?? 0 });
     cursor.setDate(cursor.getDate() + 1);

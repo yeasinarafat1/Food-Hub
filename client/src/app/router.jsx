@@ -75,7 +75,14 @@ export function AppRoutes() {
         <Route path="tables" element={<TablesPage />} />
         <Route path="customers" element={<CustomersPage />} />
         <Route path="staff" element={<StaffPage />} />
-        <Route path="payments" element={<PaymentsPage />} />
+        <Route
+          path="payments"
+          element={
+            <RequireRole roles={['manager', 'admin']}>
+              <PaymentsPage />
+            </RequireRole>
+          }
+        />
         <Route path="reports" element={<ReportsPage />} />
         <Route
           path="users"

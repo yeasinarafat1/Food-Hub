@@ -10,6 +10,8 @@ import tableRouter from "./routes/table.router.js";
 import reservationRouter from "./routes/reservation.router.js";
 import orderRouter from "./routes/order.router.js";
 import customerRouter from "./routes/customer.router.js";
+import paymentRouter from "./routes/payment.router.js";
+import expenseRouter from "./routes/expense.router.js";
 import { UPLOAD_ROOT } from "./config/upload.js";
 import { AppError } from "./common/index.js";
 import { errorHandler } from "./middlewares/index.js";
@@ -39,6 +41,8 @@ app.use("/api/v1/tables", tableRouter);
 app.use("/api/v1/reservations", reservationRouter);
 app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/customers", customerRouter);
+app.use("/api/v1/payments", paymentRouter);
+app.use("/api/v1/expenses", expenseRouter);
 app.use("/uploads", express.static(UPLOAD_ROOT));
 
 app.use((req, res, next) => {

@@ -29,7 +29,12 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/customers', label: 'Customers', icon: 'group' },
       { to: '/admin/staff', label: 'Staff', icon: 'badge' },
-      { to: '/admin/payments', label: 'Payments & Expenses', icon: 'account_balance_wallet' },
+      {
+        to: '/admin/payments',
+        label: 'Payments & Expenses',
+        icon: 'account_balance_wallet',
+        roles: ['manager', 'admin'],
+      },
       { to: '/admin/reports', label: 'Reports & Analytics', icon: 'bar_chart' },
     ],
   },
@@ -116,7 +121,11 @@ export function AdminSidebar({ open, onClose }) {
               {group.label}
             </span>
             {group.items
-              .filter((item) => !item.adminOnly || user?.role === 'admin')
+              .filter(
+                (item) =>
+                  (!item.adminOnly || user?.role === 'admin') &&
+                  (!item.roles || item.roles.includes(user?.role)),
+              )
               .map((item) => {
                 const active = pathname === item.to
                 return (
