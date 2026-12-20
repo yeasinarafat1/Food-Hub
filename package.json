@@ -9,7 +9,8 @@
     "test": "node --test",
     "seed:admin": "node ./src/scripts/seedAdmin.js",
     "seed:menu": "node ./src/scripts/seedMenu.js",
-    "seed:tables": "node ./src/scripts/seedTables.js"
+    "seed:tables": "node ./src/scripts/seedTables.js",
+    "seed:stocks": "node ./src/scripts/seedStocks.js"
   },
   "keywords": [],
   "author": "",

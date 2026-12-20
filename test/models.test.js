@@ -15,6 +15,7 @@ import Reservation, {
   RESERVATION_STATUSES,
 } from "../src/models/Reservation.js";
 import RestaurantSetting from "../src/models/RestaurantSetting.js";
+import Stock from "../src/models/Stock.js";
 import Table from "../src/models/Table.js";
 import User from "../src/models/User.js";
 
@@ -302,23 +303,30 @@ test("RestaurantSetting has singleton defaults and validates ranges", async () =
   );
 });
 
-test("Ingredient validates stock values", async () => {
+test("Ingredient validates catalog fields and Stock validates quantities", async () => {
   const ingredient = new Ingredient({
     name: "Tomato",
-    stockQuantity: 2.5,
-    lowStockThreshold: 5,
   });
   assert.equal(ingredient.unit, "pcs");
   assert.equal(ingredient.isActive, true);
   await ingredient.validate();
 
+  await expectValidationError(new Ingredient({ unit: "kg" }), "name");
+
+  const stock = new Stock({
+    ingredient: objectId(),
+    quantity: 2.5,
+    lowStockThreshold: 5,
+  });
+  await stock.validate();
+
   await expectValidationError(
-    new Ingredient({ stockQuantity: 1, lowStockThreshold: 1 }),
-    "name",
+    new Stock({ quantity: 1, lowStockThreshold: 1 }),
+    "ingredient",
   );
   await expectValidationError(
-    new Ingredient({ name: "Salt", stockQuantity: -1, lowStockThreshold: 1 }),
-    "stockQuantity",
+    new Stock({ ingredient: objectId(), quantity: -1, lowStockThreshold: 1 }),
+    "quantity",
   );
 });
 
@@ -334,5 +342,6 @@ test("models declare the expected indexes", () => {
   assert.ok(indexKeys(Order).includes("reservation"));
   assert.ok(indexKeys(FoodItem).includes("featured"));
   assert.ok(indexKeys(Expense).includes("date"));
-  assert.ok(indexKeys(Ingredient).includes("stockQuantity,lowStockThreshold"));
+  assert.ok(indexKeys(Ingredient).includes("isActive,name"));
+  assert.ok(indexKeys(Stock).includes("quantity,lowStockThreshold"));
 });

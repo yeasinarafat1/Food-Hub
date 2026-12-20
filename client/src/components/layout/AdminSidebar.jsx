@@ -21,6 +21,12 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/menu', label: 'Food Menu', icon: 'restaurant_menu' },
       { to: '/admin/categories', label: 'Categories', icon: 'category' },
+      {
+        to: '/admin/stocks',
+        label: 'Stocks',
+        icon: 'inventory_2',
+        roles: ['manager', 'admin'],
+      },
       { to: '/admin/tables', label: 'Tables & Reservations', icon: 'table_restaurant' },
     ],
   },

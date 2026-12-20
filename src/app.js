@@ -12,6 +12,8 @@ import orderRouter from "./routes/order.router.js";
 import customerRouter from "./routes/customer.router.js";
 import paymentRouter from "./routes/payment.router.js";
 import expenseRouter from "./routes/expense.router.js";
+import ingredientRouter from "./routes/ingredient.router.js";
+import stockRouter from "./routes/stock.router.js";
 import { UPLOAD_ROOT } from "./config/upload.js";
 import { AppError } from "./common/index.js";
 import { errorHandler } from "./middlewares/index.js";
@@ -43,6 +45,8 @@ app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/customers", customerRouter);
 app.use("/api/v1/payments", paymentRouter);
 app.use("/api/v1/expenses", expenseRouter);
+app.use("/api/v1/ingredients", ingredientRouter);
+app.use("/api/v1/stocks", stockRouter);
 app.use("/uploads", express.static(UPLOAD_ROOT));
 
 app.use((req, res, next) => {

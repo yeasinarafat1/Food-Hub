@@ -13,17 +13,8 @@ const ingredientSchema = new mongoose.Schema(
     unit: {
       type: String,
       trim: true,
+      maxlength: 20,
       default: "pcs",
-    },
-    stockQuantity: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-    lowStockThreshold: {
-      type: Number,
-      required: true,
-      min: 0,
     },
     isActive: {
       type: Boolean,
@@ -36,7 +27,7 @@ const ingredientSchema = new mongoose.Schema(
   },
 );
 
-ingredientSchema.index({ stockQuantity: 1, lowStockThreshold: 1 });
+ingredientSchema.index({ isActive: 1, name: 1 });
 
 const Ingredient = mongoose.model("Ingredient", ingredientSchema);
 

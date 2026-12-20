@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Badge } from '../../components/ui/Badge.jsx'
 import { Button } from '../../components/ui/Button.jsx'
 import { Card, CardHeader } from '../../components/ui/Card.jsx'
-import { Select } from '../../components/ui/Form.jsx'
+import { Field, Input, Select } from '../../components/ui/Form.jsx'
 import { Icon } from '../../components/ui/Icon.jsx'
+import { Modal } from '../../components/ui/Modal.jsx'
 import { PageHeader } from '../../components/ui/PageHeader.jsx'
 import { Progress } from '../../components/ui/Tabs.jsx'
 import { EmptyState, StatCard } from '../../components/ui/StatCard.jsx'
 import { Table, TableCard, TBody, Td, Th, THead, Tr } from '../../components/ui/Table.jsx'
+import { Toast } from '../../components/ui/Toast.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
+import { useToast } from '../../hooks/useToast.js'
+import { cn } from '../../lib/cn.js'
 import { formatMoney, formatMoneyCompact } from '../../lib/format.js'
 import {
   ORDER_STATUS_META,
@@ -16,8 +21,10 @@ import {
   formatOrderDateTime,
   orderItemCount,
 } from '../../lib/order.js'
-import { KPIS, LOW_STOCK_ALERTS } from '../../data/dashboard.js'
+import { KPIS } from '../../data/dashboard.js'
+import { STOCK_ADJUST_MODES, formatQuantity } from '../../data/stocks.js'
 import { orderService } from '../../services/order.js'
+import { stockService } from '../../services/stock.js'
 
 const CHART_WIDTH = 640
 const CHART_HEIGHT = 220
@@ -319,27 +326,79 @@ function PopularDishesCard({ dishes, range }) {
   )
 }
 
-function LowStockCard() {
-  const tones = { warning: 'text-warning', error: 'text-error', info: 'text-info' }
+function LowStockCard({ alerts, loading, error, canManage, onUpdate, onRetry }) {
+  const items = alerts?.items ?? []
+  const totalAlerts = alerts?.counts?.total ?? 0
 
   return (
     <Card className="flex flex-col gap-4 p-5">
       <CardHeader
         title="Low Stock Alerts"
-        description="Demo data until inventory tracking is built"
-        action={<Badge tone="error">{LOW_STOCK_ALERTS.length} items</Badge>}
+        description={
+          canManage ? (
+            <Link
+              to="/admin/stocks"
+              className="text-body-sm text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Manage Stocks
+            </Link>
+          ) : (
+            'Active ingredients at or below threshold'
+          )
+        }
+        action={
+          totalAlerts > 0 ? (
+            <Badge tone="error">{totalAlerts} {totalAlerts === 1 ? 'item' : 'items'}</Badge>
+          ) : (
+            <Badge tone="success">All stocked</Badge>
+          )
+        }
       />
-      <ul className="flex flex-col divide-y divide-outline">
-        {LOW_STOCK_ALERTS.map((item) => (
-          <li key={item.name} className="flex items-center justify-between gap-3 py-2.5">
-            <span className="flex items-center gap-2 text-body-md text-on-surface">
-              <Icon name="inventory_2" size={18} className={tones[item.tone]} />
-              {item.name}
-            </span>
-            <span className={`text-label-md whitespace-nowrap ${tones[item.tone]}`}>{item.left}</span>
-          </li>
-        ))}
-      </ul>
+
+      {loading && !alerts ? (
+        <p role="status" className="py-4 text-center text-body-sm text-on-surface-variant">
+          Loading stock alerts…
+        </p>
+      ) : error ? (
+        <div className="flex items-center justify-between gap-3 py-2">
+          <p className="text-body-sm text-error">{error}</p>
+          <Button variant="ghost" size="sm" onClick={onRetry}>
+            Retry
+          </Button>
+        </div>
+      ) : items.length === 0 ? (
+        <p className="py-2 text-body-sm text-on-surface-variant">
+          No low or out-of-stock ingredients right now.
+        </p>
+      ) : (
+        <ul className="flex flex-col divide-y divide-outline">
+          {items.map((item) => {
+            const isOut = item.status === 'out'
+            const toneClass = isOut ? 'text-error' : 'text-warning'
+
+            return (
+              <li key={item.id} className="flex items-center justify-between gap-3 py-2.5">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Icon name="inventory_2" size={18} className={cn('shrink-0', toneClass)} />
+                  <div className="min-w-0">
+                    <p className="truncate text-body-md text-on-surface">{item.ingredient.name}</p>
+                    <p className={cn('text-label-md whitespace-nowrap', toneClass)}>
+                      {isOut
+                        ? 'Out of stock'
+                        : `${formatQuantity(item.quantity, item.ingredient.unit)} left`}
+                    </p>
+                  </div>
+                </div>
+                {canManage ? (
+                  <Button variant="outline" size="sm" onClick={() => onUpdate(item)}>
+                    Update
+                  </Button>
+                ) : null}
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </Card>
   )
 }
@@ -351,13 +410,27 @@ function kpiValue(id, kpis) {
 }
 
 export function DashboardPage() {
-  const { accessToken } = useAuth()
+  const { accessToken, user } = useAuth()
+  const { message, show, dismiss } = useToast()
+  const canManageStocks = user?.role === 'admin' || user?.role === 'manager'
+
   const [range, setRange] = useState('7d')
   const [stats, setStats] = useState(null)
   const [recentOrders, setRecentOrders] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [reloadKey, setReloadKey] = useState(0)
+
+  const [stockAlerts, setStockAlerts] = useState(null)
+  const [stockAlertsLoading, setStockAlertsLoading] = useState(true)
+  const [stockAlertsError, setStockAlertsError] = useState(null)
+  const [stockReloadKey, setStockReloadKey] = useState(0)
+
+  const [updatingStock, setUpdatingStock] = useState(null)
+  const [adjustMode, setAdjustMode] = useState('add')
+  const [adjustAmount, setAdjustAmount] = useState('')
+  const [adjustBusy, setAdjustBusy] = useState(false)
+  const [adjustError, setAdjustError] = useState(null)
 
   useEffect(() => {
     if (!accessToken) return undefined
@@ -392,10 +465,97 @@ export function DashboardPage() {
     }
   }, [accessToken, range, reloadKey])
 
+  useEffect(() => {
+    if (!accessToken) return undefined
+    let cancelled = false
+
+    function loadAlerts() {
+      stockService
+        .listAlerts(accessToken)
+        .then((data) => {
+          if (cancelled) return
+          setStockAlerts(data)
+          setStockAlertsError(null)
+        })
+        .catch((fetchError) => {
+          if (!cancelled) {
+            setStockAlertsError(fetchError?.message ?? 'Could not load stock alerts.')
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setStockAlertsLoading(false)
+        })
+    }
+
+    loadAlerts()
+    window.addEventListener('stocks:changed', loadAlerts)
+    return () => {
+      cancelled = true
+      window.removeEventListener('stocks:changed', loadAlerts)
+    }
+  }, [accessToken, stockReloadKey])
+
   function retry() {
     setLoading(true)
     setError(null)
     setReloadKey((key) => key + 1)
+  }
+
+  function retryStockAlerts() {
+    setStockAlertsLoading(true)
+    setStockAlertsError(null)
+    setStockReloadKey((key) => key + 1)
+  }
+
+  function openStockUpdate(item) {
+    setUpdatingStock(item)
+    setAdjustMode('add')
+    setAdjustAmount('')
+    setAdjustError(null)
+  }
+
+  function closeStockUpdate() {
+    if (adjustBusy) return
+    setUpdatingStock(null)
+    setAdjustError(null)
+  }
+
+  async function handleDashboardStockUpdate(event) {
+    event.preventDefault()
+    if (!updatingStock || adjustBusy) return
+
+    const numericAmount = Number(adjustAmount)
+    if (!Number.isFinite(numericAmount) || numericAmount < 0) {
+      setAdjustError('Enter a valid non-negative number.')
+      return
+    }
+    if ((adjustMode === 'add' || adjustMode === 'deduct') && numericAmount <= 0) {
+      setAdjustError('Enter a quantity greater than zero.')
+      return
+    }
+
+    setAdjustBusy(true)
+    setAdjustError(null)
+
+    try {
+      const result = await stockService.adjustStock(
+        updatingStock.id,
+        { mode: adjustMode, quantity: numericAmount },
+        accessToken,
+      )
+      show(
+        `${result.item.ingredient?.name ?? 'Stock'} updated to ${formatQuantity(
+          result.item.quantity,
+          result.item.ingredient?.unit,
+        )}`,
+      )
+      setUpdatingStock(null)
+      retryStockAlerts()
+    } catch (err) {
+      setAdjustError(err?.message ?? 'Could not update stock.')
+    } finally {
+      setAdjustBusy(false)
+    }
   }
 
   return (
@@ -487,9 +647,95 @@ export function DashboardPage() {
         </div>
         <div className="flex flex-col gap-5">
           <PopularDishesCard dishes={stats?.popularDishes ?? []} range={range} />
-          <LowStockCard />
+          <LowStockCard
+            alerts={stockAlerts}
+            loading={stockAlertsLoading}
+            error={stockAlertsError}
+            canManage={canManageStocks}
+            onUpdate={openStockUpdate}
+            onRetry={retryStockAlerts}
+          />
         </div>
       </section>
+
+      <Modal
+        open={Boolean(updatingStock)}
+        onClose={closeStockUpdate}
+        title={updatingStock ? `Update ${updatingStock.ingredient.name}` : 'Update Stock'}
+        description={
+          updatingStock
+            ? `Current stock: ${formatQuantity(
+                updatingStock.quantity,
+                updatingStock.ingredient.unit,
+              )} (alert at ≤ ${formatQuantity(
+                updatingStock.lowStockThreshold,
+                updatingStock.ingredient.unit,
+              )}).`
+            : ''
+        }
+        footer={
+          <>
+            <Button variant="ghost" onClick={closeStockUpdate} disabled={adjustBusy}>
+              Cancel
+            </Button>
+            <Button type="submit" form="dashboard-stock-form" disabled={adjustBusy}>
+              {adjustBusy ? 'Updating…' : 'Update Stock'}
+            </Button>
+          </>
+        }
+      >
+        <form
+          id="dashboard-stock-form"
+          onSubmit={handleDashboardStockUpdate}
+          className="flex flex-col gap-4"
+        >
+          {adjustError ? (
+            <p
+              role="alert"
+              className="rounded-base border border-error/40 bg-error-container/30 px-3 py-2 text-body-sm text-on-error-container"
+            >
+              {adjustError}
+            </p>
+          ) : null}
+
+          <Field id="dashboard-stock-mode" label="Update type" required>
+            {(props) => (
+              <Select
+                {...props}
+                value={adjustMode}
+                onChange={(event) => setAdjustMode(event.target.value)}
+              >
+                {STOCK_ADJUST_MODES.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+
+          <Field
+            id="dashboard-stock-amount"
+            label={`Quantity (${updatingStock?.ingredient.unit ?? 'units'})`}
+            required
+          >
+            {(props) => (
+              <Input
+                {...props}
+                type="number"
+                min={adjustMode === 'set' ? '0' : '0.01'}
+                step="0.01"
+                value={adjustAmount}
+                onChange={(event) => setAdjustAmount(event.target.value)}
+                placeholder="0"
+                required
+              />
+            )}
+          </Field>
+        </form>
+      </Modal>
+
+      <Toast message={message} onDismiss={dismiss} />
     </>
   )
 }

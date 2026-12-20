@@ -18,6 +18,7 @@ import { PaymentsPage } from '../pages/admin/PaymentsPage.jsx'
 import { ReportsPage } from '../pages/admin/ReportsPage.jsx'
 import { SettingsPage } from '../pages/admin/SettingsPage.jsx'
 import { StaffPage } from '../pages/admin/StaffPage.jsx'
+import { StocksPage } from '../pages/admin/StocksPage.jsx'
 import { TablesPage } from '../pages/admin/TablesPage.jsx'
 import { UsersPage } from '../pages/admin/UsersPage.jsx'
 import { NotFoundPage } from '../pages/NotFoundPage.jsx'
@@ -72,6 +73,14 @@ export function AppRoutes() {
         <Route path="orders" element={<OrdersPage />} />
         <Route path="menu" element={<FoodMenuPage />} />
         <Route path="categories" element={<CategoriesPage />} />
+        <Route
+          path="stocks"
+          element={
+            <RequireRole roles={['manager', 'admin']}>
+              <StocksPage />
+            </RequireRole>
+          }
+        />
         <Route path="tables" element={<TablesPage />} />
         <Route path="customers" element={<CustomersPage />} />
         <Route path="staff" element={<StaffPage />} />
