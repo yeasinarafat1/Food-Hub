@@ -4,6 +4,7 @@ import { RANGE_DAYS, rangeStart } from "../common/dateRange.js";
 import { EXTRA_OPTIONS, PORTION_OPTIONS } from "../common/orderPricing.js";
 import FoodItem from "../models/FoodItem.js";
 import Order, { ORDER_STATUSES } from "../models/Order.js";
+import Payment from "../models/Payment.js";
 import Reservation from "../models/Reservation.js";
 import RestaurantSetting, { DEFAULT_SETTING_KEY } from "../models/RestaurantSetting.js";
 import {
@@ -183,7 +184,7 @@ export const quoteOrder = async (data) => {
   };
 };
 
-export const createOrder = async ({ data, user }) => {
+async function resolveOrderContext({ data, user }) {
   if (!user?.id) {
     throw new AppError("Authentication required", 401);
   }
@@ -242,6 +243,70 @@ export const createOrder = async ({ data, user }) => {
   }
 
   const priced = await priceOrderItems(data.items, data.type, settings);
+  return {
+    reservation,
+    tableId,
+    tableNumber,
+    tableOverride,
+    deliveryAddress,
+    priced,
+  };
+}
+
+export const createPendingOrderForGateway = async ({
+  data,
+  user,
+  method = "online",
+  transactionId,
+}) => {
+  const {
+    reservation,
+    tableId,
+    tableNumber,
+    tableOverride,
+    deliveryAddress,
+    priced,
+  } = await resolveOrderContext({ data, user });
+
+  const order = await createUniqueOrder({
+    customer: user.id,
+    customerName: data.customerName,
+    customerPhone: data.customerPhone,
+    customerEmail: data.customerEmail ?? "",
+    type: data.type,
+    reservation: reservation?._id ?? null,
+    table: tableId,
+    tableNumber,
+    deliveryAddress,
+    items: priced.items,
+    ...priced.totals,
+    payment: {
+      method,
+      status: "pending",
+      transactionId,
+      paidAt: null,
+    },
+    status: "pending",
+    statusHistory: [{ status: "pending", changedAt: new Date() }],
+    notes: data.notes ?? "",
+  });
+
+  return {
+    order: toOrder(order, tableOverride),
+    orderDoc: order,
+  };
+};
+
+export const createOrder = async ({ data, user }) => {
+  const {
+    reservation,
+    tableId,
+    tableNumber,
+    tableOverride,
+    deliveryAddress,
+    priced,
+  } = await resolveOrderContext({ data, user });
+
   const method = data.payment?.method ?? "cash";
   const charge = await chargeFakePayment({
     method,
@@ -270,6 +335,22 @@ export const createOrder = async ({ data, user }) => {
     status: "pending",
     statusHistory: [{ status: "pending", changedAt: new Date() }],
     notes: data.notes ?? "",
+  });
+
+  await Payment.create({
+    order: order._id,
+    orderNumber: order.orderNumber,
+    customer: user.id,
+    customerName: order.customerName,
+    customerEmail: order.customerEmail,
+    customerPhone: order.customerPhone,
+    provider: method === "cash" ? "cash" : "fake",
+    method,
+    status: charge.status,
+    amount: order.total,
+    currency: "BDT",
+    transactionId: charge.transactionId || undefined,
+    paidAt: charge.paidAt,
   });
 
   return toOrder(order, tableOverride);
@@ -454,6 +535,19 @@ export const updateOrderStatus = async (id, nextStatus) => {
   order.statusHistory.push({ status: nextStatus, changedAt: new Date() });
   await order.save();
 
+  if (order.payment.status === "refunded") {
+    await Payment.findOneAndUpdate(
+      { order: order._id },
+      {
+        $set: {
+          status: "refunded",
+          refundId: order.payment.refundId,
+          refundedAt: order.payment.refundedAt,
+        },
+      },
+    );
+  }
+
   await order.populate("table", "number seats");
   return toOrder(order);
 };
@@ -482,6 +576,17 @@ export const markOrderPaid = async (id) => {
   order.payment.paidAt = new Date();
   order.payment.transactionId = fakeCashTransactionId();
   await order.save();
+
+  await Payment.findOneAndUpdate(
+    { order: order._id },
+    {
+      $set: {
+        status: "paid",
+        paidAt: order.payment.paidAt,
+        transactionId: order.payment.transactionId,
+      },
+    },
+  );
 
   await order.populate("table", "number seats");
   return toOrder(order);
@@ -513,5 +618,23 @@ export const cancelOrdersForReservation = async (reservationId) => {
     order.status = "cancelled";
     order.statusHistory.push({ status: "cancelled", changedAt: new Date() });
     await order.save();
+
+    if (order.payment.status === "refunded") {
+      await Payment.findOneAndUpdate(
+        { order: order._id },
+        {
+          $set: {
+            status: "refunded",
+            refundId: order.payment.refundId,
+            refundedAt: order.payment.refundedAt,
+          },
+        },
+      );
+    } else if (order.payment.status === "pending") {
+      await Payment.findOneAndUpdate(
+        { order: order._id },
+        { $set: { status: "cancelled" } },
+      );
+    }
   }
 };

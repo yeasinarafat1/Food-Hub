@@ -40,6 +40,18 @@ export const orderService = {
     const data = await apiRequest('/orders', { method: 'POST', body: payload, token })
     return { order: toUiOrder(data.order) }
   },
+  initSslCommerzPayment: async (payload, token) => {
+    const data = await apiRequest('/payments/sslcommerz/init', {
+      method: 'POST',
+      body: payload,
+      token,
+    })
+    return {
+      order: toUiOrder(data.order),
+      payment: data.payment,
+      gatewayUrl: data.gatewayUrl,
+    }
+  },
   listMyOrders: async (token) => {
     const data = await apiRequest('/orders/mine', { token })
     return (data.orders ?? []).map(toUiOrder)

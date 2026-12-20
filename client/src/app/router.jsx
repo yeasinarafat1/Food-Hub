@@ -8,12 +8,15 @@ import { SignUpPage } from '../pages/auth/SignUpPage.jsx'
 import { HomePage } from '../pages/customer/HomePage.jsx'
 import { MenuPage } from '../pages/customer/MenuPage.jsx'
 import { OrdersPage as CustomerOrdersPage } from '../pages/customer/OrdersPage.jsx'
+import { PaymentResultPage } from '../pages/customer/PaymentResultPage.jsx'
+import { ProfilePage } from '../pages/customer/ProfilePage.jsx'
 import { ReservationsPage } from '../pages/customer/ReservationsPage.jsx'
 import { CategoriesPage } from '../pages/admin/CategoriesPage.jsx'
 import { CustomersPage } from '../pages/admin/CustomersPage.jsx'
 import { DashboardPage } from '../pages/admin/DashboardPage.jsx'
 import { FoodMenuPage } from '../pages/admin/FoodMenuPage.jsx'
 import { OrdersPage } from '../pages/admin/OrdersPage.jsx'
+import { PaymentRecordsPage } from '../pages/admin/PaymentRecordsPage.jsx'
 import { PaymentsPage } from '../pages/admin/PaymentsPage.jsx'
 import { ReportsPage } from '../pages/admin/ReportsPage.jsx'
 import { SettingsPage } from '../pages/admin/SettingsPage.jsx'
@@ -38,6 +41,15 @@ export function AppRoutes() {
             </RequireAuth>
           }
         />
+        <Route
+          path="profile"
+          element={
+            <RequireAuth>
+              <ProfilePage />
+            </RequireAuth>
+          }
+        />
+        <Route path="payment/result" element={<PaymentResultPage />} />
         <Route path="reservations" element={<ReservationsPage />} />
       </Route>
 
@@ -89,6 +101,14 @@ export function AppRoutes() {
           element={
             <RequireRole roles={['manager', 'admin']}>
               <PaymentsPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="payment-records"
+          element={
+            <RequireRole roles={['manager', 'admin']}>
+              <PaymentRecordsPage />
             </RequireRole>
           }
         />

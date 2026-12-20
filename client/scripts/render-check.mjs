@@ -13,12 +13,15 @@ const ROUTES = [
   ['/admin/customers', ['Customers', 'Loading customers', 'Search by name, email, or phone']],
   ['/admin/staff', ['Staff Management', 'Claire Bennett', 'Add Staff Member']],
   ['/admin/payments', ['Payment Transactions', 'Expense Records', 'Add Expense']],
+  ['/admin/payment-records', ['Payment Records', 'All Payment Records', 'Collected (Paid)']],
   ['/admin/reports', ['Daily Revenue', 'Category Performance', 'Best-Selling Food Items']],
   ['/admin/users', ['User Management', 'Loading users']],
   ['/admin/settings', ['Restaurant Settings', 'Restaurant Profile', 'Notification Preferences']],
   ['/', ['Honest Ingredients', 'Explore Our Kitchen', 'Something Delicious Is Coming']],
   ['/menu', ['Our Seasonal Menu', 'Review Your Order', 'Sign in to place your order']],
   ['/my-orders', ['My Orders', 'Loading your orders', 'Live Kitchen Updates']],
+  ['/profile', ['My Account', 'My Payments', 'Loading your payments']],
+  ['/payment/result?status=success&order=ORD-1', ['Payment Confirmed', 'Track My Orders', 'ORD-1']],
   ['/reservations', ['Reserve a Dining Experience', 'Confirm Table Reservation', 'Booking as a guest']],
   ['/signin', ['Sign in to FoodHub', 'Continue with Google', 'Keep me signed in']],
   ['/signup', ['Create your account', 'Create Account', 'Terms of Service']],
@@ -47,7 +50,7 @@ function authValueFor(path) {
     }
   }
 
-  if (path === '/my-orders') {
+  if (path === '/my-orders' || path === '/profile') {
     return {
       ...base,
       status: 'authenticated',

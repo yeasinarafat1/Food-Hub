@@ -10,6 +10,10 @@ import Order, {
   ORDER_STATUS_TRANSITIONS,
   ORDER_TYPES,
 } from "../src/models/Order.js";
+import Payment, {
+  PAYMENT_PROVIDERS,
+  PAYMENT_RECORD_STATUSES,
+} from "../src/models/Payment.js";
 import Reservation, {
   INACTIVE_RESERVATION_STATUSES,
   RESERVATION_STATUSES,
@@ -344,4 +348,44 @@ test("models declare the expected indexes", () => {
   assert.ok(indexKeys(Expense).includes("date"));
   assert.ok(indexKeys(Ingredient).includes("isActive,name"));
   assert.ok(indexKeys(Stock).includes("quantity,lowStockThreshold"));
+  assert.ok(indexKeys(Payment).includes("customer,createdAt"));
+  assert.ok(indexKeys(Payment).includes("status,createdAt"));
+  assert.ok(indexKeys(Payment).includes("order"));
+});
+
+test("Payment validates poisha amount, provider and status enums", async () => {
+  const payment = new Payment({
+    order: objectId(),
+    orderNumber: "ORD-20261220-0001",
+    customer: objectId(),
+    customerName: "Sara Khan",
+    amount: 15500,
+    transactionId: "TXN-TEST-001",
+  });
+  assert.equal(payment.provider, "sslcommerz");
+  assert.equal(payment.status, "pending");
+  assert.equal(payment.currency, "BDT");
+  await payment.validate();
+
+  await expectValidationError(
+    new Payment({
+      order: objectId(),
+      orderNumber: "ORD-20261220-0002",
+      customerName: "Sara Khan",
+      amount: 12.5,
+    }),
+    "amount",
+  );
+  await expectValidationError(
+    new Payment({
+      order: objectId(),
+      orderNumber: "ORD-20261220-0003",
+      customerName: "Sara Khan",
+      amount: 1000,
+      provider: "stripe",
+    }),
+    "provider",
+  );
+  assert.ok(PAYMENT_PROVIDERS.includes("sslcommerz"));
+  assert.ok(PAYMENT_RECORD_STATUSES.includes("failed"));
 });

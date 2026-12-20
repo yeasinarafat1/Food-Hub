@@ -31,7 +31,8 @@ export function CustomerNavbar() {
 
   const mobileLinks = [
     ...LINKS,
-    { to: '/my-orders', label: 'My Orders & Account' },
+    { to: '/profile', label: 'My Profile & Payments' },
+    { to: '/my-orders', label: 'My Orders' },
     ...(canOpenAdmin ? [{ to: '/admin/dashboard', label: 'Admin Dashboard' }] : []),
     ...(isAuthenticated ? [] : [{ to: '/signin', label: 'Sign in' }]),
   ]
@@ -88,7 +89,7 @@ export function CustomerNavbar() {
                 </Link>
               ) : null}
               <Link
-                to="/my-orders"
+                to="/profile"
                 className="hidden h-10 items-center gap-2 rounded-base px-2 font-label text-label-lg text-on-surface-variant transition-colors motion-state hover:bg-surface-container-low hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex"
               >
                 <span

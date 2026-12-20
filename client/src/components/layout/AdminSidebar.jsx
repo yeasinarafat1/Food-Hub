@@ -41,6 +41,12 @@ const NAV_GROUPS = [
         icon: 'account_balance_wallet',
         roles: ['manager', 'admin'],
       },
+      {
+        to: '/admin/payment-records',
+        label: 'Payment Records',
+        icon: 'credit_card',
+        roles: ['manager', 'admin'],
+      },
       { to: '/admin/reports', label: 'Reports & Analytics', icon: 'bar_chart' },
     ],
   },

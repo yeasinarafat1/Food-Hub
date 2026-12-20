@@ -11,6 +11,7 @@ import reservationRouter from "./routes/reservation.router.js";
 import orderRouter from "./routes/order.router.js";
 import customerRouter from "./routes/customer.router.js";
 import paymentRouter from "./routes/payment.router.js";
+import sslcommerzRouter from "./routes/sslcommerz.router.js";
 import expenseRouter from "./routes/expense.router.js";
 import ingredientRouter from "./routes/ingredient.router.js";
 import stockRouter from "./routes/stock.router.js";
@@ -29,6 +30,7 @@ const app = express();
 
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 app.get("/", (req, res) => {
@@ -43,6 +45,7 @@ app.use("/api/v1/tables", tableRouter);
 app.use("/api/v1/reservations", reservationRouter);
 app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/customers", customerRouter);
+app.use("/api/v1/payments/sslcommerz", sslcommerzRouter);
 app.use("/api/v1/payments", paymentRouter);
 app.use("/api/v1/expenses", expenseRouter);
 app.use("/api/v1/ingredients", ingredientRouter);

@@ -4,6 +4,17 @@ export const PAYMENT_RANGE_OPTIONS = [
   { value: '30d', label: 'Last 30 days' },
 ]
 
+export const PAYMENT_RECORD_RANGE_OPTIONS = [
+  { value: 'all', label: 'All time' },
+  ...PAYMENT_RANGE_OPTIONS,
+]
+
+export const PAYMENT_PROVIDER_LABELS = {
+  sslcommerz: 'SSLCommerz',
+  cash: 'Cash',
+  fake: 'Simulated',
+}
+
 export const PAYMENT_METHOD_LABELS = {
   card: 'Card',
   online: 'Online',
@@ -22,9 +33,19 @@ export const PAYMENT_STATUS_LABELS = {
   refunded: 'Refunded',
 }
 
+export const PAYMENT_RECORD_STATUS_LABELS = {
+  paid: 'Paid',
+  pending: 'Pending',
+  failed: 'Failed',
+  cancelled: 'Cancelled',
+  refunded: 'Refunded',
+}
+
 export const TRANSACTION_STATUS_TONES = {
   paid: 'success',
   pending: 'warning',
+  failed: 'error',
+  cancelled: 'neutral',
   refunded: 'error',
 }
 

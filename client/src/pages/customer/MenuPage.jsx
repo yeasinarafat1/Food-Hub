@@ -17,12 +17,7 @@ import { useCart } from '../../hooks/useCart.js'
 import { useToast } from '../../hooks/useToast.js'
 import { cn } from '../../lib/cn.js'
 import { formatMoney } from '../../lib/format.js'
-import {
-  FAKE_CARD_HINT,
-  PAYMENT_STATUS_META,
-  formatCardNumberInput,
-  formatExpiryInput,
-} from '../../lib/order.js'
+import { PAYMENT_STATUS_META } from '../../lib/order.js'
 import { formatReservationDateTime } from '../../lib/reservation.js'
 import { CUSTOMIZATION_OPTIONS, PORTION_OPTIONS } from '../../data/menu.js'
 import { categoryService } from '../../services/category.js'
@@ -36,12 +31,10 @@ const ORDER_TYPE_OPTIONS = [
 ]
 
 const PAYMENT_OPTIONS = [
-  { value: 'card', label: 'Credit / Debit Card (fake)' },
-  { value: 'online', label: 'Online Payment (fake)' },
+  { value: 'sslcommerz', label: 'Online Payment (SSLCommerz · Card / bKash / Nagad)' },
   { value: 'cash', label: 'Cash' },
 ]
 
-const EMPTY_CARD = { cardholderName: '', cardNumber: '', expiry: '', cvc: '' }
 const EMPTY_DELIVERY = { street: '', city: '', area: '', note: '' }
 
 function errorMessage(error) {
@@ -76,10 +69,9 @@ export function MenuPage() {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('featured')
   const [orderType, setOrderType] = useState('delivery')
-  const [paymentMethod, setPaymentMethod] = useState('card')
+  const [paymentMethod, setPaymentMethod] = useState('sslcommerz')
   const [contact, setContact] = useState({ name: null, phone: null, email: null })
   const [delivery, setDelivery] = useState(EMPTY_DELIVERY)
-  const [card, setCard] = useState(EMPTY_CARD)
   const [reservationId, setReservationId] = useState('')
   const [reservationsState, setReservationsState] = useState({ key: null, list: [] })
   const [submitting, setSubmitting] = useState(false)
@@ -292,7 +284,7 @@ export function MenuPage() {
     setSubmitting(true)
     setOrderError(null)
 
-    const payload = {
+    const basePayload = {
       type: orderType,
       items: items.map((item) => ({
         menuItem: item.id,
@@ -303,36 +295,32 @@ export function MenuPage() {
       customerName: nameValue.trim(),
       customerPhone: phoneValue.trim(),
       customerEmail: emailValue.trim(),
-      payment:
-        paymentMethod === 'card'
-          ? {
-              method: 'card',
-              card: {
-                cardholderName: (card.cardholderName || nameValue).trim(),
-                cardNumber: card.cardNumber.trim(),
-                expiry: card.expiry.trim(),
-                cvc: card.cvc.trim(),
-              },
-            }
-          : { method: paymentMethod },
     }
 
     if (orderType === 'delivery') {
-      payload.deliveryAddress = {
+      basePayload.deliveryAddress = {
         street: delivery.street.trim(),
         city: delivery.city.trim(),
         area: delivery.area.trim(),
         note: delivery.note.trim(),
       }
     } else {
-      payload.reservationId = selectedReservationId
+      basePayload.reservationId = selectedReservationId
     }
 
     try {
-      const { order } = await orderService.createOrder(payload, accessToken)
+      if (paymentMethod === 'sslcommerz') {
+        const { gatewayUrl } = await orderService.initSslCommerzPayment(basePayload, accessToken)
+        window.location.assign(gatewayUrl)
+        return
+      }
+
+      const { order } = await orderService.createOrder(
+        { ...basePayload, payment: { method: 'cash' } },
+        accessToken,
+      )
       setPlacedOrder(order)
       clear()
-      setCard(EMPTY_CARD)
       setDelivery(EMPTY_DELIVERY)
       show(`Order ${order.orderNumber} placed`)
     } catch (error) {
@@ -817,89 +805,10 @@ export function MenuPage() {
                   )}
                 </Field>
 
-                {paymentMethod === 'card' ? (
-                  <div className="flex flex-col gap-4 rounded-base border border-outline bg-surface p-4">
-                    <p className="text-body-sm text-on-surface-variant">{FAKE_CARD_HINT}</p>
-                    <Field id="card-name" label="Cardholder Name" required>
-                      {(props) => (
-                        <Input
-                          {...props}
-                          name="cardholderName"
-                          value={card.cardholderName || nameValue}
-                          onChange={(event) =>
-                            updateField(setCard, 'cardholderName', event.target.value)
-                          }
-                          placeholder="Name on card"
-                          autoComplete="cc-name"
-                          required
-                        />
-                      )}
-                    </Field>
-                    <Field id="card-number" label="Card Number" required>
-                      {(props) => (
-                        <Input
-                          {...props}
-                          name="cardNumber"
-                          value={card.cardNumber}
-                          onChange={(event) =>
-                            updateField(
-                              setCard,
-                              'cardNumber',
-                              formatCardNumberInput(event.target.value),
-                            )
-                          }
-                          placeholder="4242 4242 4242 4242"
-                          inputMode="numeric"
-                          autoComplete="cc-number"
-                          maxLength={23}
-                          required
-                        />
-                      )}
-                    </Field>
-                    <div className="grid grid-cols-2 gap-4">
-                      <Field id="card-expiry" label="Expiry (MM/YY)" required>
-                        {(props) => (
-                          <Input
-                            {...props}
-                            name="expiry"
-                            value={card.expiry}
-                            onChange={(event) =>
-                              updateField(setCard, 'expiry', formatExpiryInput(event.target.value))
-                            }
-                            placeholder="12/30"
-                            inputMode="numeric"
-                            autoComplete="cc-exp"
-                            maxLength={5}
-                            required
-                          />
-                        )}
-                      </Field>
-                      <Field id="card-cvc" label="CVC" required>
-                        {(props) => (
-                          <Input
-                            {...props}
-                            name="cvc"
-                            value={card.cvc}
-                            onChange={(event) =>
-                              updateField(
-                                setCard,
-                                'cvc',
-                                event.target.value.replace(/\D/g, '').slice(0, 4),
-                              )
-                            }
-                            placeholder="123"
-                            inputMode="numeric"
-                            autoComplete="cc-csc"
-                            maxLength={4}
-                            required
-                          />
-                        )}
-                      </Field>
-                    </div>
-                  </div>
-                ) : paymentMethod === 'online' ? (
+                {paymentMethod === 'sslcommerz' ? (
                   <p className="rounded-base border border-outline bg-surface p-4 text-body-sm text-on-surface-variant">
-                    Fake online payment — always succeeds and is marked paid instantly.
+                    You will be redirected to SSLCommerz to complete your BDT payment securely with
+                    Card, bKash, Nagad, Rocket, or Net Banking.
                   </p>
                 ) : (
                   <p className="rounded-base border border-outline bg-surface p-4 text-body-sm text-on-surface-variant">
@@ -933,8 +842,10 @@ export function MenuPage() {
                   {submitting
                     ? paymentMethod === 'cash'
                       ? 'Placing order…'
-                      : 'Processing payment…'
-                    : `Place Order${quoteData ? ` · ${formatMoney(quoteData.total)}` : ''}`}
+                      : 'Redirecting to SSLCommerz…'
+                    : paymentMethod === 'sslcommerz'
+                      ? `Pay with SSLCommerz${quoteData ? ` · ${formatMoney(quoteData.total)}` : ''}`
+                      : `Place Order${quoteData ? ` · ${formatMoney(quoteData.total)}` : ''}`}
                 </Button>
               </form>
             )}

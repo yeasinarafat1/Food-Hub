@@ -1,6 +1,8 @@
+import mongoose from "mongoose";
 import { rangeStart } from "../common/dateRange.js";
 import Expense from "../models/Expense.js";
 import Order, { PAYMENT_METHODS } from "../models/Order.js";
+import Payment from "../models/Payment.js";
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -123,6 +125,142 @@ export const listTransactions = async (query) => {
 
   return {
     transactions: orders.map(toTransaction),
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+    },
+  };
+};
+
+function toPaymentRecord(doc) {
+  return {
+    id: doc._id.toString(),
+    orderId: doc.order?.toString() ?? "",
+    orderNumber: doc.orderNumber,
+    customerId: doc.customer?.toString() ?? null,
+    customerName: doc.customerName,
+    customerEmail: doc.customerEmail ?? "",
+    customerPhone: doc.customerPhone ?? "",
+    provider: doc.provider,
+    method: doc.method,
+    status: doc.status,
+    amount: doc.amount,
+    currency: doc.currency ?? "BDT",
+    transactionId: doc.transactionId ?? "",
+    valId: doc.valId ?? "",
+    bankTranId: doc.bankTranId ?? "",
+    cardType: doc.cardType ?? "",
+    cardBrand: doc.cardBrand ?? "",
+    paidAt: doc.paidAt ?? null,
+    refundId: doc.refundId ?? "",
+    refundedAt: doc.refundedAt ?? null,
+    createdAt: doc.createdAt,
+  };
+}
+
+export const listPaymentRecords = async (query) => {
+  const filter = {};
+  if (query.range && query.range !== "all") {
+    filter.createdAt = { $gte: rangeStart(query.range) };
+  }
+  if (query.provider) filter.provider = query.provider;
+  if (query.status) filter.status = query.status;
+  if (query.search) {
+    const pattern = new RegExp(escapeRegex(query.search), "i");
+    filter.$or = [
+      { orderNumber: pattern },
+      { transactionId: pattern },
+      { bankTranId: pattern },
+      { customerName: pattern },
+      { customerPhone: pattern },
+    ];
+  }
+
+  const summaryMatch = {};
+  if (query.range && query.range !== "all") {
+    summaryMatch.createdAt = { $gte: rangeStart(query.range) };
+  }
+
+  const { page, limit } = query;
+  const [docs, total, [summaryRow]] = await Promise.all([
+    Payment.find(filter)
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Payment.countDocuments(filter),
+    Payment.aggregate([
+      { $match: summaryMatch },
+      {
+        $group: {
+          _id: null,
+          total: { $sum: 1 },
+          paid: { $sum: { $cond: [{ $eq: ["$status", "paid"] }, 1, 0] } },
+          pending: { $sum: { $cond: [{ $eq: ["$status", "pending"] }, 1, 0] } },
+          failed: {
+            $sum: {
+              $cond: [{ $in: ["$status", ["failed", "cancelled"]] }, 1, 0],
+            },
+          },
+          refunded: { $sum: { $cond: [{ $eq: ["$status", "refunded"] }, 1, 0] } },
+          paidAmount: {
+            $sum: { $cond: [{ $eq: ["$status", "paid"] }, "$amount", 0] },
+          },
+        },
+      },
+    ]),
+  ]);
+
+  return {
+    records: docs.map(toPaymentRecord),
+    summary: {
+      total: summaryRow?.total ?? 0,
+      paid: summaryRow?.paid ?? 0,
+      pending: summaryRow?.pending ?? 0,
+      failed: summaryRow?.failed ?? 0,
+      refunded: summaryRow?.refunded ?? 0,
+      paidAmount: summaryRow?.paidAmount ?? 0,
+    },
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+    },
+  };
+};
+
+export const listMyPayments = async (customerId, query) => {
+  const customerObjectId = new mongoose.Types.ObjectId(customerId);
+  const { page, limit } = query;
+
+  const [docs, total, [totalsRow]] = await Promise.all([
+    Payment.find({ customer: customerObjectId })
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Payment.countDocuments({ customer: customerObjectId }),
+    Payment.aggregate([
+      { $match: { customer: customerObjectId } },
+      {
+        $group: {
+          _id: null,
+          count: { $sum: 1 },
+          totalPaid: {
+            $sum: { $cond: [{ $eq: ["$status", "paid"] }, "$amount", 0] },
+          },
+        },
+      },
+    ]),
+  ]);
+
+  return {
+    payments: docs.map(toPaymentRecord),
+    summary: {
+      count: totalsRow?.count ?? 0,
+      totalPaid: totalsRow?.totalPaid ?? 0,
+    },
     pagination: {
       page,
       limit,
